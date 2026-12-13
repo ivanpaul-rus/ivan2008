@@ -101,7 +101,7 @@ The inventories of §§78–79 reduce "sitting silence" (66.2′ and its strengt
 *Every k = 1 n = 5 member with r ≤ 10⁸ — 241 637 tuples, 1 208 185 checks — satisfies all five, with exactly two exceptions:*
 
 1. **(22, 59)** — an E₂ hit: the triple (59⁴, 2+22², −12117847) is a primitive abc hit with q(T) = 1.3101 (rad = 59·6·721 = 255 234 < h; factorizations 2+22² = 486 = 2·3⁵, h = 12 117 847 = 7⁶·103).
-2. **(1501, 31)** — an A hit: rad(h−1)rad(h) < h for h = 2+1501²+31⁴ = 3 176 525; this tuple is also one of the 32 k = 1 criterion violators (q₅ = 0.6665 < 1), and its A-triple is precisely the auxiliary triple T_aux = (1, h−1, −h) of Thm 53.4 ◂ — the manufacture mechanism visible in the wild (at q < 1 the hypothesis is not engaged, but the auxiliary triple hits anyway).
+2. **(1501, 31)** — an A hit: rad(h−1)rad(h) < h for h = 2+1501²+31⁴ = 3 176 524; this tuple is also one of the 32 k = 1 criterion violators (q₅ = 0.6665 < 1), and its A-triple is precisely the auxiliary triple T_aux = (1, h−1, −h) of Thm 53.4 ◂ — the manufacture mechanism visible in the wild (at q < 1 the hypothesis is not engaged, but the auxiliary triple hits anyway).
 
 *All other inequality counts are 0 across both strata.*
 
