@@ -47,6 +47,7 @@ n-term setting (n = 3, 4, 5, with n ≥ 6 reconnaissance queued).
 | XIII | **Radical-collapse dichotomy (Thm 62.1)**: qₙ > 1 ⟺ rad(p)rad(q) < r/rad(r) for every k = 1 member — the powerful-r phenomenon proved (WP-20 core), verified exactly on 90 190 members, sharp (margin 1.002); (γ2) census scaled 13× to q ≤ 9999 (21 747 members, d = 1 family = 3332 exactly, **15 new exceptional**), k = 1 census scaled 10× to r ≤ 10⁷ (**11 new exceptional**, **new overall record q₆ = 1.4305** at 3+2187²+25⁴ = 5173597 = 11³·13²·23, both p, q powerful); 61 exceptional tuples total, 36 audited DEEP, 0 failures; 18 criterion violations all q < 1; inversion at splits ≤ 256 (170 596 embeddings, 0 exceptional); **type-III hit-free phenomenon**: 0/564 accidental-type abc triples (Conjecture 66.2, WP-19 sharpened) |
 | XIV | **Unitary-divisor parametrization (Thm 68.1)**: (γ2) members ⟺ odd unitary divisors d of q⁴+2 with condition (c) (d² ≢ ±2 mod t for t \| q) — parity and (γ2) automatic; d = 1 strand ⟺ Thm 57.2 (10540 = 10540 exact), **d = 3 strand** (5474 = 5474, q ≢ ±2 mod 9, 7∤q, 11∤q); **Conjecture 66.2 REFUTED (ledger (s))**: 84 coprime type-III hits at \|a\| ≤ 60 (max q(T) = 1.292), 252 at n = 6 (max 1.4266) — refined to 66.2′ (exceptional tuples are hit-free in type III; quality collapses with height); WP-17a closed: census q ≤ 31623 (76 439 members, 0 failures, 50 exceptional); inversion at splits ≤ 512 saturates at q₅ = 0.9360 (37.7 M candidates, 0 exceptional) |
 | XV | **k = 2 stratum classified (Prop 73.1)**: k = 2 ⟺ (γ2) at n = 5 only, and (γ2) ⟹ p ≡ ±1 (mod 8) (Cor 73.2); **exact strand theory (Thm 74.1)**: all d-histogram counts derived from local conditions — 15/15 exact matches across q ≤ 31623 and q ≤ 10⁵, Euler-product densities; **total sitting silence**: 0 coprime abc hits of ANY type on all 78 exceptional tuples (2532 triples; independent triple-level proof of 0 criterion violations via Thm 53.4); census q ≤ 10⁵: 267 162 members, 67 exceptional, 0 violations, (γ2) runner-up q₅ = 1.1012 (d > 10⁹), d = 1 exceptional density ≤ 3·10⁻⁵ |
+| XVI | **Family inventories proved**: n = 5 usable triples = exactly 10 signed multisets (5 pairs, **zero type III — structural 66.2′**, Thm 78.2); n = 6 = exactly 14 signed multisets (**no type I**; 3 merge + 4 orphan, Thm 79.3), both member-independent via the value bound (Lemma 78.1) and the unit-merge dichotomy (never PC at n = 5, always PC at n = 6, Prop 79.1); **sitting silence as 9 explicit radical inequalities** (5 at n = 5 Thm 80.3, 4 at n = 6 Thm 80.1/80.2 — 0 failures in 1 808 785 checks); **first sitting hit** at the new exceptional (22, 59) — also the **first non-DEEP exceptional** (Λ = 0.9055, its Λ-attaining triple IS the hit, q(T) = 1.3101; ledger (t)); k = 1 census r ≤ 10⁸ (391 787 members, 9 new exceptionals → **87 total**, new k = 1 record q₅ = 1.1863, all 32 violations q < 1); (γ2) census q ≤ 10⁶ |
 
 ## Headline theorems (proved + machine-verified)
 
@@ -71,7 +72,7 @@ n-term setting (n = 3, 4, 5, with n ≥ 6 reconnaissance queued).
 - (j) family-level classification supersedes per-tuple brute force; (k) WP-4 closed;
 - (l) n = 5 merge-stability upgraded to a lemma (V(merged) ⊆ V(original)); (m) at n = 6 merge-stability fails — full inventory is exactly L₆ (7 multisets); (n) n = 6 PC-merge disjointness refuted (up to 15 = C(6,2) merges, attained);
 - (o) Part X Cor 51.1: q₅(95, 8, 13123, 1) = **0.6438**, not 0.768 (transcription; margin −1.6635 re-verifies); (p) the embedding "inversion bound q₅ < q/(2−q)" downgraded from claim to open hypothesis — Q3 measures max embedded q₅ = 0.7398 against source hits ≥ 1.25;
-- (q) **Part IX Prop 45.0(i)/(iv) circular and false as stated** — sub-family (γ) (p, q both odd, r even, k ∈ {1,2}) missed by every prior search; corrected by Prop 57.1 + censuses of Part XII (26 new exceptional tuples, all DEEP); (r) Part XII's sitting-conjecture (type III ⟹ entry coincidences) refuted — replaced by the c-vector trichotomy (Thm 58.1); (s) **Part XIII's Conjecture 66.2 (type-III silence) refuted** — 84 coprime accidental-type abc hits at small entries (max q(T) = 1.292) and 252 at n = 6 (max 1.4266); replaced by 66.2′ (exceptional tuples are hit-free in type III — Part XV strengthens to total sitting silence: 0 hits of any type on all 78 exceptional tuples).
+- (q) **Part IX Prop 45.0(i)/(iv) circular and false as stated** — sub-family (γ) (p, q both odd, r even, k ∈ {1,2}) missed by every prior search; corrected by Prop 57.1 + censuses of Part XII (26 new exceptional tuples, all DEEP); (r) Part XII's sitting-conjecture (type III ⟹ entry coincidences) refuted — replaced by the c-vector trichotomy (Thm 58.1); (s) **Part XIII's Conjecture 66.2 (type-III silence) refuted** — 84 coprime accidental-type abc hits at small entries (max q(T) = 1.292) and 252 at n = 6 (max 1.4266); replaced by 66.2′ (exceptional tuples are hit-free in type III — Part XV strengthens to total sitting silence on the 78 then-known exceptionals: 0 hits of any type; Part XVI (ledger (t)) finds the boundary: first hit at (22, 59)). (t) **Part XV's total sitting silence is not a general phenomenon** — the first sitting hit on an exceptional tuple occurs at (22, 59) (E₂-type, q(T) = 1.3101), which is also the first non-DEEP exceptional (Λ = 0.9055 < 1; its Λ-attaining triple is the hit, as Manufacture demands); 66.2′ survives (structural at n = 5 via Thm 78.2, reduced to inequalities S1–S4 at n = 6 via Thm 80.1/80.2, 0 failures in 600 600 checks).
 
 ## Verifiers
 
@@ -98,16 +99,19 @@ python3 verifiers/verify_part12.py  # Part XII: R1/R2/R3/R3b/R5/R5b/R4
 python3 verifiers/verify_part13.py  # Part XIII: R1/R2/R2b/R3/R4/R5
 python3 verifiers/verify_part14.py  # Part XIV: R1/R2/R3/R4
 python3 verifiers/verify_part15.py  # Part XV: R1/R2/R3/R4
+python3 verifiers/verify_part16.py  # Part XVI: R1/R2/R3/R4
 ```
 
-Run logs for Parts VII–XV are in `logs/`. Runtime: seconds to a few minutes each;
+Run logs for Parts VII–XVI are in `logs/`. Runtime: seconds to a few minutes each;
 the MITM stratum (verify_part8.py M1, verify_part9.py T9b) takes ~2–3 minutes,
 verify_part11.py Q2 (census to r ≤ 49 999) and verify_part12.py R3/R5 (~4–6 minutes);
 verify_part13.py runs in ~50 s (SPF sieve to 10⁷ + 13× (γ2) scale-up + 10⁷ k = 1 census);
 verify_part14.py runs in ~9 min (18× (γ2) scale-up to q ≤ 31623 via unitary divisors,
 30× four-corpus sitting catalogue incl. n = 6, inversion at splits ≤ 512);
 verify_part15.py runs in ~12 min (78-tuple exceptional audit, exact strand theory,
-(γ2) census to q ≤ 10⁵ with q⁴ + 2 ≤ 10²⁰).
+(γ2) census to q ≤ 10⁵ with q⁴ + 2 ≤ 10²⁰);
+verify_part16.py runs in ~2.5 h (k = 1 census to r ≤ 10⁸ with sitting-inequality blocks,
+inventories on 2115 samples, (γ2) census to q ≤ 10⁶ with q⁴ + 2 ≤ 10²⁶ — R4 dominates).
 
 ## Documents
 
@@ -120,6 +124,7 @@ verify_part15.py runs in ~12 min (78-tuple exceptional audit, exact strand theor
 - `docs/PART_XIII.md` — radical-collapse dichotomy, scaled censuses, type-III hit-free phenomenon (§62–§67)
 - `docs/PART_XIV.md` — unitary-divisor parametrization, closed WP-17a census, refutation of type-III silence (§68–§72)
 - `docs/PART_XV.md` — k = 2 stratum, exact strand theory, total silence on the exceptional set, census q ≤ 10⁵ (§73–§77)
+- `docs/PART_XVI.md` — family inventories proved, sitting silence as radical inequalities, first sitting hit, censuses r ≤ 10⁸ / q ≤ 10⁶ (§78–§82)
 - `docs/PARTS_0-VI_SUMMARY.md` — distilled summary of Parts 0–VI
 
 ## Status legend
