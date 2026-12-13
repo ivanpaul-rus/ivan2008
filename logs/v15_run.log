@@ -1,0 +1,150 @@
+[    0.4s] building SPF sieve to 1e7+2 ...
+[    2.5s] SPF sieve done
+== R1: k = 2 stratum classification (Prop 73.1) ==
+(alpha) k=2 squares (p odd, q even, p<=1000, q<=200): 0 (Prop 73.1: 0)
+(beta)  k=2 squares (p even, q odd, p<=200, q<=200): 0 (Prop 73.1: 0)
+n=6     k=2 squares (p,q odd, <=200): 0 (Prop 73.1: 0)
+(gamma2) k=2 squares with r = 2 mod 4 (positive control): 7 (> 0 expected)
+== R2: (gamma2) census q <= 31623 + d0-strand predictions ==
+[    3.1s]   q = 4001 ...
+[    3.9s]   q = 8001 ...
+[    4.9s]   q = 12001 ...
+[    6.1s]   q = 16001 ...
+[    7.4s]   q = 20001 ...
+[    8.8s]   q = 24001 ...
+[   10.4s]   q = 28001 ...
+[   12.0s] R2 census done: 76439 members; candidate failures: 0 (predict 0)
+members q <= 9999: 21747 (Part XIV: 21747)
+members q <= 31623: 76439 (Part XIV: 76439)
+-- strand predictions (Thm 74.1) vs census --
+  d=1: predicted 10540 (is_pp excluded 0) vs census 10540 : MATCH
+  d=3: predicted 5474 (is_pp excluded 0) vs census 5474 : MATCH
+  d=9: predicted 2284 (is_pp excluded 0) vs census 2284 : MATCH
+  d=11: predicted 1371 (is_pp excluded 0) vs census 1371 : MATCH
+  d=19: predicted 955 (is_pp excluded 0) vs census 955 : MATCH
+  d=27: predicted 717 (is_pp excluded 0) vs census 717 : MATCH
+  d=33: predicted 1158 (is_pp excluded 0) vs census 1158 : MATCH
+  d=43: predicted 478 (is_pp excluded 0) vs census 478 : MATCH
+  d=57: predicted 653 (is_pp excluded 0) vs census 653 : MATCH
+  d=73: predicted 487 (is_pp excluded 0) vs census 487 : MATCH
+  d=89: predicted 440 (is_pp excluded 0) vs census 440 : MATCH
+  d=99: predicted 375 (is_pp excluded 0) vs census 375 : MATCH
+strand theory: ALL MATCH
+q5 > 1 members at q <= 31623: 50 (Part XIV: 50); criterion violations: 0 (predict 0)
+[   34.8s] R2 complete
+== R3: exceptional-tuple audit (66.2'): type-III hits must be 0 ==
+k=1 exceptional: n5=10 (Part XIII: 10), n6=11 (Part XIII: 11)
+total exceptional tuples audited: 78 (expected 78)
+  [ 1] (g2) k=2 q=25: H=3.815e+10 qn=1.0140 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 2] (g2) k=2 q=43: H=1.016e+08 qn=1.0289 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 3] (g2) k=2 q=53: H=5.008e+08 qn=1.0548 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 4] (g2) k=2 q=125: H=1.656e+15 qn=1.0528 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 5] (g2) k=2 q=149: H=5.008e+08 qn=1.0548 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 6] (g2) k=2 q=169: H=8.158e+08 qn=1.1212 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 7] (g2) k=2 q=223: H=5.977e+11 qn=1.0961 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 8] (g2) k=2 q=281: H=8.080e+10 qn=1.0135 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [ 9] (g2) k=2 q=337: H=4.034e+10 qn=1.0159 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [10] (g2) k=2 q=407: H=4.034e+10 qn=1.0159 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [11] (g2) k=2 q=433: H=1.626e+11 qn=1.0062 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [12] (g2) k=2 q=625: H=2.128e+16 qn=1.0090 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [13] (g2) k=2 q=683: H=1.566e+12 qn=1.0080 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [14] (g2) k=2 q=683: H=1.901e+12 qn=1.0207 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [15] (g2) k=2 q=811: H=5.921e+15 qn=1.0357 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [16] (g2) k=2 q=841: H=9.490e+12 qn=1.0873 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [17] (g2) k=2 q=875: H=8.765e+18 qn=1.0391 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [18] (g2) k=2 q=983: H=1.133e+17 qn=1.0061 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [19] (g2) k=2 q=1139: H=1.901e+12 qn=1.0207 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [20] (g2) k=2 q=1423: H=4.626e+12 qn=1.0272 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [21] (g2) k=2 q=2111: H=2.591e+14 qn=1.0102 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [22] (g2) k=2 q=2659: H=9.068e+22 qn=1.0036 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [23] (g2) k=2 q=4021: H=2.986e+16 qn=1.0084 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [24] (g2) k=2 q=4945: H=1.240e+23 qn=1.0315 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [25] (g2) k=2 q=5321: H=1.983e+27 qn=1.0446 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [26] (g2) k=2 q=5725: H=4.474e+23 qn=1.0838 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [27] (g2) k=2 q=5887: H=2.828e+17 qn=1.0056 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [28] (g2) k=2 q=6497: H=1.782e+15 qn=1.0285 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [29] (g2) k=2 q=8327: H=2.287e+16 qn=1.0121 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [30] (g2) k=2 q=9223: H=7.727e+16 qn=1.0067 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [31] (g2) k=2 q=9353: H=1.616e+16 qn=1.0043 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [32] (g2) k=2 q=9859: H=2.479e+30 qn=1.0333 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [33] (g2) k=2 q=9947: H=1.635e+21 qn=1.0335 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [34] (g2) k=2 q=10091: H=4.097e+27 qn=1.0502 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [35] (g2) k=2 q=10225: H=1.053e+23 qn=1.0019 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [36] (g2) k=2 q=11593: H=2.287e+16 qn=1.0121 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [37] (g2) k=2 q=11617: H=3.458e+24 qn=1.0302 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [38] (g2) k=2 q=12095: H=2.146e+16 qn=1.0572 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [39] (g2) k=2 q=12991: H=3.765e+17 qn=1.0167 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [40] (g2) k=2 q=15625: H=6.910e+24 qn=1.0274 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [41] (g2) k=2 q=15979: H=4.407e+27 qn=1.0061 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [42] (g2) k=2 q=20041: H=1.699e+19 qn=1.0366 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [43] (g2) k=2 q=21719: H=3.623e+23 qn=1.0033 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [44] (g2) k=2 q=24253: H=2.195e+19 qn=1.0239 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [45] (g2) k=2 q=24289: H=3.765e+17 qn=1.0167 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [46] (g2) k=2 q=24781: H=5.806e+25 qn=1.0084 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [47] (g2) k=2 q=25625: H=4.312e+17 qn=1.0041 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [48] (g2) k=2 q=25735: H=7.459e+28 qn=1.0144 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [49] (g2) k=2 q=28561: H=6.308e+19 qn=1.0301 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [50] (g2) k=2 q=28561: H=8.163e+18 qn=1.0256 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [51] k=1 n5 q=2: H=8.299e+05 qn=1.0606 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [52] k=1 n5 q=8: H=4.459e+03 qn=1.0312 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [53] k=1 n5 q=8: H=1.972e+04 qn=1.0097 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [54] k=1 n5 q=14: H=5.404e+04 qn=1.1496 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [55] k=1 n5 q=23: H=2.962e+05 qn=1.0491 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [56] k=1 n5 q=25: H=1.083e+06 qn=1.0751 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [57] k=1 n5 q=25: H=4.585e+06 qn=1.0796 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [58] k=1 n5 q=25: H=4.099e+05 qn=1.1160 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [59] k=1 n5 q=31: H=9.236e+05 qn=1.0400 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [60] k=1 n5 q=49: H=6.043e+06 qn=1.0002 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [61] k=1 n6 q=5: H=8.884e+04 qn=1.0686 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6458
+  [62] k=1 n6 q=5: H=1.751e+06 qn=1.0954 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6107
+  [63] k=1 n6 q=7: H=1.128e+06 qn=1.0348 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7706
+  [64] k=1 n6 q=9: H=1.373e+06 qn=1.1456 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7438
+  [65] k=1 n6 q=9: H=1.778e+06 qn=1.2569 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6247
+  [66] k=1 n6 q=19: H=1.531e+05 qn=1.0366 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7375
+  [67] k=1 n6 q=19: H=5.010e+06 qn=1.0075 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6554
+  [68] k=1 n6 q=25: H=5.174e+06 qn=1.4305 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6375
+  [69] k=1 n6 q=27: H=5.331e+05 qn=1.0012 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.5930
+  [70] k=1 n6 q=43: H=3.570e+06 qn=1.0855 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7561
+  [71] k=1 n6 q=47: H=5.010e+06 qn=1.0075 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.6554
+  [72] k=3 n5 (485,16,67): H=3.008e+05 qn=1.1383 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [73] k=3 n5 (20816,119,859): H=6.338e+08 qn=1.0448 PC=True ND=True triples=30 cop(III)=0 hits I/II/III=0/0/0 maxq(III)=0.0000
+  [74] n6 109^3: H=1.295e+06 qn=1.0696 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7233
+  [75] n6 653^3: H=2.784e+08 qn=1.1597 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7775
+  [76] n6 2069^3: H=8.857e+09 qn=1.1067 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7334
+  [77] n6 8509^3: H=6.161e+11 qn=1.0889 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.7359
+  [78] n6 5^9: H=1.953e+06 qn=1.3339 PC=True ND=True triples=42 cop(III)=24 hits I/II/III=0/0/0 maxq(III)=0.8628
+TOTAL type-III coprime hits on exceptional tuples: 0 (Conjecture 66.2' predicts 0)
+TOTAL type-I hits: 0; type-II hits: 0
+[  458.9s] R3 complete
+== R4: (gamma2) census q <= 100000 ==
+[  460.7s]   q = 10001 ...
+[  463.8s]   q = 20001 ...
+[  467.6s]   q = 30001 ...
+[  472.7s]   q = 40001 ...
+[  479.0s]   q = 50001 ...
+[  486.5s]   q = 60001 ...
+[  495.1s]   q = 70001 ...
+[  503.9s]   q = 80001 ...
+[  513.6s]   q = 90001 ...
+[  523.3s] R4 census done: 267162 members; candidate failures: 0 (predict 0)
+members q <= 9999: 21747 (expect 21747)
+members q <= 31623: 76439 (expect 76439)
+members q <= 100000: 267162
+  d=1 strand at q <= 100000: predicted 33332 vs census 33332 : MATCH
+  d=3 strand at q <= 100000: predicted 17315 vs census 17315 : MATCH
+  d=9 strand at q <= 100000: predicted 7226 vs census 7226 : MATCH
+q5 > 1 members at q <= 100000: 67 (Part XIV: 50 at q <= 31623); criterion violations: 0 (predict 0)
+top 12 by q5:
+  2 + 239^2 + 169^4 = 28562^2 (d=28323): q5=1.1212 criterion_ok=True r={2: 1, 14281: 1}
+  2 + 27246233^2 + 51875^4 = 2691153554^2 (d=2663907321): q5=1.1012 criterion_ok=True r={2: 1, 227: 2, 26113: 1}
+  2 + 771521^2 + 223^4 = 773122^2 (d=1601): q5=1.0961 criterion_ok=True r={2: 1, 7: 5, 23: 1}
+  2 + 2998351^2 + 841^4 = 3080642^2 (d=82291): q5=1.0873 criterion_ok=True r={2: 1, 1540321: 1}
+  2 + 668892648503^2 + 5725^4 = 668892649306^2 (d=803): q5=1.0838 criterion_ok=True r={2: 1, 7: 3, 83: 2, 141539: 1}
+  2 + 26343562249^2 + 71197^4 = 26826817978^2 (d=483255729): q5=1.0616 criterion_ok=True r={2: 1, 409: 1, 32795621: 1}
+  2 + 7781423^2 + 12095^4 = 146495834^2 (d=138714411): q5=1.0572 criterion_ok=True r={2: 1, 17: 4, 877: 1}
+  2 + 22201^2 + 53^4 = 22378^2 (d=177): q5=1.0548 criterion_ok=True r={2: 1, 67: 1, 167: 1}
+  2 + 2809^2 + 149^4 = 22378^2 (d=19569): q5=1.0548 criterion_ok=True r={2: 1, 67: 1, 167: 1}
+  2 + 40690103^2 + 125^4 = 40690106^2 (d=3): q5=1.0528 criterion_ok=True r={2: 1, 15907: 1, 1279: 1}
+  2 + 64006165502521^2 + 10091^4 = 64006165502602^2 (d=81): q5=1.0502 criterion_ok=True r={2: 1, 47: 2, 61: 1, 727: 1, 326687: 1}
+  2 + 44534905037089^2 + 5321^4 = 44534905037098^2 (d=9): q5=1.0446 criterion_ok=True r={2: 1, 7: 4, 227: 2, 179981: 1}
+[  694.7s] ALL DONE
