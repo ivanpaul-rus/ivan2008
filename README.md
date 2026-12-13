@@ -94,12 +94,15 @@ python3 verifiers/verify_part10.py  # Part X: P1/P2/P3
 python3 verifiers/verify_part11.py  # Part XI: Q1/Q2/Q3
 python3 verifiers/verify_part12.py  # Part XII: R1/R2/R3/R3b/R5/R5b/R4
 python3 verifiers/verify_part13.py  # Part XIII: R1/R2/R2b/R3/R4/R5
+python3 verifiers/verify_part14.py  # Part XIV: R1/R2/R3/R4
 ```
 
-Run logs for Parts VII–XIII are in `logs/`. Runtime: seconds to a few minutes each;
+Run logs for Parts VII–XIV are in `logs/`. Runtime: seconds to a few minutes each;
 the MITM stratum (verify_part8.py M1, verify_part9.py T9b) takes ~2–3 minutes,
 verify_part11.py Q2 (census to r ≤ 49 999) and verify_part12.py R3/R5 (~4–6 minutes);
-verify_part13.py runs in ~50 s (SPF sieve to 10⁷ + 13× (γ2) scale-up + 10⁷ k = 1 census).
+verify_part13.py runs in ~50 s (SPF sieve to 10⁷ + 13× (γ2) scale-up + 10⁷ k = 1 census);
+verify_part14.py runs in ~9 min (18× (γ2) scale-up to q ≤ 31623 via unitary divisors,
+30× four-corpus sitting catalogue incl. n = 6, inversion at splits ≤ 512).
 
 ## Documents
 
@@ -110,6 +113,7 @@ verify_part13.py runs in ~50 s (SPF sieve to 10⁷ + 13× (γ2) scale-up + 10⁷
 - `docs/PART_XI.md` — the Manufacture Theorem, extended census, hit-driven avenue (§53–§56)
 - `docs/PART_XII.md` — census-gap repair, sitting classification, 26 new exceptional tuples (§57–§61)
 - `docs/PART_XIII.md` — radical-collapse dichotomy, scaled censuses, type-III hit-free phenomenon (§62–§67)
+- `docs/PART_XIV.md` — unitary-divisor parametrization, closed WP-17a census, refutation of type-III silence (§68–§72)
 - `docs/PARTS_0-VI_SUMMARY.md` — distilled summary of Parts 0–VI
 
 ## Status legend
