@@ -1,0 +1,27 @@
+== T9a: add-lift template (1,1,p^2,q^4,-r^k): usable-triple classification + Lambda5 formula ==
+orphan-1: p=485 q=16 r=67 k=3  H=300763  PC=True ND=True  q5=1.1383
+   usable triple abs-multisets: brute == predicted 5-pair list: True  (|brute|=5)
+   l1 (1,H-1): Lambda = 1.2429
+   l2 (2,H-2): Lambda = 1.5802
+   l3 (p2,H-p2): Lambda = 1.8391
+   l4 (q4,H-q4): Lambda = 1.5580
+   l5 (1+p2,1+q4): Lambda = 2.4962
+   merge branch terms: [(1.2429, (0, 3)), (1.2429, (1, 3)), (1.2429, (2, 3))]
+   Lambda5 formula = 1.2429   brute force = 1.2429   match: True
+   eps5 = 0.2429  (q5-1)/2 = 0.0691  class = DEEP
+orphan-2: p=20816 q=119 r=859 k=3  H=633839779  PC=True ND=True  q5=1.0448
+   usable triple abs-multisets: brute == predicted 5-pair list: True  (|brute|=5)
+   l1 (1,H-1): Lambda = 1.3364
+   l2 (2,H-2): Lambda = 1.4288
+   l3 (p2,H-p2): Lambda = 1.6824
+   l4 (q4,H-q4): Lambda = 1.6198
+   l5 (1+p2,1+q4): Lambda = 2.3589
+   merge branch terms: [(1.3364, (0, 2)), (1.3364, (1, 2)), (1.3364, (2, 3))]
+   Lambda5 formula = 1.3364   brute force = 1.3364   match: True
+   eps5 = 0.3364  (q5-1)/2 = 0.0224  class = DEEP
+== T9b: companion triples (v, v, -2v) on the MITM q>1 stratum: prevalence and binding ==
+q>1 MITM tuples: 136; with >=1 usable companion triple: 0; companion binds below PD-min: 0
+== T9c: 2 + p^2 + q^4 = r^k, r odd in {3,7} mod 8, non-PP, r<=4999, r^k<=1e18 ==
+solutions: 2
+  2 + 485^2 + 16^4 = 67^3:  q5=1.1383  R5=64990  ND=True
+  2 + 20816^2 + 119^4 = 859^3:  q5=1.0448  R5=265979042  ND=True

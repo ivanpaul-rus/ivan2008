@@ -1,0 +1,72 @@
+== R1: sitting classification (partition / merge / coincidental) ==
+tuples: 3016 (3000 random PC+ND + 16 exceptional); coincidence-class tuples: 370
+usable triples: type I (partition) = 124338, type II (merge) = 88860, type III (coincidental) = 1442
+THEOREM CHECK - type III on coincidence-free tuples: 1354 (expect 0)
+  III example: tuple (107, 80, 89, -49, -227) triple (-276, 138, 138)
+  III example: tuple (107, 80, 89, -49, -227) triple (-138, -138, 276)
+  III example: tuple (107, 80, 89, -49, -227) triple (-138, 276, -138)
+  III example: tuple (107, 80, 89, -49, -227) triple (138, 138, -276)
+  III example: tuple (47, -193, -195, 178, 163) triple (-225, 15, 210)
+== R2: inverse manufacture (type-I inversion of abc hits, |t|,|s| <= 64) ==
+hits recomputed: 33 (consistent with Part XI Q3)
+candidates: 6479872; distinct tuples: 2986212; PC+ND+usable: 97832; q5>1: 0
+max embedded q5: 0.8494
+unit-split (|t|=|s|=1) admissible embeddings: 120 (Part XI measured 60 without the global sign flip)
+== R3: k=1 census, r <= 1e6, all sub-cases of the add-lift template ==
+n=5 (alpha)+(beta): exactly one of p,q even: solutions = 4940; q>1 = 5: [(911, 2, 829939, 1.0606), (19, 8, 4459, 1.0312), (125, 8, 19723, 1.0097), (125, 14, 54043, 1.1496), (128, 23, 296227, 1.0491)]
+n=5 (alpha)+(beta): exactly one of p,q even: criterion violations = 4: [(182, 5, 33751, 0.6048), (95, 8, 13123, 0.6438), (239, 26, 514099, 0.6009), (593, 28, 966307, 0.6043)]
+n=5 (alpha)+(beta): exactly one of p,q even: q>1 members with squarefree r (theorem forbids): 0
+n=5 (gamma) p,q odd [NEW sub-family]: solutions = 2280; q>1 = 2: [(139, 25, 409948, 1.116), (11, 31, 923644, 1.04)]
+n=5 (gamma) p,q odd [NEW sub-family]: criterion violations = 4: [(71, 11, 19684, 0.6236), (239, 13, 85684, 0.6072), (551, 23, 583444, 0.6026), (91, 29, 715564, 0.756)]
+n=5 (gamma) p,q odd [NEW sub-family]: q>1 members with squarefree r (theorem forbids): 0
+n=6 k=1: solutions = 4457; q>1 = 3: [(297, 5, 88837, 1.0686), (151, 19, 153125, 1.0366), (41, 27, 533125, 1.0012)]
+n=6 k=1: criterion violations = 3: [(103, 3, 10693, 0.7618), (157, 9, 31213, 0.9703), (301, 13, 119165, 0.5856)]
+== R3b: full-inventory DEEP audit of all q>1 k=1 members (r <= 1e6) ==
+  n=5: 2 + 911^2 + 2^4 = 829939: r = {11: 2, 19: 3}; q=1.0606 Lambda=1.0855 eps=0.0855 (q-1)/2=0.0303 DEEP=True
+  n=5: 2 + 19^2 + 8^4 = 4459: r = {7: 3, 13: 1}; q=1.0312 Lambda=1.0678 eps=0.0678 (q-1)/2=0.0156 DEEP=True
+  n=5: 2 + 125^2 + 8^4 = 19723: r = {11: 2, 163: 1}; q=1.0097 Lambda=1.7746 eps=0.7746 (q-1)/2=0.0049 DEEP=True
+  n=5: 2 + 125^2 + 14^4 = 54043: r = {11: 1, 17: 3}; q=1.1496 Lambda=1.7014 eps=0.7014 (q-1)/2=0.0748 DEEP=True
+  n=5: 2 + 128^2 + 23^4 = 296227: r = {43: 1, 83: 2}; q=1.0491 Lambda=1.4181 eps=0.4181 (q-1)/2=0.0246 DEEP=True
+  n=5: 2 + 139^2 + 25^4 = 409948: r = {2: 2, 7: 1, 11: 4}; q=1.1160 Lambda=1.3312 eps=0.3312 (q-1)/2=0.0580 DEEP=True
+  n=5: 2 + 11^2 + 31^4 = 923644: r = {2: 2, 17: 3, 47: 1}; q=1.0400 Lambda=1.1825 eps=0.1825 (q-1)/2=0.0200 DEEP=True
+  n=6: 3 + 297^2 + 5^4 = 88837: r = {7: 4, 37: 1}; q=1.0686 Lambda=1.3883 eps=0.3883 (q-1)/2=0.0343 DEEP=True
+  n=6: 3 + 151^2 + 19^4 = 153125: r = {5: 5, 7: 2}; q=1.0366 Lambda=1.2852 eps=0.2852 (q-1)/2=0.0183 DEEP=True
+  n=6: 3 + 41^2 + 27^4 = 533125: r = {5: 4, 853: 1}; q=1.0012 Lambda=1.2295 eps=0.2295 (q-1)/2=0.0006 DEEP=True
+  n=5: 2 + 485^2 + 16^4 = 67^3: r^k = {67: 3}; q=1.1383 Lambda=1.2429 eps=0.2429 (q-1)/2=0.0691 DEEP=True
+  n=5: 2 + 20816^2 + 119^4 = 859^3: r^k = {859: 3}; q=1.0448 Lambda=1.3364 eps=0.3364 (q-1)/2=0.0224 DEEP=True
+  n=5: 2 + 19^2 + 8^4 = 4459^1: r^k = {7: 3, 13: 1}; q=1.0312 Lambda=1.0678 eps=0.0678 (q-1)/2=0.0156 DEEP=True
+  n=5: 2 + 125^2 + 8^4 = 19723^1: r^k = {11: 2, 163: 1}; q=1.0097 Lambda=1.7746 eps=0.7746 (q-1)/2=0.0049 DEEP=True
+== R5: (gamma2) k=2 census via (r-p)(r+p) = q^4+2, q <= 999 ==
+(gamma2) k=2 members (q<=999): 1666; of the d=1 identity family: 332, with q5>1: 1
+(gamma2) q5>1 = 18: [(195313, 25, 195314, 1.014), (9911, 43, 10082, 1.0289), (22201, 53, 22378, 1.0548), (40690103, 125, 40690106, 1.0528), (2809, 149, 22378, 1.0548), (239, 169, 28562, 1.1212), (771521, 223, 773122, 1.0961), (273071, 281, 284258, 1.0135), (165649, 337, 200842, 1.0159), (113569, 407, 200842, 1.0159), (356959, 433, 403202, 1.0062), (145877263, 625, 145877786, 1.009), (1297321, 683, 1378642, 1.0207), (1161161, 683, 1251362, 1.008), (76945751, 811, 76948562, 1.0357), (2998351, 841, 3080642, 1.0873), (2960513287, 875, 2960513386, 1.0391), (336594271, 983, 336595658, 1.0061)]
+(gamma2) criterion violations = 1: [(7, 5, 26, 0.9564)]
+  (gamma2) 2 + 195313^2 + 25^4 = 195314^2: q5=1.0140 Lambda=1.2700 eps=0.2700 (q5-1)/2=0.0070 DEEP=True
+  (gamma2) 2 + 9911^2 + 43^4 = 10082^2: q5=1.0289 Lambda=1.3055 eps=0.3055 (q5-1)/2=0.0145 DEEP=True
+  (gamma2) 2 + 22201^2 + 53^4 = 22378^2: q5=1.0548 Lambda=1.5823 eps=0.5823 (q5-1)/2=0.0274 DEEP=True
+  (gamma2) 2 + 40690103^2 + 125^4 = 40690106^2: q5=1.0528 Lambda=1.4472 eps=0.4472 (q5-1)/2=0.0264 DEEP=True
+  (gamma2) 2 + 2809^2 + 149^4 = 22378^2: q5=1.0548 Lambda=1.5823 eps=0.5823 (q5-1)/2=0.0274 DEEP=True
+  (gamma2) 2 + 239^2 + 169^4 = 28562^2: q5=1.1212 Lambda=1.2392 eps=0.2392 (q5-1)/2=0.0606 DEEP=True
+  (gamma2) 2 + 771521^2 + 223^4 = 773122^2: q5=1.0961 Lambda=1.3296 eps=0.3296 (q5-1)/2=0.0481 DEEP=True
+  (gamma2) 2 + 273071^2 + 281^4 = 284258^2: q5=1.0135 Lambda=1.2808 eps=0.2808 (q5-1)/2=0.0067 DEEP=True
+  (gamma2) 2 + 165649^2 + 337^4 = 200842^2: q5=1.0159 Lambda=1.5238 eps=0.5238 (q5-1)/2=0.0079 DEEP=True
+  (gamma2) 2 + 113569^2 + 407^4 = 200842^2: q5=1.0159 Lambda=1.5238 eps=0.5238 (q5-1)/2=0.0079 DEEP=True
+  (gamma2) 2 + 356959^2 + 433^4 = 403202^2: q5=1.0062 Lambda=1.2712 eps=0.2712 (q5-1)/2=0.0031 DEEP=True
+  (gamma2) 2 + 145877263^2 + 625^4 = 145877786^2: q5=1.0090 Lambda=1.4546 eps=0.4546 (q5-1)/2=0.0045 DEEP=True
+  (gamma2) 2 + 1297321^2 + 683^4 = 1378642^2: q5=1.0207 Lambda=1.5310 eps=0.5310 (q5-1)/2=0.0103 DEEP=True
+  (gamma2) 2 + 1161161^2 + 683^4 = 1251362^2: q5=1.0080 Lambda=1.2724 eps=0.2724 (q5-1)/2=0.0040 DEEP=True
+  (gamma2) 2 + 76945751^2 + 811^4 = 76948562^2: q5=1.0357 Lambda=1.4728 eps=0.4728 (q5-1)/2=0.0179 DEEP=True
+  (gamma2) 2 + 2998351^2 + 841^4 = 3080642^2: q5=1.0873 Lambda=1.5453 eps=0.5453 (q5-1)/2=0.0437 DEEP=True
+  (gamma2) 2 + 2960513287^2 + 875^4 = 2960513386^2: q5=1.0391 Lambda=1.5347 eps=0.5347 (q5-1)/2=0.0196 DEEP=True
+  (gamma2) 2 + 336594271^2 + 983^4 = 336595658^2: q5=1.0061 Lambda=1.4128 eps=0.4128 (q5-1)/2=0.0030 DEEP=True
+== R5b: classification carry-over (Thm 45.2) on sub-family members ==
+  (alpha) 4459: |full inventory| = 30, equals predicted T1..T5 (up to sign): True
+  (gamma1) 409948: |full inventory| = 30, equals predicted T1..T5 (up to sign): True
+  (gamma1) 923644: |full inventory| = 30, equals predicted T1..T5 (up to sign): True
+  (gamma2) 314^2: |full inventory| = 30, equals predicted T1..T5 (up to sign): True
+  (gamma2) 1202^2: |full inventory| = 30, equals predicted T1..T5 (up to sign): True
+== R4: consistency: k=1 + k>=2 counts must reproduce Part XI Q2 (r <= 49999) ==
+n=5 r<=49999: k=1 solutions = 501, k>=2 solutions = 4, total = 505 (Part XI Q2: 505)
+n=5 r<=49999: k=1 q>1 = 2 [(19, 8, 4459), (125, 8, 19723)]; k>=2 q>1 = 2 (67^3, 859^3); total 4 (Part XI: 4)
+n=5 r<=49999: k=1 violations = 2 (Part XI: 2, both k=1)
+n=6 r<=49999: k=1 solutions = 405, k>=2 solutions = 9, total = 414 (Part XI Q2: 414)
+n=6 r<=49999: k=1 q>1 = 0; k>=2 q>1 = 5; total 5 (Part XI: 5)

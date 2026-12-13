@@ -1,1 +1,117 @@
-# ivan2008
+# n-conjecture
+
+A research program toward the **generalized abc conjecture for n variables**: methodologies
+for the *simultaneous* investigation of new avenues, with machine-verified rigorous proofs.
+
+The reference preprint studied for methodology is
+[The abc conjecture (preprint)](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf);
+the program adopts its probe-and-saving / transport methodology and extends it to the
+n-term setting (n = 3, 4, 5, with n ≥ 6 reconnaissance queued).
+
+## Conventions
+
+- Tuple: (a₁, …, a_n) ∈ (ℤ∖{0})ⁿ, Σaᵢ = 0. **PC** = pairwise coprime, **ND** = no vanishing proper subsum.
+- H = max|aᵢ|, R = rad(∏|aᵢ|), quality **q = log H / log R**.
+- Heights hᵢ = log|aᵢ| (sorted x₁ ≤ … ≤ x_n), rᵢ = log rad|aᵢ|, defect κᵢ = hᵢ − rᵢ.
+- Merge M = {i,j}, s = aᵢ+aⱼ: u_M = rᵢ+rⱼ, w_M = log rad|s|, **D_M = u_M − w_M**;
+  inflationary ⟺ D_M < 0; visible ⟺ log H_M ≥ log H; frozen ⟺ H_M ≤ 3.
+- Transfer constant Λ⁺(T) = log(g·rad(x′)rad(y′)rad(z′))/log R for a vanishing triple T = (x,y,z)
+  with g = gcd(x,y,z), (x′,y′,z′) = T/g — the **g-corrected** (primitivity-safe) constant.
+
+## The conjecture ladder
+
+- **N(n)** (Browkin–Brzeziński-type n-conjecture): q_n bounded (exponent 2n−5 variants).
+- **S(n)**: sup q_n < ∞ over PC+ND n-tuples.
+- **Finiteness-A(δ)** / **A₅(δ)**: finitely many PC+ND tuples with q > 1+δ and ε ≥ δ
+  (ε = transfer surplus), the hypothesis of the Master Reductions.
+- Literature anchors: Ramaekers' strong n-conjecture; Hölzl–Kleine–Stephan 2025
+  (limsup q ≥ 5/3 odd n ≥ 5, ≥ 5/4 even n ≥ 5 — refutes the strong n-conjecture for n ≥ 5);
+  Vojta IMRN 1998; Brownawell–Masser; Voloch; Pasten–Sepúlveda-Manzo arXiv:2406.05083.
+
+## Main results (by part)
+
+| Part | Highlights |
+|---|---|
+| 0–I | Methodology inventory from the reference preprint; formal framework (§§0–6); function-field Wronskian layer; deg(K+D)=0 constraint; 7 new avenues |
+| II | Function-field master bound D_max ≤ r − #nonconst + d_rest − 1 (Thm 7.1); abc + PR″(n,δ) ⟹ H ≤ CR^γ (Thm 9.1); Master Reduction (Thm 11.1) |
+| III | n = 4 decisive case: pair-sum rigidity; defect characterization; sharp single-pair reduction (Thm 17.1); parity theorem (all-odd) |
+| IV | Split calculus: biconditional Lemma 21.3; trichotomy Thm 22.3; abc + Conjecture A ⟹ S(4) (Thm 22.5) |
+| V | Orphan stratum; Silence Theorem (abc provably silent on the record, ε* = 0.4158 > q−1); Nagell structural theorem; abc + Finiteness-A ⟺ S(4) modulo abc |
+| VI | Closure-triple completeness (Lemma 30.0, (B)⟺(C)); transfer classification; convex optimality (Thm 30.2); Depth Dichotomy (0 middle-zone on 147 436 + 4 190 102 tuples); corrected Master Reduction Thm 31.6; new Nagell orphans (1+1501²+31⁴=147³) |
+| VII | **n = 5 transfer calculus**: parity theorem (exactly one even entry); PC-merges-contain-even-entry; 25 identity triples; unconditionality (Lemma 36.2, verified); enumerability replaces Lemma 30.0; **primitivity correction (d)** with g-corrected Λ⁺; Master Reduction Thm 37.4 (abc + {A₅(δ)} ⟹ S(5)); both n = 5 orphans DEEP |
+| VIII | Λ⁺ audit of the n = 4 MITM stratum (24/112/0 invariant under all three inventories); n = 5 census B = 40 (12 q>1, all DEEP, all merge-frozen); d-vector realizability classification (781 shapes: 1 + 24 vacuous + 144 + 336 + 276) |
+| IX | **Family-level classification** for the add-lift template (1,1,p²,q⁴,−r^k): usable triples = exactly 5 pairs (Thm 45.1); explicit Λ⁵ formula (Thm 45.2); conditional silence along the family; companion family absent on the MITM stratum (WP-4 closed); add-lift search to r ≤ 4999: exactly 2 solutions |
+| X | **Parity program, second-order lifting, deepness audit**: general parity theorem (Thm 49.1); n = 6 merge inventory (≤ 15 PC merges, disjointness refuted); template (1,1,1,p²,q⁴,−r^k): original inventory = 3, full inventory = L₆ (7), **5 new q₆ > 1 tuples all DEEP** (record q₆ = 1.3339 at 3+281²+37⁴ = 5⁹); n = 5 family audit: **2 new k = 1 exceptional tuples** (4459 = 7³·13, 19723 = 11²·163), 0 criterion violations among q₅ > 1 |
+| XI | **The Manufacture Theorem (Thm 53.1)**: a non-DEEP exceptional 5-tuple manufactures a primitive abc hit with q > 2q₅/(q₅+1) > 1; quantitative silence transfer (Thm 53.2/53.3); auxiliary-hit theorem (Thm 53.4) merges WP-10 with WP-14; manufacture disjunction 16/16 on the known exceptional set; exceptional sets stable to r ≤ 49 999 (4 q>1 members n = 5, 5 n = 6, all DEEP); all 4 criterion violations have q < 1; hit census (33 hits, q > 1.25, c ≤ 10⁶) and first inverse-manufacture scan: 60 admissible embeddings, **0 exceptional** (max q₅ = 0.7398) |
+| XII | **Census-gap repair (ledger (q))**: Prop 45.0(i)/(iv) circular and false — sub-family (γ) (p, q both odd) is inhabited with k ∈ {1, 2} (counterexample 2+313²+5⁴ = 314²); corrected trichotomy (Prop 57.1); **infinite k = 2 identity family** (Thm 57.2); c-vector sitting trichotomy (Thm 58.1) after refuting the coincidence conjecture (ledger (r)); **26 new exceptional tuples, all DEEP** (n = 5: 23 incl. 18 at k = 2; n = 6: 3), k = 1 record q₅ = 1.1496 at 2+125²+14⁴ = 54043 (11·17³), Ljunggren tuple 2+239²+13⁸ = 28562² (q₅ = 1.1212); k = 1 squarefree exclusion (Thm 60.1); inverse manufacture to 97 832 embeddings, 0 exceptional |
+| XIII | **Radical-collapse dichotomy (Thm 62.1)**: qₙ > 1 ⟺ rad(p)rad(q) < r/rad(r) for every k = 1 member — the powerful-r phenomenon proved (WP-20 core), verified exactly on 90 190 members, sharp (margin 1.002); (γ2) census scaled 13× to q ≤ 9999 (21 747 members, d = 1 family = 3332 exactly, **15 new exceptional**), k = 1 census scaled 10× to r ≤ 10⁷ (**11 new exceptional**, **new overall record q₆ = 1.4305** at 3+2187²+25⁴ = 5173597 = 11³·13²·23, both p, q powerful); 61 exceptional tuples total, 36 audited DEEP, 0 failures; 18 criterion violations all q < 1; inversion at splits ≤ 256 (170 596 embeddings, 0 exceptional); **type-III hit-free phenomenon**: 0/564 accidental-type abc triples (Conjecture 66.2, WP-19 sharpened) |
+
+## Headline theorems (proved + machine-verified)
+
+1. **Parity structure of PC n-tuples**: n even ⟹ all entries odd; n odd ⟹ exactly one even entry.
+2. **n = 4**: S(4) ⟺ Finiteness-A(δ), δ>0, modulo abc (Thm 31.6); Depth Dichotomy verified on
+   ~4.3M tuples + adversarial strata (0 middle-zone).
+3. **n = 5**: abc + {A₅(δ): δ>0} ⟹ S(5) (Thm 37.4); the transfer inventory is *finitely
+   enumerable* (no completeness lemma needed); every q₅ > 1 tuple found (census B = 25/40 +
+   2 orphans) is DEEP — abc silent on the entire known n = 5 exceptional set.
+4. **Add-lift family** (1,1,p²,q⁴,−r^k), 2+p²+q⁴ = r^k: complete 5-triple classification,
+   explicit Λ⁵, conditional silence; exactly two solutions to 10¹⁸ (67³ and 859³, both k = 3).
+
+## Corrections ledger (self-auditing)
+
+- (a) PR′ → PR″ (single-pair); (b) example family replaced by (1,3,M,−M−4), M ≡ 1 mod 6;
+- (c) single-threshold A(ε₀/2) → family {A(δ)};
+- (d) **primitivity gap**: direct-triple transfer valid only for primitive triples; all constants
+  use g-corrected Λ⁺; verified *inert* on every tested stratum (Part VIII M1);
+- (e) R₅ = rad(p)rad(q)rad(r) — no factor 2 for unit entries; (f) N1 classifier bugs fixed;
+- (g) two census tuples reclassified naive-CASE-1 → DEEP under Λ⁺; (h) WP-1 closed, inert;
+- (i) census extended to B = 40: the q₅ > 1 stratum is merge-frozen (0 visible PC merges) and entirely DEEP;
+- (j) family-level classification supersedes per-tuple brute force; (k) WP-4 closed;
+- (l) n = 5 merge-stability upgraded to a lemma (V(merged) ⊆ V(original)); (m) at n = 6 merge-stability fails — full inventory is exactly L₆ (7 multisets); (n) n = 6 PC-merge disjointness refuted (up to 15 = C(6,2) merges, attained);
+- (o) Part X Cor 51.1: q₅(95, 8, 13123, 1) = **0.6438**, not 0.768 (transcription; margin −1.6635 re-verifies); (p) the embedding "inversion bound q₅ < q/(2−q)" downgraded from claim to open hypothesis — Q3 measures max embedded q₅ = 0.7398 against source hits ≥ 1.25;
+- (q) **Part IX Prop 45.0(i)/(iv) circular and false as stated** — sub-family (γ) (p, q both odd, r even, k ∈ {1,2}) missed by every prior search; corrected by Prop 57.1 + censuses of Part XII (26 new exceptional tuples, all DEEP); (r) Part XII's sitting-conjecture (type III ⟹ entry coincidences) refuted — replaced by the c-vector trichotomy (Thm 58.1).
+
+## Verifiers
+
+Pure-Python, exact integer arithmetic (SPF sieve + deterministic Miller–Rabin + Pollard rho);
+no third-party dependencies.
+
+```bash
+python3 verifiers/verify_part2.py   # Part II harness
+python3 verifiers/verify_part3.py   # Part III: Tests A–F
+python3 verifiers/verify_part4.py   # Part IV: split calculus
+python3 verifiers/verify_part5.py   # Part V: K1–K4
+python3 verifiers/verify_part5b.py  # Part V: K5 Nagell enumeration (r ≤ 99)
+python3 verifiers/verify_part6.py   # Part VI: L2a/L2b/L4
+python3 verifiers/verify_part6b.py  # Part VI: L1/L2c/L2d/L4b
+python3 verifiers/verify_part6c.py  # Part VI: Dichotomy classification (24/112/0)
+python3 verifiers/verify_part7.py   # Part VII: N0/N1/N3/N4/N2
+python3 verifiers/verify_part7b.py  # Part VII: N2b/N1b/N3b/N4b
+python3 verifiers/verify_part7c.py  # Part VII: N5a/N5b/N6 (naive vs Λ⁺)
+python3 verifiers/verify_part8.py   # Part VIII: M1/M2/M3
+python3 verifiers/verify_part9.py   # Part IX: T9a/T9b/T9c
+python3 verifiers/verify_part10.py  # Part X: P1/P2/P3
+python3 verifiers/verify_part11.py  # Part XI: Q1/Q2/Q3
+python3 verifiers/verify_part12.py  # Part XII: R1/R2/R3/R3b/R5/R5b/R4
+python3 verifiers/verify_part13.py  # Part XIII: R1/R2/R2b/R3/R4/R5
+```
+
+Run logs for Parts VII–XIII are in `logs/`. Runtime: seconds to a few minutes each;
+the MITM stratum (verify_part8.py M1, verify_part9.py T9b) takes ~2–3 minutes,
+verify_part11.py Q2 (census to r ≤ 49 999) and verify_part12.py R3/R5 (~4–6 minutes);
+verify_part13.py runs in ~50 s (SPF sieve to 10⁷ + 13× (γ2) scale-up + 10⁷ k = 1 census).
+
+## Documents
+
+- `docs/PART_VII.md` — the n = 5 transfer calculus (§35–§40)
+- `docs/PART_VIII.md` — invariance audit, deeper census, shape classification (§41–§44)
+- `docs/PART_IX.md` — add-lift template classification (§45–§48)
+- `docs/PART_X.md` — parity program, second-order lifting, deepness audit (§49–§52)
+- `docs/PART_XI.md` — the Manufacture Theorem, extended census, hit-driven avenue (§53–§56)
+- `docs/PART_XII.md` — census-gap repair, sitting classification, 26 new exceptional tuples (§57–§61)
+- `docs/PART_XIII.md` — radical-collapse dichotomy, scaled censuses, type-III hit-free phenomenon (§62–§67)
+- `docs/PARTS_0-VI_SUMMARY.md` — distilled summary of Parts 0–VI
+
+## Status legend
+
+▸ proved here ◂ cited ✦ open
