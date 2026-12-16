@@ -1,0 +1,55 @@
+== Q1: manufacture disjunction (DEEP or abc-hit triple) on all known exceptional n=5 tuples ==
+  (-25, -9, 1, 1, 32): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-1, -1, 9, 25, -32): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-32, -1, -1, 9, 25): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-32, -1, -1, 25, 9): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-32, -1, 9, 25, -1): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-25, -9, 1, 32, 1): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-25, 1, 1, 32, -9): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-9, 1, 1, 32, -25): q5=1.0190 eps5=0.1382 DEEP=True maxq(T)=1.9343 2q5/(q5+1)=1.0094 disjunction=OK
+  (-1, -1, -1, -1, 4): q5=2.0000 eps5=1.0000 DEEP=True maxq(T)=2.0000 2q5/(q5+1)=1.3333 disjunction=OK
+  (1, 1, 1, 1, -4): q5=2.0000 eps5=1.0000 DEEP=True maxq(T)=2.0000 2q5/(q5+1)=1.3333 disjunction=OK
+  (-4, 1, 1, 1, 1): q5=2.0000 eps5=1.0000 DEEP=True maxq(T)=2.0000 2q5/(q5+1)=1.3333 disjunction=OK
+  (-1, -1, -1, 4, -1): q5=2.0000 eps5=1.0000 DEEP=True maxq(T)=2.0000 2q5/(q5+1)=1.3333 disjunction=OK
+  (1, 1, 235225, 65536, -300763): q5=1.1383 eps5=0.2429 DEEP=True maxq(T)=0.9158 2q5/(q5+1)=1.0647 disjunction=OK
+  (1, 1, 433305856, 200533921, -633839779): q5=1.0448 eps5=0.3364 DEEP=True maxq(T)=0.7818 2q5/(q5+1)=1.0219 disjunction=OK
+  (1, 1, 361, 4096, -4459): q5=1.0312 eps5=0.0678 DEEP=True maxq(T)=0.9658 2q5/(q5+1)=1.0154 disjunction=OK
+  (1, 1, 15625, 4096, -19723): q5=1.0097 eps5=0.7746 DEEP=True maxq(T)=0.5690 2q5/(q5+1)=1.0048 disjunction=OK
+manufacture disjunction satisfied: 16/16
+== Q2: extended families r<=49999, k odd, non-PP, r^k<=1e18 ==
+n=5 family solutions: 505; n=6 family solutions: 414
+n=5: q5>1 members: 4: [(485, 16, 67, 3, 1.1383), (20816, 119, 859, 3, 1.0448), (19, 8, 4459, 1, 1.0312), (125, 8, 19723, 1, 1.0097)]
+n=5: criterion violations among q5>1: 0; all violations: 2
+  VIOLATION (n=5): 2 + 95^2 + 8^4 = 13123^1: q5=0.6438 (<1)
+  VIOLATION (n=5): 2 + 182^2 + 5^4 = 33751^1: q5=0.6048 (<1)
+n=6: q6>1 members: 5: [(281, 37, 5, 9, 1.3339), (951, 25, 109, 3, 1.0696), (5857, 125, 653, 3, 1.1597), (94109, 25, 2069, 3, 1.1067), (784575, 151, 8509, 3, 1.0889)]
+n=6: criterion violations among q6>1: 0
+n=6: all criterion violations: 2
+  VIOLATION (n=6): 3 + 103^2 + 3^4 = 10693^1: q6=0.7618
+  VIOLATION (n=6): 3 + 157^2 + 9^4 = 31213^1: q6=0.9703
+  3 + 281^2 + 37^4 = 5^9: q6=1.3339 Lambda6=1.4183 eps6=0.4183 (q6-1)/2=0.1670 DEEP=True
+  3 + 951^2 + 25^4 = 109^3: q6=1.0696 Lambda6=1.1230 eps6=0.1230 (q6-1)/2=0.0348 DEEP=True
+  3 + 5857^2 + 125^4 = 653^3: q6=1.1597 Lambda6=1.1764 eps6=0.1764 (q6-1)/2=0.0799 DEEP=True
+  3 + 94109^2 + 25^4 = 2069^3: q6=1.1067 Lambda6=1.4168 eps6=0.4168 (q6-1)/2=0.0533 DEEP=True
+  3 + 784575^2 + 151^4 = 8509^3: q6=1.0889 Lambda6=1.3800 eps6=0.3800 (q6-1)/2=0.0444 DEEP=True
+== Q3: abc hits (a+b=c, c<=1e6, rad(a*b)<=100, q>1.25) and embedding into PC+ND 5-tuples ==
+|A| (n<=1e6, rad(n)<=100): 1884
+abc hits found: 33; top by quality:
+  343 + 59049 + (-59392) = 0: q = 1.5471
+  121 + 255879 + (-256000) = 0: q = 1.4889
+  37 + 32768 + (-32805) = 0: q = 1.4829
+  338 + 390625 + (-390963) = 0: q = 1.4451
+  7168 + 78125 + (-85293) = 0: q = 1.4350
+  3 + 125 + (-128) = 0: q = 1.4266
+  5 + 177147 + (-177152) = 0: q = 1.4127
+  2197 + 700928 + (-703125) = 0: q = 1.4058
+  128 + 109375 + (-109503) = 0: q = 1.3679
+  625 + 2048 + (-2673) = 0: q = 1.3607
+PC+ND usable embeddings: 60; embeddings with q5>1: 0
+top embedded q5 values (all < 1 expected):
+  (-15625, 72, 1, 15551, 1) from hit q=1.2555: q5=0.7398
+  (-15625, 15551, 1, 72, 1) from hit q=1.2555: q5=0.7398
+  (279841, 96, -1, -279935, -1) from hit q=1.3229: q5=0.7180
+  (279841, -279935, -1, 96, -1) from hit q=1.3229: q5=0.7180
+  (125, 4, -1, -127, -1) from hit q=1.4266: q5=0.6778
+  (125, -127, -1, 4, -1) from hit q=1.4266: q5=0.6778

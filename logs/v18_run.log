@@ -1,0 +1,24 @@
+[    0.0s] Part XVIII verifier start
+[    0.4s] building SPF sieve to 1e7+2 ...
+[    2.7s] SPF sieve done
+== Part XVIII: tower of transfer constants, n=6 Master Reduction inputs, identity census at n=6, Lambda_M>1 phenomenon ==
+[    2.7s] self-test: radx vs rad_big (60 values in (1e8,1e9))
+[    2.7s] self-test passed
+== R1: unconditionality / identity-triple census (labels over original value sets) ==
+[    2.7s] exceptional lists verified (25 k=1 + 5 k>=2)
+[    2.8s] R1: n=6 label intersection over 160 PC+ND tuples = exactly 30 identity forms (15 A-type + 15 C-type)
+[    2.8s] R1: n=5 label intersection over 92 PC+ND tuples = exactly 25 identity forms (consistency with Prop 36.1)
+== R2: full tower Lambda_6 on all 30 n=6 exceptionals (direct vs merge branches) ==
+[    3.0s] R2: 30/30 audited: q6 in [1.0012, 1.4305]; Lambda_full = Lambda_direct (tower telescopes) on 30/30; #PC-merges range [8, 15]
+[    3.0s] R2: DEEP (direct branch, Manufacture sense) 30/30; DEEP (full tower) 30/30; min margin Lambda_full-(q6+1)/2 = 0.0882
+[    3.0s] R2: 5^9 record tuple: q6=1.3339 Lambda_dir=1.4183 (recorded 1.4183) Lambda_full=1.4183
+[    3.0s] R2: n=5 orphan tower regression: Lambda5(67^3)=1.2429 (recorded 1.2429), Lambda5(859^3)=1.3364 (recorded 1.3364)
+== R3: merges with Lambda_M > 1 (rad(s) > rad(a_i)*rad(a_j)) -- the recorded Lambda_M<=1 step is false ==
+[    3.0s] R3: adversary (1, 5, 1024, 3, -1033): merge {1024,3} -> (1027, 1, 5, -1033) PC+ND; rad(s)=1027 > rad(a_i)*rad(a_j)=6; Lambda_M = 1.4973 > 1 (exact: 1027 > 6)
+[    3.0s] R3: n=6 sample set: PC merges = 1483, with Lambda_M > 1 (D_M < 0) = 349
+[    3.0s] R3: n=5 sample set: PC merges = 259, with Lambda_M > 1 (D_M < 0) = 116
+== R4: full tower on generic tuples (merge branch live), stratum margins, abc-shadow ==
+[    3.2s] R4: full tower strictly below direct branch on 0/60 generic PC+ND 6-tuples (merge branch live off-family)
+[    3.2s] R4: A_6 margins (Lambda_full-(q6+1)/2), 5 smallest: (0.0882; 951,25), (0.0965; 5857,125), (0.2167; 11247,5), (0.2210; 27,175), (0.2254; 183,121)
+[    3.2s] R4: sup over 30 exceptionals of (q6 - Lambda_full)*log R = 0.0000 at None (O(1)-bounded: transfer defect empirically O(1/log R))
+[    3.2s] ALL DONE

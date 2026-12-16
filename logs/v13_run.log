@@ -1,0 +1,135 @@
+[    0.3s] building SPF sieve to 1e7+2 ...
+[    2.6s] SPF sieve done
+== R1: (gamma2) census via (r-p)(r+p) = q^4+2, q <= 9999 ==
+[   10.8s] R1 factorization phase done
+(gamma2) members (q<=9999): 21747; d=1 identity family: 3332 (expect ~3333), with q5>1: 1
+(gamma2) q5>1 = 33
+  2 + 195313^2 + 25^4 = 195314^2: q5=1.0140 rad(p)rad(q)=976565 rad(s)=13951 collapse_eq_check=True r={2: 1, 7: 2, 1993: 1} d1=True
+  2 + 9911^2 + 43^4 = 10082^2: q5=1.0289 rad(p)rad(q)=426173 rad(s)=71 collapse_eq_check=True r={2: 1, 71: 2} d1=False
+  2 + 22201^2 + 53^4 = 22378^2: q5=1.0548 rad(p)rad(q)=7897 rad(s)=11189 collapse_eq_check=True r=squarefree d1=False
+  2 + 40690103^2 + 125^4 = 40690106^2: q5=1.0528 rad(p)rad(q)=7015535 rad(s)=20345053 collapse_eq_check=True r=squarefree d1=False
+  2 + 2809^2 + 149^4 = 22378^2: q5=1.0548 rad(p)rad(q)=7897 rad(s)=11189 collapse_eq_check=True r=squarefree d1=False
+  2 + 239^2 + 169^4 = 28562^2: q5=1.1212 rad(p)rad(q)=3107 rad(s)=14281 collapse_eq_check=True r=squarefree d1=False
+  2 + 771521^2 + 223^4 = 773122^2: q5=1.0961 rad(p)rad(q)=172049183 rad(s)=161 collapse_eq_check=True r={2: 1, 7: 5, 23: 1} d1=False
+  2 + 273071^2 + 281^4 = 284258^2: q5=1.0135 rad(p)rad(q)=76732951 rad(s)=377 collapse_eq_check=True r={2: 1, 13: 2, 29: 2} d1=False
+  2 + 165649^2 + 337^4 = 200842^2: q5=1.0159 rad(p)rad(q)=137159 rad(s)=100421 collapse_eq_check=True r=squarefree d1=False
+  2 + 113569^2 + 407^4 = 200842^2: q5=1.0159 rad(p)rad(q)=137159 rad(s)=100421 collapse_eq_check=True r=squarefree d1=False
+  2 + 356959^2 + 433^4 = 403202^2: q5=1.0062 rad(p)rad(q)=154563247 rad(s)=449 collapse_eq_check=True r={2: 1, 449: 2} d1=False
+  2 + 145877263^2 + 625^4 = 145877786^2: q5=1.0090 rad(p)rad(q)=104198045 rad(s)=72938893 collapse_eq_check=True r=squarefree d1=False
+  2 + 1297321^2 + 683^4 = 1378642^2: q5=1.0207 rad(p)rad(q)=777937 rad(s)=689321 collapse_eq_check=True r=squarefree d1=False
+  2 + 1161161^2 + 683^4 = 1251362^2: q5=1.0080 rad(p)rad(q)=793072963 rad(s)=791 collapse_eq_check=True r={2: 1, 7: 2, 113: 2} d1=False
+  2 + 76945751^2 + 811^4 = 76948562^2: q5=1.0357 rad(p)rad(q)=373670683 rad(s)=2263193 collapse_eq_check=True r={2: 1, 17: 2, 67: 1, 1987: 1} d1=False
+  2 + 2998351^2 + 841^4 = 3080642^2: q5=1.0873 rad(p)rad(q)=279589 rad(s)=1540321 collapse_eq_check=True r=squarefree d1=False
+  2 + 2960513287^2 + 875^4 = 2960513386^2: q5=1.0391 rad(p)rad(q)=572474945 rad(s)=1480256693 collapse_eq_check=True r=squarefree d1=False
+  2 + 336594271^2 + 983^4 = 336595658^2: q5=1.0061 rad(p)rad(q)=11409385117 rad(s)=3913903 collapse_eq_check=True r={2: 1, 7: 1, 43: 2, 13003: 1} d1=False
+  2 + 466489^2 + 1139^4 = 1378642^2: q5=1.0207 rad(p)rad(q)=777937 rad(s)=689321 collapse_eq_check=True r=squarefree d1=False
+  2 + 724801^2 + 1423^4 = 2150738^2: q5=1.0272 rad(p)rad(q)=1031391823 rad(s)=1037 collapse_eq_check=True r={2: 1, 17: 2, 61: 2} d1=False
+  2 + 15468001^2 + 2111^4 = 16097138^2: q5=1.0102 rad(p)rad(q)=32652950111 rad(s)=2837 collapse_eq_check=True r={2: 1, 2837: 2} d1=False
+  2 + 301137791639^2 + 2659^4 = 301137791722^2: q5=1.0036 rad(p)rad(q)=800725387968101 rad(s)=46804133 collapse_eq_check=True r={2: 1, 14549: 1, 3217: 2} d1=False
+  2 + 172038521^2 + 4021^4 = 172796618^2: q5=1.0084 rad(p)rad(q)=125981951 rad(s)=86398309 collapse_eq_check=True r=squarefree d1=False
+  2 + 352149841537^2 + 4945^4 = 352149842386^2: q5=1.0315 rad(p)rad(q)=133952382030805 rad(s)=91372559 collapse_eq_check=True r={2: 1, 41: 2, 47: 2, 47417: 1} d1=False
+  2 + 44534905037089^2 + 5321^4 = 44534905037098^2: q5=1.0446 rad(p)rad(q)=236970229702350569 rad(s)=285989809 collapse_eq_check=True r={2: 1, 7: 4, 227: 2, 179981: 1} d1=False
+  2 + 668892648503^2 + 5725^4 = 668892649306^2: q5=1.0838 rad(p)rad(q)=40309583291365 rad(s)=82234159 collapse_eq_check=True r={2: 1, 7: 3, 83: 2, 141539: 1} d1=False
+  2 + 530676401^2 + 5887^4 = 531806858^2: q5=1.0056 rad(p)rad(q)=4683796061 rad(s)=24173039 collapse_eq_check=True r={2: 1, 11: 2, 109: 1, 20161: 1} d1=False
+  2 + 248081^2 + 6497^4 = 42211738^2: q5=1.0285 rad(p)rad(q)=1611782257 rad(s)=208969 collapse_eq_check=True r={2: 1, 101: 2, 2069: 1} d1=False
+  2 + 134397649^2 + 8327^4 = 151230338^2: q5=1.0121 rad(p)rad(q)=96534911 rad(s)=75615169 collapse_eq_check=True r=squarefree d1=False
+  2 + 264638321^2 + 9223^4 = 277973522^2: q5=1.0067 rad(p)rad(q)=8811405179 rad(s)=3389921 collapse_eq_check=True r={2: 1, 41: 2, 89: 1, 929: 1} d1=False
+  2 + 92257391^2 + 9353^4 = 127137458^2: q5=1.0043 rad(p)rad(q)=862883378023 rad(s)=7973 collapse_eq_check=True r={2: 1, 7: 2, 17: 2, 67: 2} d1=False
+  2 + 1574636144402359^2 + 9859^4 = 1574636144402362^2: q5=1.0333 rad(p)rad(q)=15524337747662857381 rad(s)=8394388291 collapse_eq_check=True r={2: 1, 71: 2, 89501: 1, 1321: 2} d1=False
+  2 + 40433444839^2 + 9947^4 = 40433565898^2: q5=1.0335 rad(p)rad(q)=8207989302317 rad(s)=20441641 collapse_eq_check=True r={2: 1, 11: 1, 23: 2, 43: 2, 1879: 1} d1=False
+(gamma2) criterion violations = 1 (first 20): [(7, 5, 26, 0.9564)]
+(gamma2) q5>1 with r <= 10000000: 15 (full DEEP audit below); deferred r > 10000000: 18
+  DEEP 2 + 195313^2 + 25^4 = 195314^2: q5=1.0140 Lambda=1.2700 eps=0.2700 (q5-1)/2=0.0070 DEEP=True
+  DEEP 2 + 9911^2 + 43^4 = 10082^2: q5=1.0289 Lambda=1.3055 eps=0.3055 (q5-1)/2=0.0145 DEEP=True
+  DEEP 2 + 22201^2 + 53^4 = 22378^2: q5=1.0548 Lambda=1.5823 eps=0.5823 (q5-1)/2=0.0274 DEEP=True
+  DEEP 2 + 2809^2 + 149^4 = 22378^2: q5=1.0548 Lambda=1.5823 eps=0.5823 (q5-1)/2=0.0274 DEEP=True
+  DEEP 2 + 239^2 + 169^4 = 28562^2: q5=1.1212 Lambda=1.2392 eps=0.2392 (q5-1)/2=0.0606 DEEP=True
+  DEEP 2 + 771521^2 + 223^4 = 773122^2: q5=1.0961 Lambda=1.3296 eps=0.3296 (q5-1)/2=0.0481 DEEP=True
+  DEEP 2 + 273071^2 + 281^4 = 284258^2: q5=1.0135 Lambda=1.2808 eps=0.2808 (q5-1)/2=0.0067 DEEP=True
+  DEEP 2 + 165649^2 + 337^4 = 200842^2: q5=1.0159 Lambda=1.5238 eps=0.5238 (q5-1)/2=0.0079 DEEP=True
+  DEEP 2 + 113569^2 + 407^4 = 200842^2: q5=1.0159 Lambda=1.5238 eps=0.5238 (q5-1)/2=0.0079 DEEP=True
+  DEEP 2 + 356959^2 + 433^4 = 403202^2: q5=1.0062 Lambda=1.2712 eps=0.2712 (q5-1)/2=0.0031 DEEP=True
+  DEEP 2 + 1297321^2 + 683^4 = 1378642^2: q5=1.0207 Lambda=1.5310 eps=0.5310 (q5-1)/2=0.0103 DEEP=True
+  DEEP 2 + 1161161^2 + 683^4 = 1251362^2: q5=1.0080 Lambda=1.2724 eps=0.2724 (q5-1)/2=0.0040 DEEP=True
+  DEEP 2 + 2998351^2 + 841^4 = 3080642^2: q5=1.0873 Lambda=1.5453 eps=0.5453 (q5-1)/2=0.0437 DEEP=True
+  DEEP 2 + 466489^2 + 1139^4 = 1378642^2: q5=1.0207 Lambda=1.5310 eps=0.5310 (q5-1)/2=0.0103 DEEP=True
+  DEEP 2 + 724801^2 + 1423^4 = 2150738^2: q5=1.0272 Lambda=1.2188 eps=0.2188 (q5-1)/2=0.0136 DEEP=True
+== R2: k=1 census, r <= 1e7, all sub-cases ==
+[   11.2s] n=5 (alpha)+(beta) done
+n=5 (alpha)+(beta): solutions = 28558; q>1 = 7: [(911, 2, 829939, 1.0606), (19, 8, 4459, 1.0312), (125, 8, 19723, 1.0097), (125, 14, 54043, 1.1496), (128, 23, 296227, 1.0491), (832, 25, 1082851, 1.0751), (2048, 25, 4584931, 1.0796)]
+n=5 (alpha)+(beta): criterion violations = 5: [(1871, 2, 3500659, 0.6468), (182, 5, 33751, 0.6048), (95, 8, 13123, 0.6438), (239, 26, 514099, 0.6009), (593, 28, 966307, 0.6043)]
+n=5 (alpha)+(beta): q>1 members with squarefree r (Thm 60.1 forbids): 0
+[   11.4s] n=5 (gamma1) p,q odd done
+n=5 (gamma1) p,q odd: solutions = 13804; q>1 = 3: [(139, 25, 409948, 1.116), (11, 31, 923644, 1.04), (527, 49, 6042532, 1.0002)]
+n=5 (gamma1) p,q odd: criterion violations = 6: [(71, 11, 19684, 0.6236), (239, 13, 85684, 0.6072), (551, 23, 583444, 0.6026), (91, 29, 715564, 0.756), (1501, 31, 3176524, 0.6665), (1093, 35, 2695276, 0.6003)]
+n=5 (gamma1) p,q odd: q>1 members with squarefree r (Thm 60.1 forbids): 0
+[   11.7s] n=6 k=1 done
+n=6 k=1: solutions = 26081; q>1 = 11: [(297, 5, 88837, 1.0686), (1323, 5, 1750957, 1.0954), (1061, 7, 1128125, 1.0348), (1169, 9, 1373125, 1.1456), (1331, 9, 1778125, 1.2569), (151, 19, 153125, 1.0366), (2209, 19, 5010005, 1.0075), (2187, 25, 5173597, 1.4305), (41, 27, 533125, 1.0012), (389, 43, 3570125, 1.0855), (361, 47, 5010005, 1.0075)]
+n=6 k=1: criterion violations = 6: [(103, 3, 10693, 0.7618), (157, 9, 31213, 0.9703), (301, 13, 119165, 0.5856), (2721, 25, 7794469, 0.6251), (1191, 29, 2125765, 0.5823), (2991, 29, 9653365, 0.7434)]
+== R2b: DEEP audits of all q>1 k=1 members (r <= 1e7) ==
+  n=5: 2 + 911^2 + 2^4 = 829939: r = {11: 2, 19: 3}; q=1.0606 Lambda=1.0855 eps=0.0855 (q-1)/2=0.0303 DEEP=True
+  n=5: 2 + 19^2 + 8^4 = 4459: r = {7: 3, 13: 1}; q=1.0312 Lambda=1.0678 eps=0.0678 (q-1)/2=0.0156 DEEP=True
+  n=5: 2 + 125^2 + 8^4 = 19723: r = {11: 2, 163: 1}; q=1.0097 Lambda=1.7746 eps=0.7746 (q-1)/2=0.0049 DEEP=True
+  n=5: 2 + 125^2 + 14^4 = 54043: r = {11: 1, 17: 3}; q=1.1496 Lambda=1.7014 eps=0.7014 (q-1)/2=0.0748 DEEP=True
+  n=5: 2 + 128^2 + 23^4 = 296227: r = {43: 1, 83: 2}; q=1.0491 Lambda=1.4181 eps=0.4181 (q-1)/2=0.0246 DEEP=True
+  n=5: 2 + 832^2 + 25^4 = 1082851: r = {7: 4, 11: 1, 41: 1}; q=1.0751 Lambda=1.5334 eps=0.5334 (q-1)/2=0.0375 DEEP=True
+  n=5: 2 + 2048^2 + 25^4 = 4584931: r = {13: 1, 31: 2, 367: 1}; q=1.0796 Lambda=1.7157 eps=0.7157 (q-1)/2=0.0398 DEEP=True
+  n=5: 2 + 139^2 + 25^4 = 409948: r = {2: 2, 7: 1, 11: 4}; q=1.1160 Lambda=1.3312 eps=0.3312 (q-1)/2=0.0580 DEEP=True
+  n=5: 2 + 11^2 + 31^4 = 923644: r = {2: 2, 17: 3, 47: 1}; q=1.0400 Lambda=1.1825 eps=0.1825 (q-1)/2=0.0200 DEEP=True
+  n=5: 2 + 527^2 + 49^4 = 6042532: r = {2: 2, 19: 1, 43: 3}; q=1.0002 Lambda=1.3311 eps=0.3311 (q-1)/2=0.0001 DEEP=True
+  n=6: 3 + 297^2 + 5^4 = 88837: r = {7: 4, 37: 1}; q=1.0686 Lambda=1.3883 eps=0.3883 (q-1)/2=0.0343 DEEP=True
+  n=6: 3 + 1323^2 + 5^4 = 1750957: r = {13: 1, 367: 2}; q=1.0954 Lambda=1.3154 eps=0.3154 (q-1)/2=0.0477 DEEP=True
+  n=6: 3 + 1061^2 + 7^4 = 1128125: r = {5: 5, 19: 2}; q=1.0348 Lambda=1.3215 eps=0.3215 (q-1)/2=0.0174 DEEP=True
+  n=6: 3 + 1169^2 + 9^4 = 1373125: r = {5: 4, 13: 3}; q=1.1456 Lambda=1.4277 eps=0.4277 (q-1)/2=0.0728 DEEP=True
+  n=6: 3 + 1331^2 + 9^4 = 1778125: r = {5: 5, 569: 1}; q=1.2569 Lambda=1.6112 eps=0.6112 (q-1)/2=0.1284 DEEP=True
+  n=6: 3 + 151^2 + 19^4 = 153125: r = {5: 5, 7: 2}; q=1.0366 Lambda=1.2852 eps=0.2852 (q-1)/2=0.0183 DEEP=True
+  n=6: 3 + 2209^2 + 19^4 = 5010005: r = {5: 1, 7: 2, 11: 2, 13: 2}; q=1.0075 Lambda=1.5185 eps=0.5185 (q-1)/2=0.0037 DEEP=True
+  n=6: 3 + 2187^2 + 25^4 = 5173597: r = {11: 3, 13: 2, 23: 1}; q=1.4305 Lambda=1.7983 eps=0.7983 (q-1)/2=0.2153 DEEP=True
+  n=6: 3 + 41^2 + 27^4 = 533125: r = {5: 4, 853: 1}; q=1.0012 Lambda=1.2295 eps=0.2295 (q-1)/2=0.0006 DEEP=True
+  n=6: 3 + 389^2 + 43^4 = 3570125: r = {5: 3, 13: 4}; q=1.0855 Lambda=1.3360 eps=0.3360 (q-1)/2=0.0428 DEEP=True
+  n=6: 3 + 361^2 + 47^4 = 5010005: r = {5: 1, 7: 2, 11: 2, 13: 2}; q=1.0075 Lambda=1.5185 eps=0.5185 (q-1)/2=0.0037 DEEP=True
+== R3: inverse manufacture, top 6 hits, |t|,|s| <= 256 ==
+hits recomputed: 33; top 6: [(343, 59049, 1.5471), (121, 255879, 1.4889), (37, 32768, 1.4829), (338, 390625, 1.4451), (7168, 78125, 1.435), (3, 125, 1.4266)]
+[   40.5s] R3 inversion scan done
+candidates: 18853900; distinct PC+ND+usable: 170596; q5>1: 0
+max embedded q5: 0.9360
+== R4: radical-collapse dichotomy: exact equivalence check on all k=1 members ==
+members checked: 68443; mismatches (core form vs R < r vs float q>1): 0 (expect 0)
+tightness: r/rad(r) vs rad(p)rad(q) for all q>1 k=1 members:
+  (911,2,829939): q=1.0606 core=3971 pair_radical=1822 margin=2.179 p powerful=False q powerful=False
+  (19,8,4459): q=1.0312 core=49 pair_radical=38 margin=1.289 p powerful=False q powerful=True
+  (125,8,19723): q=1.0097 core=11 pair_radical=10 margin=1.100 p powerful=True q powerful=True
+  (125,14,54043): q=1.1496 core=289 pair_radical=70 margin=4.129 p powerful=True q powerful=False
+  (128,23,296227): q=1.0491 core=83 pair_radical=46 margin=1.804 p powerful=True q powerful=False
+  (832,25,1082851): q=1.0751 core=343 pair_radical=130 margin=2.638 p powerful=True q powerful=True
+  (2048,25,4584931): q=1.0796 core=31 pair_radical=10 margin=3.100 p powerful=True q powerful=True
+  (139,25,409948): q=1.1160 core=2662 pair_radical=695 margin=3.830 p powerful=False q powerful=True
+  (11,31,923644): q=1.0400 core=578 pair_radical=341 margin=1.695 p powerful=False q powerful=False
+  (527,49,6042532): q=1.0002 core=3698 pair_radical=3689 margin=1.002 p powerful=False q powerful=True
+  (297,5,88837): q=1.0686 core=343 pair_radical=165 margin=2.079 p powerful=True q powerful=False
+  (1323,5,1750957): q=1.0954 core=367 pair_radical=105 margin=3.495 p powerful=True q powerful=False
+  (1061,7,1128125): q=1.0348 core=11875 pair_radical=7427 margin=1.599 p powerful=False q powerful=False
+  (1169,9,1373125): q=1.1456 core=21125 pair_radical=3507 margin=6.024 p powerful=False q powerful=True
+  (1331,9,1778125): q=1.2569 core=625 pair_radical=33 margin=18.939 p powerful=True q powerful=True
+  (151,19,153125): q=1.0366 core=4375 pair_radical=2869 margin=1.525 p powerful=False q powerful=False
+  (2209,19,5010005): q=1.0075 core=1001 pair_radical=893 margin=1.121 p powerful=True q powerful=False
+  (2187,25,5173597): q=1.4305 core=1573 pair_radical=15 margin=104.867 p powerful=True q powerful=True
+  (41,27,533125): q=1.0012 core=125 pair_radical=123 margin=1.016 p powerful=False q powerful=True
+  (389,43,3570125): q=1.0855 core=54925 pair_radical=16727 margin=3.284 p powerful=False q powerful=False
+  (361,47,5010005): q=1.0075 core=1001 pair_radical=893 margin=1.121 p powerful=True q powerful=False
+(gamma1) odd-core check: m = r/4 must be non-squarefree for q>1:
+  (139,25,409948): m = 102487 = {7: 1, 11: 4}; squarefree = False (theorem: must be False)
+  (11,31,923644): m = 230911 = {17: 3, 47: 1}; squarefree = False (theorem: must be False)
+  (527,49,6042532): m = 1510633 = {19: 1, 43: 3}; squarefree = False (theorem: must be False)
+(gamma2) exact collapse equivalence on all members:
+  mismatches: 0 (expect 0) over 21747 members
+== R5: abc-quality of usable triples by sitting type ==
+[   46.3s] R5 catalogue done
+tuples: 3016; type counts: {'I': 124338, 'II': 88860, 'III': 1442}
+type III on coincidence-free tuples: 1354 (Part XII measured 1354 with same seed)
+pairwise-coprime (genuine abc) triples by type: {'I': 83784, 'II': 88860, 'III': 564}
+max q(T) among coprime triples by type: {'I': 1.292, 'II': 1.4266, 'III': 0.6623}
+  type I: max q(T) = 1.2920, count q(T)>1 = 24, argmax = ((-16, -65, 29, 1, 51), (-81, 1, 80), 1.292030029884618)
+  type II: max q(T) = 1.4266, count q(T)>1 = 36, argmax = ((125, -128, -3, -121, 127), (-128, 3, 125), 1.4265653296335432)
+  type III: max q(T) = 0.6623, count q(T)>1 = 0, argmax = ((166, 139, -49, -177, -79), (-177, 49, 128), 0.6623176700738569)
+[   46.3s] ALL DONE

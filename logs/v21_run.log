@@ -1,0 +1,51 @@
+[    0.0s] Part XXI verifier start
+[    0.3s] building SPF sieve to 1e7+2 ...
+[    2.5s] SPF sieve done
+== Part XXI: the A-type mirror stratum (WP-27): mirror-hit classification and the gap window, mirror censuses (family r<=1e7, off-family r<=1e6), full hit-grade audit of the 52 exceptionals, shift-radical readings ==
+[    2.5s] self-test: rad_s vs rad_big (60 values in (1e8,1e9))
+[    2.5s] self-test passed
+== R1: family (1,1,1,1,p^2,q^4,-r) r <= 1e7: mirror triples T_j = (-r, t_j, r-t_j), dichotomy rad(t_j)rad(r-t_j) < r/rad(r), grade split ==
+[    2.7s] R1: 20653 PC+ND members (3492 at r <= 1e6 -- Part XX regression exact); g == 1 on all 61959 mirror triples (0.2s)
+[    2.7s] R1: mirror dichotomy q(T_j) > 1 <=> rho_j < r EXACT on all 61959 triples (0 mismatches)
+[    2.7s] R1: 0 mirror hits on 0 members; sub-radical 0, boundary 0, SUPER-radical 0 (confined to the 12 q7>1 members: none)
+[    2.7s] R1: family record q7 = 1.0979 regression: OK
+== R2: off-family (1,1,1,p^2,q^4,s^2,-r) r <= 1e6: mirror triples over t in {1,p^2,q^4,s^2}, grades, power-swap symmetry ==
+[    2.9s] R2: rad table to 1e6+2 built (DP on SPF)
+[   10.2s] R2: 2817661 PC+ND ordered members (7.3s); mirror dichotomy EXACT on all 11270644 triples (0 mismatches)
+[   10.2s] R2: mirror hits by type: t=1: 145, t=p^2: 1, t=q^4: 35, t=s^2: 0
+[   10.2s] R2: hits by (pattern, type): B/1: 119, B/p2: 1, B/q4: 25, C/1: 26, C/q4: 10
+[   10.2s] R2: pattern-aware power-swap symmetry EXACT (A: p2=0 vs s2=0; C: p2=0 vs s2=0); pattern B (p even) swaps outside the census (s must stay odd)
+[   10.2s] R2: 8 mirror hits on 7 members; sub-radical 5, boundary 0, SUPER-radical 3 on 2 of the 39 q7>1 members
+[   10.2s] R2:   q(T)=1.2353  1-type (t=1)  rho=1230  SUB  at 3+2^2+5^4+77^2=6561 (R=2310)
+[   10.2s] R2:   q(T)=1.2117  1-type (t=1)  rho=17430  SUB  at 3+256^2+13^4+209^2=137781 (R=114114)
+[   10.2s] R2:   q(T)=1.2117  1-type (t=1)  rho=17430  SUB  at 3+209^2+16^4+169^2=137781 (R=114114)
+[   10.2s] R2:   q(T)=1.2117  1-type (t=1)  rho=17430  SUB  at 3+169^2+16^4+209^2=137781 (R=114114)
+[   10.2s] R2:   q(T)=1.0804  1-type (t=1)  rho=199290  SUPER  at 3+338^2+25^4+163^2=531441 (R=63570)
+[   10.2s] R2:   q(T)=1.0804  1-type (t=1)  rho=199290  SUB  at 3+14^2+13^4+709^2=531441 (R=387114)
+[   10.2s] R2: off-family record q7 = 1.2503 regression: OK
+== R3: E7 (52 exceptionals): every sitting hit graded (sub- vs SUPER-radical), A-type certified, mirror form identified; tower vs Lambda^+ on the gap tuples ==
+[   10.5s] R3: tuple (1, 1, 1, 1, 4, 1, -9): q7=1.2263 Lambda^7=1.0000: 6 hit(s), grades BOUND
+[   10.5s] R3: tuple (1, 1, 1, 4, 625, 5929, -6561): q7=1.1348 Lambda^7=0.9186: 6 hit(s), grades SUB
+[   10.6s] R3: tuple (1, 1, 1, 196, 28561, 502681, -531441): q7=1.0246 Lambda^7=0.9484: 6 hit(s), grades SUB
+[   10.7s] R3: tuple (1, 1, 1, 65536, 28561, 43681, -137781): q7=1.0162 Lambda^7=0.8386: 6 hit(s), grades SUB
+[   10.7s] R3: tuple (1, 1, 1, 4, 390625, 841, -391473): q7=1.0771 Lambda^7=1.0504: 6 hit(s), grades SUPER
+[   10.7s] R3: tuple (1, 1, 1, 114244, 390625, 26569, -531441): q7=1.1920 Lambda^7=1.1033: 12 hit(s), grades SUPER
+[   10.8s] R3: tuple (1, 1, 1, 28561, 65536, 43681, -137781): q7=1.0162 Lambda^7=0.8386: 6 hit(s), grades SUB
+[   10.9s] R3: tuple (1, 1, 1, 43681, 65536, 28561, -137781): q7=1.0162 Lambda^7=0.8386: 6 hit(s), grades SUB
+[   10.9s] R3: A-certified non-mirror hits: 0; non-A hits: 0
+[   10.9s] R3: 52/52 audited: DEEP 46, Lambda^7<1 6 (sets coincide), hit-carrying 8 = 6 sub-1 + 2 gap; A-certified hits all mirror-form; 0 non-A hits (Conj 102.5(ii) vacuous on E7)
+[   10.9s] R3: WP-22 at n=7: 18 strictly SUPER-radical hits on 2 tuples; boundary (rho == R) hits on 1 tuples
+[   10.9s] R3: GAP tuple (1, 1, 1, 4, 390625, 841, -391473): q7=1.0771 Lambda^7=1.050435 Lambda_d=1.050435; best hit (848, 390625, -391473) rho=284610 q(T)=1.0254 (SUPER, mirror t=390625); Lambda^7 == Lambda^+(hit): OK
+[   10.9s] R3: GAP tuple (1, 1, 1, 114244, 390625, 26569, -531441): q7=1.1920 Lambda^7=1.103312 Lambda_d=1.103312; best hit (1, 531440, -531441) rho=199290 q(T)=1.0804 (SUPER, mirror t=1); Lambda^7 == Lambda^+(hit): OK
+[   10.9s] R3: on both gap tuples the tower minimum is attained AT the mirror hit triple: Lambda^7 = Lambda^+(T) exactly (<1e-9)
+[   10.9s] R3: k=2 record tuple (1, 1, 1, 1, 4, 1, -9): Lambda^7 = 1.000000000 (< 1: the tower beats the direct branch via merges; its 6 direct hits sit exactly at rho = R = 6, Lambda^+ = 1)
+[   10.9s] R3: grade is a property of the PAIR (rho, R): the same triple values rho=199290 at H=531441 are SUPER on the gap tuple (R=63570) and SUB on (1,1,1,14^2,13^4,709^2,-531441) (R=387114)
+[   10.9s] R3: best per-tuple hit quality on E7 = 1.2353 (Part XX regression)
+[   10.9s] R3: best-hit tuple: (1, 1, 1, 4, 625, 5929, -6561) q7=1.1348 Lambda^7=0.9186 hit (1, 6560, -6561) rho=1230 q(T)=1.2353 (SUB, mirror t=1)
+== R4: records and regressions ==
+[   10.9s] R4: E7 q7 in [1.0053, 1.2503]; overall record 1.2503; family 1.0979; k=2 1.2263
+[   10.9s] R4: mirror-hit records: family SILENT at r <= 1e7 (0 hits); off-family q(T)=1.2353 (1-type at 3+2^2+5^4+77^2=6561, SUB)
+[   10.9s] R4: n=5 orphan regression: Lambda5(67^3)=1.2429 (1.2429), Lambda5(859^3)=1.3364 (1.3364)
+[   10.9s] R4: n=6 regression: 5^9 tuple q6=1.3339 (1.3339), Lambda6=1.4183 (1.4183)
+[   10.9s] R4: n=6 regression: k=1 record q6=1.4305 (1.4305)
+[   10.9s] ALL DONE

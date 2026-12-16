@@ -1,0 +1,73 @@
+[    0.0s] Part XVII verifier start
+[    0.3s] building SPF sieve to 1e7+2 ...
+[    2.5s] SPF sieve done
+== Part XVII: hit-transfer equivalence, full Lambda-audit, strands at new horizons, k=1 census r<=1e9 ==
+[    2.5s] self-test: radx vs rad_big (150 values in (1e8,1e9))
+[    2.5s] self-test passed
+== R1: k=1 census r <= 1e9 (regressions at 1e7, 1e8) ==
+[   76.7s] n=5 (alpha)+(beta) done
+n=5 (alpha)+(beta): solutions r<=1e7 = 28558, r<=1e8 = 162433 (Part XVI regression), r<=1e9 = 923113
+n=5 (alpha)+(beta): q>1: at 1e7 = 7, (1e7,1e8] = 8, (1e8,1e9] = 15
+n=5 (alpha)+(beta): criterion violations: 1e7 = 5, (1e7,1e8] = 4, (1e8,1e9] = 5
+n=5 (alpha)+(beta): new exceptionals (1e8,1e9]: [(15625, 4, 244140883, 1.2241), (10816, 25, 117376483, 1.0449), (22784, 25, 519501283, 1.0423), (22475, 26, 505582603, 1.0232), (20936, 31, 439239619, 1.2055), (15536, 47, 246246979, 1.0303), (18944, 49, 364639939, 1.0252), (9295, 64, 103174243, 1.0044), (11881, 64, 157935379, 1.1456), (625, 104, 117376483, 1.0449), (4096, 109, 157935379, 1.1456), (7949, 124, 299607979, 1.0579), (16, 125, 244140883, 1.2241), (28, 169, 815731507, 1.0671), (2, 175, 937890631, 1.021)]
+n=5 (alpha)+(beta): new violations (1e8,1e9] with q>=1: 0 (predict 0); qn range 0.5831..0.7086
+n=5 (alpha)+(beta): sitting silence checks = 923113 members x 5 inequalities (A,B,E1,E2,C)
+n=5 (alpha)+(beta): inequality failures: A(aux)=0 B=0 E1=0 E2=1 C=0; members with >=1 sitting hit: 1
+n=5 (alpha)+(beta): sitting-hit members (first 20): [(22, 59, 12117847, 'E2')]
+n=5 (alpha)+(beta): q>1 members with squarefree r in (1e8,1e9] (Thm 60.1 forbids): 0
+[  139.8s] n=5 (gamma1) done
+n=5 (gamma1): solutions r<=1e7 = 13804, r<=1e8 = 79204 (Part XVI regression), r<=1e9 = 456361
+n=5 (gamma1): q>1: at 1e7 = 3, (1e7,1e8] = 1, (1e8,1e9] = 2
+n=5 (gamma1): criterion violations: 1e7 = 6, (1e7,1e8] = 4, (1e8,1e9] = 6
+n=5 (gamma1): new exceptionals (1e8,1e9]: [(19507, 43, 383941852, 1.0181), (12575, 101, 262191028, 1.0124)]
+n=5 (gamma1): new violations (1e8,1e9] with q>=1: 0 (predict 0); qn range 0.591..0.6745
+n=5 (gamma1): sitting silence checks = 456361 members x 5 inequalities (A,B,E1,E2,C)
+n=5 (gamma1): inequality failures: A(aux)=1 B=0 E1=0 E2=0 C=0; members with >=1 sitting hit: 1
+n=5 (gamma1): sitting-hit members (first 20): [(1501, 31, 3176524, 'A')]
+n=5 (gamma1): q>1 members with squarefree r in (1e8,1e9] (Thm 60.1 forbids): 0
+[  305.6s] n=6 k=1 done
+n=6 k=1: solutions r<=1e7 = 26081, r<=1e8 = 150150 (Part XVI regression), r<=1e9 = 859262
+n=6 k=1: q>1: at 1e7 = 11, (1e7,1e8] = 0, (1e8,1e9] = 14
+n=6 k=1: criterion violations: 1e7 = 6, (1e7,1e8] = 7, (1e8,1e9] = 13
+n=6 k=1: new exceptionals (1e8,1e9]: [(11247, 5, 126495637, 1.0189), (19683, 7, 387422893, 1.0295), (28561, 7, 815733125, 1.0157), (24865, 9, 618274789, 1.0395), (9971, 29, 100128125, 1.0961), (29791, 37, 889377845, 1.1352), (14641, 39, 216672325, 1.0116), (14641, 89, 277101125, 1.0117), (183, 121, 214392373, 1.038), (1521, 121, 216672325, 1.0116), (7921, 121, 277101125, 1.0117), (10059, 127, 361328125, 1.022), (49, 169, 815733125, 1.0157), (27, 175, 937891357, 1.0432)]
+n=6 k=1: new violations (1e8,1e9] with q>=1: 0 (predict 0); qn range 0.5794..0.7237
+n=6 k=1: type-III silence checks = 859262 members x 4 inequalities, failures = 0 (predict 0)
+n=6 k=1: members with g3>1: 33584; with g4>1: 3247
+n=6 k=1: q>1 members with squarefree r in (1e8,1e9] (Thm 60.1 forbids): 0
+[  305.6s] R1 complete
+== R2: full Lambda-audit of ALL exceptionals (DEEP census + Manufacture + WP-21) ==
+(gamma2) k=2 exceptionals regenerated: 50 (Part XV: 50)
+exceptional tuples to audit: 118
+  [1] n5 k=1 a+b 2+911^2+2^4=829939: qn=1.0606 Lambda=1.0855 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [2] n5 k=1 a+b 2+19^2+8^4=4459: qn=1.0312 Lambda=1.0678 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [3] n5 k=1 a+b 2+125^2+8^4=19723: qn=1.0097 Lambda=1.7746 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [4] n5 k=1 a+b 2+125^2+14^4=54043: qn=1.1496 Lambda=1.7014 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [5] n5 k=1 a+b 2+128^2+23^4=296227: qn=1.0491 Lambda=1.4181 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [6] n5 k=1 a+b 2+832^2+25^4=1082851: qn=1.0751 Lambda=1.5334 DEEP=True grade=silent hits(pairwise)=0 hits(prim)=0 minrho<R=N
+  [13] n5 k=1 a+b 2+22^2+59^4=12117847: qn=1.1863 Lambda=0.9055 DEEP=False grade=sub hits(pairwise)=6 hits(prim)=6 minrho<R=Y
+R2: audited 118 exceptionals: DEEP = 117, non-DEEP = 1: [('n5 k=1 a+b 2+22^2+59^4=12117847', 1.1863, 0.9055, 6)]
+R2: WP-21 (Lambda<1 <=> primitive sitting hit): both-silent=117 both-hit=1 mismatches=0 (predict 0)
+R2: super-radical hits (R <= minrho < h): 0 (predict 0; WP-22)
+R2: Lambda-attaining multisets (top 6): [((-17167843, 390627, 16777216), 2), ((-69623539, 1, 69623538), 2), ((-244140883, 258, 244140625), 2), ((-117376483, 390627, 116985856), 2), ((-157935379, 1, 157935378), 2), ((-5010005, 1, 5010004), 2)]
+[  826.8s] R2 complete
+== R3: strand predictions at Q=316228 and Q=5e5 vs Part XVI census snapshots ==
+  Q=316228 d=1: predicted 105408 (is_pp excluded 0) vs census 105408 : MATCH
+  Q=316228 d=3: predicted 54757 (is_pp excluded 0) vs census 54757 : MATCH
+  Q=316228 d=9: predicted 22849 (is_pp excluded 0) vs census 22849 : MATCH
+  Q=500000 d=1: predicted 166666 (is_pp excluded 0) vs census 166666 : MATCH
+  Q=500000 d=3: predicted 86581 (is_pp excluded 0) vs census 86581 : MATCH
+  Q=500000 d=9: predicted 36127 (is_pp excluded 0) vs census 36127 : MATCH
+strand theory at intermediate horizons: ALL MATCH (6/6)
+-- forward predictions at Q=1e6 (strands not yet census-tracked) --
+  Q=1e6 d=11: predicted 43362
+  Q=1e6 d=19: predicted 30133
+  Q=1e6 d=27: predicted 22667
+  Q=1e6 d=33: predicted 36663
+[  851.4s] R3 complete
+== R4: closed-form rho' formulas vs direct computation on family samples ==
+R4: closed-form Lambda verified on 1650 family tuples: failures = 0 (predict 0)
+R4: lambda(E2)<1 <=> rad(p^2+2)<rad(p) on 1020 n=5 samples: failures = 0 (predict 0)
+R4: super-radical hits (R <= min rho' < h) over samples: 0 (predict 0)
+R4 control (22,59): Lambda=0.9055 (expect 0.9055), rho'(E2)=255234 (expect 255234), R=935858 (expect 935858), hit=True, sub-radical=True
+R4 control (1501,31) h=3176524: A-inequality fails = True (expect True)
+[  973.3s] ALL DONE

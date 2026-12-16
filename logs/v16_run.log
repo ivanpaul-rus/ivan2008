@@ -1,0 +1,128 @@
+[    0.0s] Part XVI verifier start
+[    0.3s] building SPF sieve to 1e7+2 ...
+[    2.5s] SPF sieve done
+[    2.5s] self-test: radx vs rad_big (200 values in (1e7,1e8)), pfactor2 vs pfactor_fast (300 small + 30 structured)
+[    2.5s] self-test passed
+== R1: k=1 census r <= 1e8 (regression at 1e7) ==
+[   15.5s] n=5 (alpha)+(beta) done
+n=5 (alpha)+(beta): solutions r<=1e7 = 28558 (Part XIII: see regression), r<=1e8 = 162433
+n=5 (alpha)+(beta): q>1 at 1e7 = 7: [(911, 2, 829939, 1.0606), (19, 8, 4459, 1.0312), (125, 8, 19723, 1.0097), (125, 14, 54043, 1.1496), (128, 23, 296227, 1.0491), (832, 25, 1082851, 1.0751), (2048, 25, 4584931, 1.0796)]
+n=5 (alpha)+(beta): criterion violations at 1e7 = 5: [(1871, 2, 3500659, 0.6468), (182, 5, 33751, 0.6048), (95, 8, 13123, 0.6438), (239, 26, 514099, 0.6009), (593, 28, 966307, 0.6043)]
+n=5 (alpha)+(beta): q>1 in (1e7,1e8] = 8; violations in (1e7,1e8] = 4
+n=5 (alpha)+(beta): new exceptionals (1e7,1e8]: [(8575, 2, 73530643, 1.0134), (4096, 25, 17167843, 1.0058), (4913, 32, 25186147, 1.0219), (8281, 32, 69623539, 1.0271), (3061, 34, 10706059, 1.0076), (22, 59, 12117847, 1.1863), (625, 64, 17167843, 1.0058), (1024, 91, 69623539, 1.0271)]
+n=5 (alpha)+(beta): sitting silence checks = 162433 members x 5 inequalities (A,B,E1,E2,C)
+n=5 (alpha)+(beta): inequality failures: A(aux)=0 B=0 E1=0 E2=1 C=0; members with >=1 sitting hit: 1
+n=5 (alpha)+(beta): sitting-hit members (first 20): [(22, 59, 12117847, 'E2')]
+n=5 (alpha)+(beta): q>1 members with squarefree r (Thm 60.1 forbids): 0 at 1e7, 0 in (1e7,1e8]
+[   21.2s] n=5 (gamma1) done
+n=5 (gamma1): solutions r<=1e7 = 13804 (Part XIII: see regression), r<=1e8 = 79204
+n=5 (gamma1): q>1 at 1e7 = 3: [(139, 25, 409948, 1.116), (11, 31, 923644, 1.04), (527, 49, 6042532, 1.0002)]
+n=5 (gamma1): criterion violations at 1e7 = 6: [(71, 11, 19684, 0.6236), (239, 13, 85684, 0.6072), (551, 23, 583444, 0.6026), (91, 29, 715564, 0.756), (1501, 31, 3176524, 0.6665), (1093, 35, 2695276, 0.6003)]
+n=5 (gamma1): q>1 in (1e7,1e8] = 1; violations in (1e7,1e8] = 4
+n=5 (gamma1): new exceptionals (1e7,1e8]: [(7, 73, 28398292, 1.066)]
+n=5 (gamma1): sitting silence checks = 79204 members x 5 inequalities (A,B,E1,E2,C)
+n=5 (gamma1): inequality failures: A(aux)=1 B=0 E1=0 E2=0 C=0; members with >=1 sitting hit: 1
+n=5 (gamma1): sitting-hit members (first 20): [(1501, 31, 3176524, 'A')]
+n=5 (gamma1): q>1 members with squarefree r (Thm 60.1 forbids): 0 at 1e7, 0 in (1e7,1e8]
+[   35.4s] n=6 k=1 done
+n=6 k=1: solutions r<=1e7 = 26081 (Part XIII: see regression), r<=1e8 = 150150
+n=6 k=1: q>1 at 1e7 = 11: [(297, 5, 88837, 1.0686), (1323, 5, 1750957, 1.0954), (1061, 7, 1128125, 1.0348), (1169, 9, 1373125, 1.1456), (1331, 9, 1778125, 1.2569), (151, 19, 153125, 1.0366), (2209, 19, 5010005, 1.0075), (2187, 25, 5173597, 1.4305), (41, 27, 533125, 1.0012), (389, 43, 3570125, 1.0855), (361, 47, 5010005, 1.0075)]
+n=6 k=1: criterion violations at 1e7 = 6: [(103, 3, 10693, 0.7618), (157, 9, 31213, 0.9703), (301, 13, 119165, 0.5856), (2721, 25, 7794469, 0.6251), (1191, 29, 2125765, 0.5823), (2991, 29, 9653365, 0.7434)]
+n=6 k=1: q>1 in (1e7,1e8] = 0; violations in (1e7,1e8] = 7
+n=6 k=1: new exceptionals (1e7,1e8]: []
+n=6 k=1: type-III silence checks = 150150 members x 4 inequalities, failures = 0 (predict 0)
+n=6 k=1: members with g3=gcd(p^2+2,q^4+1)>1: 6113; with g4=gcd(p^2+1,q^4+2)>1: 501
+n=6 k=1: q>1 members with squarefree r (Thm 60.1 forbids): 0 at 1e7, 0 in (1e7,1e8]
+== R2: inventory samples: n=5 expect 30 triples/III=0; n=6 expect 42 triples/III=24 ==
+inventory samples: n=5 checked (k=1 sample 1208, k=2 sample 150, k=3 2), n=6 checked (k=1 sample 750, k>=2 5); failures = 0 (predict 0)
+n=5 type aggregate over samples: I=14496 II=21744 III=0
+n=6 type aggregate over samples: I=0 II=13590 III=18120
+[   35.9s] R2 complete
+== R3: DEEP audits of new k=1 exceptionals (1e7,1e8] ==
+new exceptionals to DEEP-audit: 9
+  [1] n5 a+b 2+8575^2+2^4=73530643: qn=1.0134 Lambda=1.0615 eps=0.0615 (qn-1)/2=0.0067 DEEP=True triples=30 III=0 hits=0
+  [2] n5 a+b 2+4096^2+25^4=17167843: qn=1.0058 Lambda=1.6139 eps=0.6139 (qn-1)/2=0.0029 DEEP=True triples=30 III=0 hits=0
+  [3] n5 a+b 2+4913^2+32^4=25186147: qn=1.0219 Lambda=1.7897 eps=0.7897 (qn-1)/2=0.0110 DEEP=True triples=30 III=0 hits=0
+  [4] n5 a+b 2+8281^2+32^4=69623539: qn=1.0271 Lambda=1.7311 eps=0.7311 (qn-1)/2=0.0135 DEEP=True triples=30 III=0 hits=0
+  [5] n5 a+b 2+3061^2+34^4=10706059: qn=1.0076 Lambda=1.2201 eps=0.2201 (qn-1)/2=0.0038 DEEP=True triples=30 III=0 hits=0
+  [6] n5 a+b 2+22^2+59^4=12117847: qn=1.1863 Lambda=0.9055 eps=-0.0945 (qn-1)/2=0.0931 DEEP=False triples=30 III=0 hits=6
+  [7] n5 a+b 2+625^2+64^4=17167843: qn=1.0058 Lambda=1.6139 eps=0.6139 (qn-1)/2=0.0029 DEEP=True triples=30 III=0 hits=0
+  [8] n5 a+b 2+1024^2+91^4=69623539: qn=1.0271 Lambda=1.7311 eps=0.7311 (qn-1)/2=0.0135 DEEP=True triples=30 III=0 hits=0
+  [9] n5 g1 2+7^2+73^4=28398292: qn=1.0660 Lambda=1.1234 eps=0.1234 (qn-1)/2=0.0330 DEEP=True triples=30 III=0 hits=0
+R3: sitting abc hits over 9 new exceptionals: 6 (predict 0); cumulative sitting-audited exceptionals: 78 + 9
+[   35.9s] R3 complete
+== R4: (gamma2) census q <= 1000000 (streaming) ==
+[   40.6s] horizon q<=9999: members=21747 d1/3/9={1: 3332, 3: 1731, 9: 722} skips=0
+[   54.3s]   q = 25001 ... members=59073 qbig=46 skips=0 (734.4 us/q)
+[   62.3s] horizon q<=31623: members=76439 d1/3/9={1: 10540, 3: 5474, 9: 2284} skips=0
+[   90.2s]   q = 50001 ... members=125480 qbig=56 skips=0 (1085.2 us/q)
+[  141.5s]   q = 75001 ... members=195843 qbig=64 skips=0 (1407.3 us/q)
+[  205.6s] horizon q<=100000: members=267162 d1/3/9={1: 33332, 3: 17315, 9: 7226} skips=0
+[  205.6s]   q = 100001 ... members=267165 qbig=67 skips=0 (1696.1 us/q)
+[  282.9s]   q = 125001 ... members=341298 qbig=72 skips=0 (1975.6 us/q)
+[  371.6s]   q = 150001 ... members=415135 qbig=75 skips=0 (2237.6 us/q)
+[  472.2s]   q = 175001 ... members=490341 qbig=84 skips=0 (2492.6 us/q)
+[  581.8s]   q = 200001 ... members=566137 qbig=91 skips=0 (2729.1 us/q)
+[  700.3s]   q = 225001 ... members=643546 qbig=95 skips=0 (2952.7 us/q)
+[  833.1s]   q = 250001 ... members=721461 qbig=99 skips=0 (3188.7 us/q)
+[  975.8s]   q = 275001 ... members=799618 qbig=104 skips=0 (3417.6 us/q)
+[ 1125.2s]   q = 300001 ... members=877080 qbig=109 skips=0 (3631.0 us/q)
+[ 1228.3s] horizon q<=316228: members=928092 d1/3/9={1: 105408, 3: 54757, 9: 22849} skips=0
+[ 1284.6s]   q = 325001 ... members=956560 qbig=109 skips=0 (3842.2 us/q)
+[ 1455.1s]   q = 350001 ... members=1035801 qbig=110 skips=0 (4054.9 us/q)
+[ 1633.7s]   q = 375001 ... members=1115371 qbig=114 skips=0 (4260.8 us/q)
+[ 1824.3s]   q = 400001 ... members=1194935 qbig=119 skips=0 (4470.9 us/q)
+[ 2023.1s]   q = 425001 ... members=1274829 qbig=123 skips=0 (4675.8 us/q)
+[ 2235.3s]   q = 450001 ... members=1356444 qbig=125 skips=0 (4887.6 us/q)
+[ 2451.4s]   q = 475001 ... members=1437395 qbig=129 skips=0 (5085.2 us/q)
+[ 2677.8s] horizon q<=500000: members=1519816 d1/3/9={1: 166666, 3: 86581, 9: 36127} skips=0
+[ 2677.9s]   q = 500001 ... members=1519816 qbig=134 skips=0 (5283.8 us/q)
+[ 2913.6s]   q = 525001 ... members=1600689 qbig=135 skips=0 (5481.3 us/q)
+[ 3162.2s]   q = 550001 ... members=1683418 qbig=135 skips=0 (5684.2 us/q)
+[ 3413.1s]   q = 575001 ... members=1765284 qbig=137 skips=0 (5873.4 us/q)
+[ 3682.7s]   q = 600001 ... members=1848541 qbig=139 skips=0 (6078.0 us/q)
+[ 3957.2s]   q = 625001 ... members=1929995 qbig=145 skips=0 (6274.0 us/q)
+[ 4232.1s]   q = 650001 ... members=2013803 qbig=149 skips=0 (6455.5 us/q)
+[ 4526.6s]   q = 675001 ... members=2096533 qbig=153 skips=0 (6652.8 us/q)
+[ 4827.6s]   q = 700001 ... members=2180531 qbig=154 skips=0 (6845.3 us/q)
+[ 5129.6s]   q = 725001 ... members=2263797 qbig=155 skips=0 (7025.7 us/q)
+[ 5439.7s]   q = 750001 ... members=2348196 qbig=157 skips=0 (7205.0 us/q)
+[ 5758.3s]   q = 775001 ... members=2432461 qbig=157 skips=0 (7383.7 us/q)
+[ 6089.6s]   q = 800001 ... members=2517023 qbig=159 skips=0 (7567.0 us/q)
+[ 6435.0s]   q = 825001 ... members=2601739 qbig=161 skips=0 (7756.4 us/q)
+[ 6782.9s]   q = 850001 ... members=2686230 qbig=161 skips=0 (7937.6 us/q)
+[ 7140.0s]   q = 875001 ... members=2771163 qbig=163 skips=0 (8118.9 us/q)
+[ 7500.6s]   q = 900001 ... members=2856062 qbig=163 skips=0 (8294.0 us/q)
+[ 7877.4s]   q = 925001 ... members=2941742 qbig=163 skips=0 (8477.3 us/q)
+[ 8251.5s]   q = 950001 ... members=3026839 qbig=166 skips=0 (8647.9 us/q)
+[ 8644.0s]   q = 975001 ... members=3112160 qbig=166 skips=0 (8828.8 us/q)
+[ 9038.4s] R4 census done: 3197987 members; candidate failures: 0 (predict 0); q-values skipped at 30s cap: 0 []
+members q<=9999: 21747 (Part XIII: 21747, skips 0)
+members q<=31623: 76439 (Part XIV: 76439, skips 0)
+members q<=1e5: 267162 (Part XV: 267162, skips 0)
+members q<=316228: 928092 (skips 0)
+members q<=5e5: 1519816 (skips 0)
+members q<=1000000: 3197987 (skips 0)
+d=1 strand: 10540 at 31623 (Part XIV: 10540), 33332 at 1e5, 333332 at 1e6
+d=3 strand: 5474 at 31623 (Part XIV: 5474), 17315 at 1e5, 173159 at 1e6
+-- strand predictions (Thm 74.1) at q <= 1e6 vs census --
+  d=1: predicted 333332 vs census 333332 : MATCH
+  d=3: predicted 173159 vs census 173159 : MATCH
+  d=9: predicted 72255 vs census 72255 : MATCH
+q5 > 1 members at q <= 1000000: 167 (Part XV: 67 at q <= 1e5); criterion violations: 0 (predict 0)
+top 12 by q5:
+  2 + 239^2 + 169^4 = 28562^2 (d=28323): q5=1.1212 criterion_ok=True r={2: 1, 14281: 1}
+  2 + 275807^2 + 195025^4 = 38034750626^2 (d=38034474819): q5=1.1067 criterion_ok=True r={2: 1, 19017375313: 1}
+  2 + 27246233^2 + 51875^4 = 2691153554^2 (d=2663907321): q5=1.1012 criterion_ok=True r={2: 1, 227: 2, 26113: 1}
+  2 + 771521^2 + 223^4 = 773122^2 (d=1601): q5=1.0961 criterion_ok=True r={2: 1, 7: 5, 23: 1}
+  2 + 2998351^2 + 841^4 = 3080642^2 (d=82291): q5=1.0873 criterion_ok=True r={2: 1, 1540321: 1}
+  2 + 668892648503^2 + 5725^4 = 668892649306^2 (d=803): q5=1.0838 criterion_ok=True r={2: 1, 7: 3, 83: 2, 141539: 1}
+  2 + 131627566284689^2 + 560279^4 = 131627940602002^2 (d=374317313): q5=1.0782 criterion_ok=True r={2: 1, 13: 8, 80681: 1}
+  2 + 2253127771433^2 + 113125^4 = 2253164113954^2 (d=36342521): q5=1.0721 criterion_ok=True r={2: 1, 13: 1, 420613: 1, 206033: 1}
+  2 + 3481830829047769^2 + 482467^4 = 3481830836828722^2 (d=7780953): q5=1.0714 criterion_ok=True r={2: 1, 7: 4, 37: 3, 139: 1, 102983: 1}
+  2 + 164609943984225977^2 + 614125^4 = 164609943984658034^2 (d=432057): q5=1.0691 criterion_ok=True r={2: 1, 349: 2, 675733138417: 1}
+  2 + 26343562249^2 + 71197^4 = 26826817978^2 (d=483255729): q5=1.0616 criterion_ok=True r={2: 1, 409: 1, 32795621: 1}
+  2 + 5069012809^2 + 162307^4 = 26826817978^2 (d=21757805169): q5=1.0616 criterion_ok=True r={2: 1, 409: 1, 32795621: 1}
+record watch: max q5 = 1.1212 vs Part XII record 1.1212 (2+239^2+169^4=28562^2): NEW RECORD
+Ljunggren tuple (239,169) present in census: 1 (expect 1), q5=1.1212
+[ 9039.6s] ALL DONE

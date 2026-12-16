@@ -1,0 +1,43 @@
+== Test N5a: n=5 census B=25, q5>1 tuples, naive vs g-corrected Lambda ==
+parity-legal candidates: 102375, PC+ND: 17854, q5>1 (H>R): 6
+census (-25, -9, 1, 1, 32): H=32 R=30 q5=1.0190 PC=True ND=True
+   naive : Lam=0.9344 eps=-0.0656 class=CASE-1  binding=('direct', -32, 8, 24, 'g=8')
+   g-corr: Lam=1.1382 eps=+0.1382 class=DEEP  binding=('direct', -32, 8, 24, 'g=8')
+census (-1, -1, 9, 25, -32): H=32 R=30 q5=1.0190 PC=True ND=True
+   naive : Lam=0.9344 eps=-0.0656 class=CASE-1  binding=('direct', -32, 8, 24, 'g=8')
+   g-corr: Lam=1.1382 eps=+0.1382 class=DEEP  binding=('direct', -32, 8, 24, 'g=8')
+census (-1, -1, -1, -1, 4): H=4 R=2 q5=2.0000 PC=True ND=True
+   naive : Lam=2.5850 eps=+1.5850 class=DEEP  binding=('direct', -4, 1, 3, 'g=1')
+   g-corr: Lam=2.0000 eps=+1.0000 class=DEEP  binding=('direct', -4, 2, 2, 'g=2')
+census (1, 1, 1, 1, -4): H=4 R=2 q5=2.0000 PC=True ND=True
+   naive : Lam=2.5850 eps=+1.5850 class=DEEP  binding=('direct', -4, 1, 3, 'g=1')
+   g-corr: Lam=2.0000 eps=+1.0000 class=DEEP  binding=('direct', -4, 2, 2, 'g=2')
+census (-4, 1, 1, 1, 1): H=4 R=2 q5=2.0000 PC=True ND=True
+   naive : Lam=2.5850 eps=+1.5850 class=DEEP  binding=('direct', -4, 1, 3, 'g=1')
+   g-corr: Lam=2.0000 eps=+1.0000 class=DEEP  binding=('direct', -4, 2, 2, 'g=2')
+census (-1, -1, -1, 4, -1): H=4 R=2 q5=2.0000 PC=True ND=True
+   naive : Lam=2.5850 eps=+1.5850 class=DEEP  binding=('direct', -4, 1, 3, 'g=1')
+   g-corr: Lam=2.0000 eps=+1.0000 class=DEEP  binding=('direct', -4, 2, 2, 'g=2')
+== Test N5b: both orphans, naive vs g-corrected ==
+orphan-1 (1,1,485^2,16^4,-67^3): H=300763 R=64990 q5=1.1383 PC=True ND=True
+   naive : Lam=1.2429 eps=+0.2429 class=DEEP  binding=('direct', -300763, 1, 300762, 'g=1')
+   g-corr: Lam=1.2429 eps=+0.2429 class=DEEP  binding=('direct', -300763, 1, 300762, 'g=1')
+orphan-2 (1,1,20816^2,119^4,-859^3): H=633839779 R=265979042 q5=1.0448 PC=True ND=True
+   naive : Lam=1.3364 eps=+0.3364 class=DEEP  binding=('direct', -633839779, 1, 633839778, 'g=1')
+   g-corr: Lam=1.3364 eps=+0.3364 class=DEEP  binding=('direct', -633839779, 1, 633839778, 'g=1')
+== Test N6: n=4 flagships, naive vs g-corrected closure constant ==
+n=4 record (-27,1,1,25): H=27 q4=1.2171
+   naive : Lam0=1.2560 eps0=+0.2560 class=DEEP  binding=(-27, 2, 25, 'g=1')
+   g-corr: Lam0=1.2560 eps0=+0.2560 class=DEEP  binding=(-27, 2, 25, 'g=1')
+n=4 deep Nagell (1,71^2,11^4,-3^9): H=19683 q4=1.2743
+   naive : Lam0=1.4159 eps0=+0.4159 class=DEEP  binding=(-19683, 1, 19682, 'g=1')
+   g-corr: Lam0=1.4159 eps0=+0.4159 class=DEEP  binding=(-19683, 1, 19682, 'g=1')
+n=4 Case-1 flagship (7^3,241^2,5^4,-3^10): H=59049 q4=1.0836
+   naive : Lam0=0.9542 eps0=-0.0458 class=CASE-1  binding=(-59049, 968, 58081, 'g=1')
+   g-corr: Lam0=0.9542 eps0=-0.0458 class=CASE-1  binding=(-59049, 968, 58081, 'g=1')
+Depth-Law refuter (-245,1,1,243): H=245 q4=1.1821
+   naive : Lam0=1.1489 eps0=+0.1489 class=DEEP  binding=(-245, 2, 243, 'g=1')
+   g-corr: Lam0=1.1489 eps0=+0.1489 class=DEEP  binding=(-245, 2, 243, 'g=1')
+Half-Depth worst (1,37^3,-15^4,-29): H=50653 q4=1.1184
+   naive : Lam0=0.9248 eps0=-0.0752 class=CASE-1  binding=(-50653, 28, 50625, 'g=1')
+   g-corr: Lam0=0.9248 eps0=-0.0752 class=CASE-1  binding=(-50653, 28, 50625, 'g=1')

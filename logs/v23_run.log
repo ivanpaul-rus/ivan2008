@@ -1,0 +1,112 @@
+[    0.0s] Part XXIII verifier start
+[    0.3s] building SPF sieve to 2e7+2 ...
+[    4.9s] SPF sieve done
+== Part XXIII: WP-28: the horizon push (off-family r <= 2e7, family r <= 1e8, k=2 r^2 <= 1e11), the refreshed ~E7 audit, the depth-stratified collapse census, the g-block hunt ==
+[    4.9s] self-test A: rad_s vs rad_big (60 values in (1e8,1e9))
+[    4.9s] self-test B: rad_s vs small-sieve rad (60 values in (1e6,2e6))
+[    4.9s] self-tests passed
+== R1: off-family (1,1,1,p^2,q^4,s^2,-r) r <= 2e7: integer dichotomy, mirror hits by type/pattern, exceptionals, coincidence census ==
+[    9.3s] R1: rad table to 2e7+2 built (DP on SPF)
+[  307.1s] R1: 124563019 PC+ND ordered members (2817661 at r <= 1e6, 52101019 at r <= 1e7 -- Part XXII regression exact); integer dichotomy exact, float cross-check on all exceptionals/hits + 1284153 sampled members: 0 mismatches (297.8s)
+[  307.1s] R1: mirror hits by type: t=1: 574, t=p^2: 11, t=q^4: 83, t=s^2: 1 (at r <= 1e7: 412/10/69/1 -- Part XXII exact)
+[  307.1s] R1: hits by (pattern, type) at r <= 2e7: A/1: 16, A/p2: 1, A/q4: 4, A/s2: 1, B/1: 494, B/p2: 10, B/q4: 57, C/1: 64, C/q4: 22
+[  307.1s] R1: pattern-aware power-swap symmetry EXACT at r <= 2e7 (A: p2=1 vs s2=1; C: p2=0 vs s2=0)
+[  307.1s] R1: 669 mirror hits on 660 members; sub-radical 664, boundary 0, SUPER-radical 5 on 4 of the 169 q7>1 members
+[  307.1s] R1:   q(T)=1.4433  1-type (t=1)  rho=9030  SUB  at 3+638^2+5^4+323^2=512001 (R=930424110)
+[  307.1s] R1:   q(T)=1.4433  1-type (t=1)  rho=9030  SUB  at 3+454^2+19^4+419^2=512001 (R=3263707482)
+[  307.1s] R1:   q(T)=1.3607  q4-type (t=625)  rho=330  SUB  at 3+26^2+5^4+37^2=2673 (R=158730)
+[  307.1s] R1:   q(T)=1.3607  q4-type (t=625)  rho=330  SUB  at 3+14^2+5^4+43^2=2673 (R=99330)
+[  307.1s] R1:   q(T)=1.3235  1-type (t=1)  rho=4026  SUB  at 3+142^2+7^4+191^2=59049 (R=569562)
+[  307.1s] R1:   q(T)=1.2837  q4-type (t=625)  rho=247470  SUB  at 3+2794^2+5^4+763^2=8389233 (R=263780995170)
+[  307.1s] R1:   q(T)=1.2837  q4-type (t=625)  rho=247470  SUB  at 3+1066^2+5^4+2693^2=8389233 (R=355210766430)
+[  307.1s] R1:   q(T)=1.2818  q4-type (t=707281)  rho=444570  SUB  at 3+3611^2+29^4+1901^2=17360406 (R=8360974398)
+[  307.1s] R1:   q7=1.3004  at 3+256^2+43^4+343^2=3601989 (R=110166)
+[  307.1s] R1:   q7=1.3004  at 3+343^2+16^4+1849^2=3601989 (R=110166)
+[  307.1s] R1:   q7=1.3004  at 3+1849^2+16^4+343^2=3601989 (R=110166)
+[  307.1s] R1:   q7=1.2503  at 3+7^2+8^4+125^2=19773 (R=2730)
+[  307.1s] R1:   q7=1.2503  at 3+125^2+8^4+7^2=19773 (R=2730)
+[  307.1s] R1:   q7=1.2346  at 3+2312^2+13^4+343^2=5491557 (R=287742)
+[  307.1s] R1: exceptionals in swap orbits: 169 members in 127 orbits (at r <= 1e7: 130 members in 98 orbits -- Part XXII: 130/98)
+[  307.1s] R1: grade regression at r <= 1e7: 492 hits on 483 members, SUB 487, BOUND 0, SUPER 5 on 4 members -- Part XXII exact
+[  307.1s] R1: off-family record at r <= 1e7 regression q7 = 1.3004: OK; overall off-family record at r <= 2e7: q7 = 1.3004
+[  307.1s] R1: exceptional heights carried by >=2 members: 51 heights (133 members) at r <= 2e7 -- rotations 40, additive coincidences 11 (at r <= 1e7: 38 heights, 101 members)
+[  307.1s] R1:   r=19773: 2 members: 3+7^2+8^4+125^2 (R=2730); 3+125^2+8^4+7^2 (R=2730)
+[  307.1s] R1:   r=21141: 4 members: 3+64^2+7^4+121^2 (R=13398); 3+64^2+11^4+49^2 (R=13398); 3+49^2+8^4+121^2 (R=13398); 3+121^2+8^4+49^2 (R=13398)
+[  307.1s] R1:   r=67797: 2 members: 3+7^2+16^4+47^2 (R=61194); 3+47^2+16^4+7^2 (R=61194)
+[  307.1s] R1:   r=118638: 2 members: 3+19^2+5^4+343^2 (R=51870); 3+343^2+5^4+19^2 (R=51870)
+[  307.1s] R1:   r=137781: 3 members: 3+256^2+13^4+209^2 (R=114114); 3+169^2+16^4+209^2 (R=114114); 3+209^2+16^4+169^2 (R=114114)
+[  307.1s] R1:   r=161838: 2 members: 3+125^2+13^4+343^2 (R=101010); 3+343^2+13^4+125^2 (R=101010)
+[  307.1s] R1:   r=322373: 3 members: 3+16^2+5^4+567^2 (R=187530); 3+25^2+4^4+567^2 (R=187530); 3+567^2+4^4+25^2 (R=187530)
+[  307.1s] R1:   r=511758: 2 members: 3+59^2+25^4+343^2 (R=161070); 3+343^2+25^4+59^2 (R=161070)
+== R2: family (1,1,1,1,p^2,q^4,-r) r <= 1e8: mirror-silence test, dichotomy, exceptionals ==
+[  314.6s] R2: 118965 PC+ND members at r <= 1e8 (47632 at r <= 3e7, 20653 at r <= 1e7, 3492 at r <= 1e6 -- Part XXII exact); g == 1 on all mirror triples; (7.5s)
+[  314.6s] R2: mirror hits at r <= 1e8: 1 (at r <= 3e7: 0 -- Part XXII silence regression exact); sub-radical 0, boundary 0, SUPER-radical 1
+[  314.6s] R2:   q(T)=1.0094  q4-type  rho=77790090  SUPER  at 4+1^2+98^4=92236821 (R=15558018)
+[  314.6s] R2: family record regressions exact: 1.0979 at r <= 1e7, 1.1682 at r <= 3e7; family exceptionals: 29 at r <= 1e8 (20 at r <= 3e7 -- Part XXII exact); top q7 = 1.1682 at 4+4489^2+26^4=20608101 (R=1823874)
+== R3: k=2 (1,1,1,1,p^2,q^4,-r^2), 4+p^2+q^4=r^2, r^2 <= 1e11 ==
+[  342.3s] R3: 256 k=2 members at r^2 <= 1e11 (133 at r^2 <= 1e10 -- Part XXII regression exact) (27.7s)
+[  342.3s] R3: top: q7=1.2263 at 4+2^2+1^4=3^2; q7=1.2238 at 4+24482^2+323^4=107163^2; q7=1.1691 at 4+14282^2+13^4=14283^2; q7=1.0177 at 4+181438^2+343^4=216243^2; q7=1.0074 at 4+138338^2+239^4=149667^2; q7=1.0000 at 4+1922^2+43^4=2667^2
+[  342.3s] R3: Part XXII k=2 regressions exact: (2,1,3) q7=1.2263 record, (14282,13,14283) q7=1.1691, (1922,43,2667) q7=1.0000
+[  342.3s] R3: k=2 exceptionals (q7 > 1): 6
+[  342.3s] R3:   (1, 1, 1, 1, 4, 1, -9) (q7=1.2263)
+[  342.3s] R3:   (1, 1, 1, 1, 3694084, 3418801, -7112889) (q7=1.0000)
+[  342.3s] R3:   (1, 1, 1, 1, 203975524, 28561, -204004089) (q7=1.1691)
+[  342.3s] R3:   (1, 1, 1, 1, 599368324, 10884540241, -11483908569) (q7=1.2238)
+[  342.3s] R3:   (1, 1, 1, 1, 19137402244, 3262808641, -22400210889) (q7=1.0074)
+[  342.3s] R3:   (1, 1, 1, 1, 32919747844, 13841287201, -46761035049) (q7=1.0177)
+== R4: ~E7 = family(1e8) + k2(1e11) + off-family(2e7): PC+ND, telescoping, DEEP, sitting hits graded, A-type certified, gap and deep windows ==
+[  342.3s] R4: |~E7| = 204 = 29 family + 6 k=2 + 169 off-family
+[  345.5s] R4: 204 tuples audited (3.2s): DEEP 195, Lambda^7<1 12, hit-carrying 14; tower telescoping exact on all (<1e-9)
+[  345.5s] R4: Lambda^7<1 tuples: 12; non-DEEP tuples: 9; non-DEEP contained in Lambda^7<1 set: 9/9; DEEP with Lambda^7<1 (merge-rescued): 3
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 1, 4, 1, -9) q7=1.2263 Lambda_d=1.0000 Lambda^7=1.000000 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 4, 625, 5929, -6561) q7=1.1348 Lambda_d=0.9186 Lambda^7=0.918627 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 196, 28561, 502681, -531441) q7=1.0246 Lambda_d=0.9484 Lambda^7=0.948396 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 65536, 28561, 43681, -137781) q7=1.0162 Lambda_d=0.8386 Lambda^7=0.838642 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 1249924, 707281, 2825761, -4782969) q7=1.0120 Lambda_d=0.9930 Lambda^7=0.993033 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 4096, 1185921, 5041, -1195061) q7=1.0166 Lambda_d=1.2522 Lambda^7=0.999252 DEEP(merge-rescued)
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 1249924, 2825761, 707281, -4782969) q7=1.0120 Lambda_d=0.9930 Lambda^7=0.993033 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 4, 17850625, 1849, -17852481) q7=1.0097 Lambda_d=0.9762 Lambda^7=0.976181 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 5041, 4096, 1185921, -1195061) q7=1.0166 Lambda_d=1.2522 Lambda^7=0.999252 DEEP(merge-rescued)
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 1185921, 4096, 5041, -1195061) q7=1.0166 Lambda_d=1.2522 Lambda^7=0.999252 DEEP(merge-rescued)
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 28561, 65536, 43681, -137781) q7=1.0162 Lambda_d=0.8386 Lambda^7=0.838642 non-DEEP
+[  345.5s] R4:   Lambda^7<1: (1, 1, 1, 43681, 65536, 28561, -137781) q7=1.0162 Lambda_d=0.8386 Lambda^7=0.838642 non-DEEP
+[  345.5s] R4: A-certified non-mirror hits: 0; non-A hits: 0
+[  345.5s] R4: hit grades: SUB 48, BOUND 6 (on 1 tuples), SUPER 36 (on 5 tuples); SUPER on non-DEEP tuples: 0
+[  345.5s] R4: deep window VERIFIED on every super-radical hit of every DEEP tuple: 36/36 hits with rho > sqrt(HR), 0 violations (Cor 104.5 at scale)
+[  345.5s] R4: gap tuples (hits with Lambda^7 >= 1): 5; tower attained AT best mirror hit on 5/5
+[  345.5s] R4:   GAP (1, 1, 1, 1, 1, 92236816, -92236821): q7=1.1075 Lambda^7=1.097188; best hit (5, 92236816, -92236821) rho=77790090 q(T)=1.0094 (SUPER, mirror t=92236816)
+[  345.5s] R4:   GAP (1, 1, 1, 4194304, 2401, 7921, -4204629): q7=1.1564 Lambda^7=1.090858; best hit (10325, 4194304, -4204629) rho=1771770 q(T)=1.0601 (SUPER, mirror t=4194304)
+[  345.5s] R4:   GAP (1, 1, 1, 4, 390625, 841, -391473): q7=1.0771 Lambda^7=1.050435; best hit (848, 390625, -391473) rho=284610 q(T)=1.0254 (SUPER, mirror t=390625)
+[  345.5s] R4:   GAP (1, 1, 1, 114244, 390625, 26569, -531441): q7=1.1920 Lambda^7=1.103312; best hit (1, 531440, -531441) rho=199290 q(T)=1.0804 (SUPER, mirror t=1)
+[  345.5s] R4:   GAP (1, 1, 1, 4, 2825761, 1957201, -4782969): q7=1.2064 Lambda^7=1.183863; best hit (1, 4782968, -4782969) rho=3587226 q(T)=1.0191 (SUPER, mirror t=1)
+[  345.5s] R4: best per-tuple hit quality on ~E7 = 1.2353 at (1, 1, 1, 4, 625, 5929, -6561) (Lambda^7=0.9186, grade SUB)
+== R4b: sub-1 tower branches: attainment depth (sitting vs collapse-d), hidden-hit census, g-block hunt ==
+[  345.5s] R4b: (1, 1, 1, 1, 4, 1, -9): Lambda^7=1.000000 attained at SITTING triple (-9, 1, 8) (depth 0): g=1, rho'=6, R=6, H=9; H > rho': PASS; q(T)=1.2263
+[  345.5s] R4b: (1, 1, 1, 4, 625, 5929, -6561): Lambda^7=0.918627 attained at SITTING triple (-6561, 1, 6560) (depth 0): g=1, rho'=1230, R=2310, H=6561; H > rho': PASS; q(T)=1.2353
+[  345.5s] R4b: (1, 1, 1, 196, 28561, 502681, -531441): Lambda^7=0.948396 attained at SITTING triple (-531441, 1, 531440) (depth 0): g=1, rho'=199290, R=387114, H=531441; H > rho': PASS; q(T)=1.0804
+[  345.5s] R4b: (1, 1, 1, 65536, 28561, 43681, -137781): Lambda^7=0.838642 attained at SITTING triple (-137781, 1, 137780) (depth 0): g=1, rho'=17430, R=114114, H=137781; H > rho': PASS; q(T)=1.2117
+[  345.6s] R4b: (1, 1, 1, 1249924, 707281, 2825761, -4782969): Lambda^7=0.993033 attained at SITTING triple (-4782969, 1, 4782968) (depth 0): g=1, rho'=3587226, R=3987906, H=4782969; H > rho': PASS; q(T)=1.0191
+[  345.6s] R4b: (1, 1, 1, 4096, 1185921, 5041, -1195061): Lambda^7=0.999252 attained at COLLAPSE triple (-1195061, 3, 1195058) (depth 1): g=1, rho'=941514, R=951258, H=1195061; H > rho': PASS; q(T)=1.0173
+[  345.6s] R4b: (1, 1, 1, 1249924, 2825761, 707281, -4782969): Lambda^7=0.993033 attained at SITTING triple (-4782969, 1, 4782968) (depth 0): g=1, rho'=3587226, R=3987906, H=4782969; H > rho': PASS; q(T)=1.0191
+[  345.6s] R4b: (1, 1, 1, 4, 17850625, 1849, -17852481): Lambda^7=0.976181 attained at SITTING triple (-17852481, 1856, 17850625) (depth 0): g=1, rho'=10258170, R=15210390, H=17852481; H > rho': PASS; q(T)=1.0343
+[  345.6s] R4b: (1, 1, 1, 5041, 4096, 1185921, -1195061): Lambda^7=0.999252 attained at COLLAPSE triple (-1195061, 3, 1195058) (depth 1): g=1, rho'=941514, R=951258, H=1195061; H > rho': PASS; q(T)=1.0173
+[  345.6s] R4b: (1, 1, 1, 1185921, 4096, 5041, -1195061): Lambda^7=0.999252 attained at COLLAPSE triple (-1195061, 3, 1195058) (depth 1): g=1, rho'=941514, R=951258, H=1195061; H > rho': PASS; q(T)=1.0173
+[  345.6s] R4b: (1, 1, 1, 28561, 65536, 43681, -137781): Lambda^7=0.838642 attained at SITTING triple (-137781, 1, 137780) (depth 0): g=1, rho'=17430, R=114114, H=137781; H > rho': PASS; q(T)=1.2117
+[  345.7s] R4b: (1, 1, 1, 43681, 65536, 28561, -137781): Lambda^7=0.838642 attained at SITTING triple (-137781, 1, 137780) (depth 0): g=1, rho'=17430, R=114114, H=137781; H > rho': PASS; q(T)=1.2117
+[  345.7s] R4b: 12 sub-1 tower branches: attainment-depth distribution [(0, 9), (1, 3)] (theory bound: depth <= 4 = n-3); g=1 on all 12, g>=2: 0 -- the g-block locus stays uninhabited
+[  345.7s] R4b: 9 SITTING (non-DEEP, mirror form (-H,t,H-t)) + 3 COLLAPSE (DEEP merge-rescued)
+[  346.0s] R4b: hidden-hit census (g=1, q>1, depth<=1, not sitting): 36 hits on 3 of 204 tuples (0.4s)
+[  346.0s] R4b:   HIDDEN (1, 1, 1, 4096, 1185921, 5041, -1195061): (-1195061, 3, 1195058) rho=941514 q(T)=1.0173
+[  346.0s] R4b:   HIDDEN (1, 1, 1, 5041, 4096, 1185921, -1195061): (-1195061, 3, 1195058) rho=941514 q(T)=1.0173
+[  346.0s] R4b:   HIDDEN (1, 1, 1, 1185921, 4096, 5041, -1195061): (-1195061, 3, 1195058) rho=941514 q(T)=1.0173
+[  346.3s] R4b: g-block hunt over the depth<=1 closure of all 204 tuples (0.3s): lambda<1 triples with g=1: 22, with g>=2: 0 (of which genuine hits M'>rho': 0, blocked M'<=rho': 0)
+== R5: records and regressions ==
+[  346.3s] R5: ~E7 q7 in [1.0000, 1.3004]; off-family record 1.3004; family record 1.1682; k=2 record 1.2263
+[  346.3s] R5: mirror records: family q(T)=1.0094; off-family q(T)=1.4433 (1-type at 3+638^2+5^4+323^2=512001, SUB)
+[  346.3s] R5: best SUPER-radical mirror hit: q(T)=1.0804 (rho=199290, 1-type) at 3+338^2+25^4+163^2=531441 (R=63570)
+[  346.3s] R5: Part XXI/XXII mirror record regression q(T) = 1.2353 at 3+2^2+5^4+77^2 = 6561: OK
+[  346.3s] R5: Part XXII mirror record regression q(T) = 1.4433 at both 512001 members: OK
+[  346.3s] R5: n=5 orphan regression: Lambda5(67^3)=1.2429 (1.2429), Lambda5(859^3)=1.3364 (1.3364)
+[  346.3s] R5: n=6 regression: 5^9 tuple q6=1.3339 (1.3339), Lambda6=1.4183 (1.4183)
+[  346.3s] R5: n=6 regression: k=1 record q6=1.4305 (1.4305)
+[  346.3s] ALL DONE

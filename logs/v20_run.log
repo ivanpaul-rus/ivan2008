@@ -1,0 +1,46 @@
+[    0.0s] Part XX verifier start
+[    0.4s] building SPF sieve to 1e7+2 ...
+[    2.6s] SPF sieve done
+== Part XX: the n=7 exceptional census (WP-25): family at r<=1e7, k>=2 stratum, off-family three-parameter scan, radical-collapse dichotomy level-free, tower audit of 52 exceptionals, the A-type hit stratum ==
+[    2.6s] self-test: radx vs rad_big (60 values in (1e8,1e9))
+[    2.6s] self-test passed
+== R1: n=7 identity family (1,1,1,1,p^2,q^4,-r) census to r <= 1e7; dichotomy q7>1 <=> rad(p)rad(q) < r/rad(r) ==
+[    2.6s] R1: 20653 PC+ND members at r <= 1e7 (3492 at r <= 1e6 -- Part XIX regression exact); census 0.1s
+[    2.6s] R1: radical-collapse dichotomy (Thm 62.1 criterion) EXACT on all 20653 members (0 mismatches) -- level-free, Prop 99.1
+[    2.6s] R1: 12 members with q7 > 1; top 6:
+[    2.6s] R1:   q7=1.0979  4+2327^2+34^4 = 6751269
+[    2.6s] R1:   q7=1.0786  4+1^2+4^4 = 261
+[    2.6s] R1:   q7=1.0583  4+193^2+16^4 = 102789
+[    2.6s] R1:   q7=1.0560  4+2209^2+16^4 = 4945221
+[    2.6s] R1:   q7=1.0440  4+2401^2+8^4 = 5768901
+[    2.6s] R1:   q7=1.0398  4+97^2+44^4 = 3757509
+[    2.6s] R1: family record q7 = 1.0979 at 4+2327^2+34^4 = 6751269; Part XIX sub-record 1.0786 (r=261) and 1.0583 present
+== R2: k>=2 stratum (r^k = 4+p^2+q^4) and off-family (1,1,1,p^2,q^4,s^2,-r) at r <= 1e6 ==
+[    2.6s] R2: k=2 (r^2 = 4+p^2+q^4, r^2 <= 1e9): 3 members, 1 with q7 > 1; top 3: q7=1.2263 (4+2^2+1^4=3^2); q7=0.9286 (4+86^2+7^4=99^2); q7=0.8304 (4+238^2+11^4=267^2)
+[    2.6s] R2: k=2 record q7 = 1.2263 at 4+2^2+1^4 = 3^2 (tuple (1,1,1,1,4,1,-9))
+[    2.6s] R2: k=3 (r^3 <= 1e9): 1 member 4+307^2+22^4 = 69^3, q7 = 0.9732 < 1
+[    8.8s] R2: off-family census (1,1,1,p^2,q^4,s^2,-r), r <= 1e6, three parity patterns: 2817661 PC+ND ordered members (6.2s)
+[   10.5s] R2: generalized dichotomy q7>1 <=> rad(p)rad(q)rad(s) < r/rad(r) EXACT on all 2817661 (0 mismatches) -- Prop 100.3
+[   10.6s] R2: 39 with q7 > 1 (20 in p<->s power-swap pairs -> 29 underlying); top 5:
+[   10.6s] R2:   q7=1.2503  3+125^2+8^4+7^2 = 19773
+[   10.6s] R2:   q7=1.2503  3+7^2+8^4+125^2 = 19773
+[   10.6s] R2:   q7=1.1920  3+338^2+25^4+163^2 = 531441
+[   10.6s] R2:   q7=1.1348  3+2^2+5^4+77^2 = 6561
+[   10.6s] R2:   q7=1.1298  3+250^2+27^4+23^2 = 594473
+[   10.6s] R2: OVERALL n=7 record q7 = 1.2503 at 3+125^2+8^4+7^2 = 19773 = 3^2*13^3; 3^12 = 531441 embedded at q7 = 1.1920
+== R3: full tower + sitting-hit audit of all 52 q7>1 exceptionals (12 family k=1 + 1 k=2 + 39 off-family) ==
+[   11.3s] R3: telescoping tower7 = fully telescoped chains 52/52 exact (<1e-9, any sign of D_M)
+[   11.3s] R3: DEEP (direct branch) 46/52; Lambda^7 < 1 on 6/52; non-DEEP set = Lambda<1 set exactly
+[   11.3s] R3: sitting hits on 8/52 exceptionals (best per-tuple qualities up to 1.2353); A-type hit triples: 8
+[   11.3s] R3: proved direction of hit-transfer (Lambda<1 => sitting hit): 52/52 exact (all 6 Lambda<1 tuples carry hits)
+[   11.3s] R3: WP-21 reversed direction (hit => Lambda<1), 118/118 at n=5/6, FAILS at n=7: 2/52 carry hits with Lambda^7 > 1 -- BOTH A-type (the n=7 gap phenomenon)
+[   11.3s] R3: violation tuple (1, 1, 1, 114244, 390625, 26569, -531441): q7=1.1920 Lambda^7=1.1033, A-type hit triple (-531441, 1, 531440) with q(T)=1.0804
+[   11.3s] R3: violation tuple (1, 1, 1, 4, 390625, 841, -391473): q7=1.0771 Lambda^7=1.0504, A-type hit triple (-391473, 848, 390625) with q(T)=1.0254
+[   11.3s] R3: violation hit qualities 1.0254 (848+390625=391473=3^7*179) and 1.0804 (1+531440=531441=3^12) -- exact
+[   11.3s] R3: min full-tower margin Lambda^7-(q7+1)/2 = -0.1695 at (1, 1, 1, 65536, 28561, 43681, -137781)
+== R4: records and regressions ==
+[   11.3s] R4: 52 n=7 exceptionals: q7 in [1.0053, 1.2503], overall record q7 = 1.2503 (off-family); family record 1.0979; k=2 record 1.2263
+[   11.3s] R4: n=5 orphan regression: Lambda5(67^3)=1.2429 (1.2429), Lambda5(859^3)=1.3364 (1.3364)
+[   11.3s] R4: n=6 regression: 5^9 tuple q6=1.3339 (1.3339), Lambda6=1.4183 (1.4183)
+[   11.3s] R4: n=6 regression: k=1 record q6=1.4305 (1.4305)
+[   11.3s] ALL DONE

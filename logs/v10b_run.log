@@ -1,0 +1,4 @@
+2 + 19^2 + 8^4 = 4459^1: q5=1.0312 PC=True ND=True |full|=30 Lambda5=1.0678 lambda1=1.5848 lambda1-binds=False eps5=0.0678 (q5-1)/2=0.0156 DEEP=True
+2 + 125^2 + 8^4 = 19723^1: q5=1.0097 PC=True ND=True |full|=30 Lambda5=1.7746 lambda1=1.7746 lambda1-binds=True eps5=0.7746 (q5-1)/2=0.0049 DEEP=True
+2 + 485^2 + 16^4 = 67^3: q5=1.1383 PC=True ND=True |full|=30 Lambda5=1.2429 lambda1=1.2429 lambda1-binds=True eps5=0.2429 (q5-1)/2=0.0691 DEEP=True
+2 + 20816^2 + 119^4 = 859^3: q5=1.0448 PC=True ND=True |full|=30 Lambda5=1.3364 lambda1=1.3364 lambda1-binds=True eps5=0.3364 (q5-1)/2=0.0224 DEEP=True

@@ -1,0 +1,41 @@
+== Test N2b: transfer profiles of both n=5 orphans ==
+orphan-1 (1,1,485^2,16^4,-67^3): H=300763 R=64990 q5=1.1383 PC=True ND=True even-entry-idx=[3]
+   usable direct triples=10, PC visible merges=3
+   Lam5=1.2429  eps5=0.2429  (q5-1)/2=0.0691  class=DEEP  binding=('direct', -300763, 1, 300762)
+orphan-2 (1,1,20816^2,119^4,-859^3): H=633839779 R=265979042 q5=1.0448 PC=True ND=True even-entry-idx=[2]
+   usable direct triples=10, PC visible merges=3
+   Lam5=1.3364  eps5=0.3364  (q5-1)/2=0.0224  class=DEEP  binding=('direct', -633839779, 1, 633839778)
+factorizations:
+  300761 = {300761: 1}
+  300763 = {67: 3}
+  65538 = {2: 1, 3: 2, 11: 1, 331: 1}
+  235227 = {3: 1, 881: 1, 89: 1}
+  633839779 = {859: 3}
+  433305856 = {2: 8, 1301: 2}
+  200533921 = {7: 4, 17: 4}
+  20816 = {2: 4, 1301: 1}
+  119 = {7: 1, 17: 1}
+  859 = {859: 1}
+== Test N1b: only the 25 identity triples are unconditional ==
+sampled PC+ND tuples: 350
+formal labels present in EVERY tuple: 25
+  of which identity-form labels: 25
+  NON-identity labels in intersection: 0 []
+#PC-merge histogram (merges {ev,j}) over census: {0: 10, 1: 79, 2: 154, 3: 42, 4: 65}
+top non-identity formal labels (index-spec, count):
+  (('a', (1,)), ('a', (2,)), ('a', (3,))): 94
+  (('a', (2,)), ('s', (0, 3)), ('s', (1, 3))): 90
+  (('a', (1,)), ('s', (0, 2)), ('s', (0, 3))): 86
+  (('a', (1,)), ('s', (1, 2)), ('s', (1, 3))): 84
+  (('a', (3,)), ('s', (1, 4)), ('s', (2, 4))): 80
+  (('a', (3,)), ('s', (0, 2)), ('s', (1, 2))): 78
+  (('a', (0,)), ('a', (1,)), ('a', (2,))): 78
+  (('a', (1,)), ('s', (0, 3)), ('s', (1, 2))): 76
+  (('a', (2,)), ('s', (0, 4)), ('s', (1, 4))): 76
+  (('a', (2,)), ('s', (0, 2)), ('s', (1, 2))): 76
+  (('a', (3,)), ('s', (0, 1)), ('s', (0, 2))): 74
+  (('a', (2,)), ('s', (1, 3)), ('s', (1, 4))): 74
+== Test N4b: 2 + p^2 + q^4 = r^k, r odd in {3,7} mod 8, non-PP, r<=1999, r^k<=1e18 ==
+solutions: 2
+  2 + 485^2 + 16^4 = 67^3:  q5=1.1383  R5=64990  rad(p)=485 rad(q)=2 rad(r)=67  ND=True
+  2 + 20816^2 + 119^4 = 859^3:  q5=1.0448  R5=265979042  rad(p)=2602 rad(q)=119 rad(r)=859  ND=True

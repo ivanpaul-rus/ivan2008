@@ -1,0 +1,38 @@
+[    0.0s] Part XIX verifier start
+[    0.3s] building SPF sieve to 1e7+2 ...
+[    2.6s] SPF sieve done
+== Part XIX: universal identity census at all n (vacuum at n>=7), parity dichotomy at odd levels, tower Lambda^7 with full telescoping, enumerability (WP-23/WP-24) ==
+[    2.6s] self-test: radx vs rad_big (60 values in (1e8,1e9))
+[    2.6s] self-test passed
+[    2.6s] exceptional lists verified (25 k=1 + 5 k>=2, Part X/XVIII regressions)
+== R1: universal identity census at n=4..10 (brute-force coefficient calculus + sample intersections) ==
+[    4.2s] R1: constructive census = brute-force coefficient calculus at n=4..10; sizes {4: 12, 5: 25, 6: 30, 7: 21, 8: 28, 9: 36, 10: 45}
+[    4.2s] R1: n=4 census is TWELVE forms (6 A-type + 6 D-type) -- ledger (w): Prop 89.3 recorded 6; the (2,1,1) full-sum family was omitted in its lambda=1 case
+[    4.2s] R1: n=7,8,9,10 census = exactly C(n,2) A-type forms -- the identity vacuum at n >= 7 (Cor 94.3)
+[    4.3s] R1: 63+92+160+86+227 PC+ND pair-nondegenerate samples at n=4,5,6,7,8 (fam7=3492, fam8=2212 full)
+[    4.3s] R1: n=4 label intersection over 63 tuples = exactly 12 forms (6 A + 6 D) -- ledger (w) machine-exact
+[    4.3s] R1: n=5 label intersection over 92 tuples = exactly 25 forms (regression: Prop 89.3/36.1 stand)
+[    4.4s] R1: n=6 label intersection over 160 tuples = exactly 30 forms (regression: Prop 89.3 stands)
+[    4.4s] R1: n=7 label intersection over 86 tuples = exactly 21 A-type forms -- VACUUM machine-exact
+[    4.6s] R1: n=8 label intersection over 227 tuples = exactly 28 A-type forms -- VACUUM machine-exact
+== R2: parity dichotomy (all-odd iff n even / one even iff n odd), odd-level PC merges consume the even entry, D_M census ==
+[    4.6s] R2: parity dichotomy holds on all 628 sampled tuples at n=4..8 (#even = 0 iff n even, = 1 iff n odd)
+[    4.7s] R2: n=7 PC merges: every merge consumes the even entry; #PC-merges per tuple in [1, 6] (bound 6 = n-1, Cor 95.2); children all-odd
+[    4.7s] R2: n=7 sample set (odd level): PC merges = 377, with Lambda_M > 1 (D_M < 0) = 235
+[    4.7s] R2: n=6 regression (Part XVIII replication): PC merges = 1483, with Lambda_M > 1 (D_M < 0) = 349
+[    4.7s] R2: n=5 regression (Part XVIII replication): PC merges = 259, with Lambda_M > 1 (D_M < 0) = 116
+[    4.7s] R2: D_M < 0 rates regress exactly: 349/1483 (n=6), 116/259 (n=5) -- the ledger (v) phenomenon persists at the odd level n=7
+== R3: tower Lambda^7 on PC+ND 7-tuples; recursive tower = fully telescoped chain minimum; shadows and regressions ==
+[    6.4s] R3: recursive tower7 = fully telescoped chain minimum on 86/86 7-tuples (Prop 96.1 machine-exact: every chain value = log rho_3+/log R(a), any sign of D_M)
+[    6.4s] R3: merge branch strictly below direct on 31/86 sampled 7-tuples (liveness at the odd level)
+[    6.4s] R3: sup over samples of (q7 - Lambda^7)*log R = 0.0000 at None (O(1)-bounded: transfer defect empirically O(1/log R))
+[    6.4s] R3: A_7 margins (Lambda^7-(q7+1)/2): min -0.3764 at (83, 379, 397, 11, 67, 344, -1281), max 0.5955; positive on 44/86
+[    6.4s] R3: n=5 orphan tower regression: Lambda5(67^3)=1.2429 (recorded 1.2429), Lambda5(859^3)=1.3364 (recorded 1.3364)
+[    6.4s] R3: n=6 regression: 5^9 tuple q6=1.3339 (recorded 1.3339), Lambda6=1.4183 (recorded 1.4183)
+[    6.4s] R3: n=6 regression: k=1 record tuple (2187, 25): q6=1.4305 (record 1.4305)
+== R4: n=7 identity family (1,1,1,1,p^2,q^4,-r); tuple-specific (non-A) label census; enumerability inputs ==
+[    7.4s] R4: n=7 family: 3492 PC+ND tuples (1,1,1,1,p^2,q^4,-r), r = 4+p^2+q^4 <= 1e6 (full census); tower+telescoping on 44 sampled: exact
+[    7.4s] R4: family q7 over all 3492: in [0.5832, 1.0786]; sampled Lambda^7 direct in [1.0204, 1.4756]; full-tower margin (Lambda^7-(q7+1)/2) > 0 on 44/44
+[    7.5s] R4: non-A (tuple-specific) labels per 7-tuple: mean 57.30, max 180, tuples with ZERO non-A labels: 13/86 (vacuum in action: every forced triple is A-type)
+[    7.5s] R4: non-A labels shared across independent random 7-tuples: 68 of 190 pairs (tuple-specificity: non-identity shapes are sublattice conditions, Lemma 36.3 mechanism)
+[    7.5s] ALL DONE
