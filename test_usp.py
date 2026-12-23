@@ -3,10 +3,14 @@
 import math
 import unittest
 
+import numpy as np
+
 from usp import (
     GRID_EXAMPLE,
+    StrongUspGroup,
     capacity_bound,
     check_simultaneous_tpp,
+    corollary_1_9_bound,
     corollary_3_6_bound,
     is_local_strong_usp,
     is_strong_usp,
@@ -15,6 +19,7 @@ from usp import (
     prop3_1_limit,
     prop3_1_usp,
     prop3_8_usp,
+    strong_usp_subsets,
     theorem_5_5_bound,
     theorem_6_2_subsets,
     two_symbols_per_coordinate,
@@ -142,6 +147,56 @@ class SimultaneousTppTest(unittest.TestCase):
         # A strong USP that is not a local strong USP does not satisfy the
         # Theorem 6.2 simultaneous TPP construction.
         self.assertFalse(check_simultaneous_tpp(prop3_1_usp(1), 3))
+
+
+class StrongUspGroupTest(unittest.TestCase):
+    def test_section_3_2_construction(self):
+        # Smallest strong USP (Proposition 3.1 with k = 1): |U| = 2, width 2.
+        U = prop3_1_usp(1)
+        rng = np.random.default_rng(77)
+        for m in (3, 4):
+            with self.subTest(m=m):
+                G, (S1, S2, S3) = strong_usp_subsets(U, m)
+                self.assertIsInstance(G, StrongUspGroup)
+                self.assertEqual(G.N, 2 * m**4)
+                self.assertEqual(len(S1), 2 * (m - 1))
+                self.assertEqual(len(S2), 2 * (m - 1))
+                self.assertEqual(len(S3), 2 * (m - 1) ** 2)
+                # inverses are two-sided
+                self.assertTrue(np.all(G.table[np.arange(G.N), G.inv] == 0))
+                # Proposition 3.5: the subsets satisfy the TPP
+                ok, counterexample = G.check_tpp(S1, S2, S3)
+                self.assertTrue(ok, f"TPP violated at {counterexample}")
+                # Theorem 1.6: multiply 4x4 by 4x8 (m=3) matrices via R[G]
+                A = rng.standard_normal((len(S1), len(S2)))
+                B = rng.standard_normal((len(S2), len(S3)))
+                C = G.tpp_matmul(S1, S2, S3, A, B)
+                np.testing.assert_allclose(C, A @ B, rtol=1e-10, atol=1e-10)
+                Ai = np.arange(len(S1) * len(S2)).reshape(len(S1), len(S2))
+                Bi = np.arange(len(S2) * len(S3)).reshape(len(S2), len(S3))
+                np.testing.assert_array_equal(
+                    G.tpp_matmul(S1, S2, S3, Ai, Bi), Ai @ Bi
+                )
+
+    def test_direct_bound_matches_corollary_3_6(self):
+        # Corollary 1.9 with d = [G:H] = |U|! agrees with Corollary 3.6.
+        U = prop3_1_usp(1)
+        for m in (3, 4, 5):
+            with self.subTest(m=m):
+                G, (S1, S2, S3) = strong_usp_subsets(U, m)
+                d = math.factorial(len(U))
+                direct = corollary_1_9_bound(len(S1), len(S2), len(S3), d, G.N)
+                self.assertAlmostEqual(
+                    direct, corollary_3_6_bound(len(U), len(U[0]), m), places=9
+                )
+
+    def test_tpp_detects_violation(self):
+        U = prop3_1_usp(1)
+        G, _ = strong_usp_subsets(U, 3)
+        whole = np.arange(G.N, dtype=np.int32)
+        ok, counterexample = G.check_tpp(whole, whole, whole)
+        self.assertFalse(ok)
+        self.assertIsNotNone(counterexample)
 
 
 if __name__ == "__main__":

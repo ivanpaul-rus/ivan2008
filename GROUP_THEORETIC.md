@@ -125,6 +125,14 @@ and asymptotically omega <= 3 (log m - log C) / log(m-1) for capacity C.
   the simultaneous TPP** by Minkowski sums, plus the Theorem 5.5
   exponent inequality. A strong USP that is not a local strong USP is
   used as a negative control.
+- **Direct Section 3.2 group construction (Proposition 3.5)**: `usp.py`
+  also instantiates G = H ⋊ Sym(U) with H = functions U×[k] → Cyc_m for
+  the smallest strong USP (Proposition 3.1 with k = 1): |G| = 2·m^4 (162
+  elements for m = 3, 512 for m = 4). It **brute-force verifies the TPP
+  for S1, S2, S3 directly in G** and **multiplies matrices through R[G]**,
+  matching NumPy exactly (including integer matrices). The direct
+  Corollary 1.9 bound with largest character degree ≤ [G:H] = |U|!
+  **agrees with Corollary 3.6 to 9 decimal places** for m = 3, 4, 5.
 
 As with the other constructions, the 2.48 bound is asymptotic: the
 groups involved are enormous, and this is not a practical algorithm.

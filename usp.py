@@ -30,6 +30,8 @@ import math
 
 import numpy as np
 
+from tpp import check_tpp, right_quotient, tpp_matmul
+
 LOCAL_STRONG_PATTERNS = {
     (1, 2, 1),
     (1, 2, 2),
@@ -302,6 +304,107 @@ def theorem_5_5_bound(size: int, width: int, ell: int) -> float:
     ell^width.
     """
     return 3 * (width * math.log(ell) - math.log(size)) / (width * math.log(ell - 1))
+
+
+class StrongUspGroup:
+    """G = H ⋊ Sym(U) from Section 3.2 of CKSU for a strong USP U.
+
+    H is the abelian group of functions U x [k] -> Cyc_m (pointwise
+    addition), and Sym(U) acts by pi(h)(u, i) = h(pi^-1(u), i). Elements
+    are encoded as h_code * n! + pi_index with the identity permutation
+    first, so the identity element has index 0 and the generic TPP and
+    group-algebra routines from tpp.py apply directly.
+    """
+
+    def __init__(self, U, m: int):
+        rows = _rows(U)
+        self.U = rows
+        self.m = m
+        self.n = len(rows)
+        self.k = len(rows[0])
+        self.perms = list(itertools.permutations(range(self.n)))
+        self.nperm = len(self.perms)
+        self.perm_index = {p: idx for idx, p in enumerate(self.perms)}
+        self.nk = self.n * self.k
+        self.H_size = m**self.nk
+        self.N = self.H_size * self.nperm
+        self.powers = m ** np.arange(self.nk)
+        digits = ((np.arange(self.H_size)[:, None] // self.powers[None, :]) % m).astype(
+            np.int32
+        )
+        self.digits = digits
+        sum_digits = (digits[:, None, :] + digits[None, :, :]) % m
+        self.H_add = (sum_digits @ self.powers).astype(np.int32)
+        self.action = self._build_action()
+        self.table = self._build_table()
+        self.inv = np.argmax(self.table == 0, axis=1).astype(np.int32)
+
+    def _build_action(self) -> np.ndarray:
+        """action[a][h] = code of pi_a · h in H."""
+        H, n, k = self.H_size, self.n, self.k
+        action = np.empty((self.nperm, H), dtype=np.int32)
+        reshaped = self.digits.reshape(H, n, k)
+        for a, p in enumerate(self.perms):
+            inv_p = _inverse(p)
+            moved = reshaped[:, inv_p, :]  # new[r, j] = old[inv_p[r], j]
+            action[a] = (moved.reshape(H, self.nk) @ self.powers).astype(np.int32)
+        return action
+
+    def _build_table(self) -> np.ndarray:
+        H, N, nperm = self.H_size, self.N, self.nperm
+        h2_all = np.arange(N) // nperm
+        b_all = np.arange(N) % nperm
+        comp = np.empty((self.nperm, self.nperm), dtype=np.int32)
+        for a, p1 in enumerate(self.perms):
+            for b, p2 in enumerate(self.perms):
+                comp[a, b] = self.perm_index[_compose(p1, p2)]
+        table = np.empty((N, N), dtype=np.int32)
+        h_index = np.arange(H)
+        for a in range(self.nperm):
+            acted = self.action[a][h2_all]  # (N,)
+            hres = self.H_add[h_index[:, None], acted[None, :]]  # (H, N)
+            block = hres * nperm + comp[a, b_all][None, :]
+            table[h_index * nperm + a] = block
+        return table
+
+    def right_quotient(self, S: np.ndarray) -> np.ndarray:
+        return right_quotient(self.table, self.inv, S)
+
+    def check_tpp(self, S1: np.ndarray, S2: np.ndarray, S3: np.ndarray):
+        return check_tpp(self.table, self.inv, S1, S2, S3)
+
+    def tpp_matmul(self, S1, S2, S3, A: np.ndarray, B: np.ndarray) -> np.ndarray:
+        return tpp_matmul(self.table, self.inv, self.N, S1, S2, S3, A, B)
+
+
+def strong_usp_subsets(U, m: int) -> tuple[StrongUspGroup, list[np.ndarray]]:
+    """Section 3.2 subsets S_1, S_2, S_3 of G = H ⋊ Sym(U).
+
+    S_i consists of all h*pi with pi in Sym(U) and h in H satisfying
+    h(u, j) != 0 iff u_j = i.
+    """
+    group = StrongUspGroup(U, m)
+    rows, n, k = group.U, group.n, group.k
+    subsets = []
+    for symbol in (1, 2, 3):
+        positions = [(r, j) for r in range(n) for j in range(k) if rows[r][j] == symbol]
+        elems = []
+        for pi_idx in range(group.nperm):
+            for values in itertools.product(range(1, m), repeat=len(positions)):
+                digits = np.zeros(group.nk, dtype=np.int64)
+                for (r, j), v in zip(positions, values):
+                    digits[r * k + j] = v
+                h_code = int(digits @ group.powers)
+                elems.append(h_code * group.nperm + pi_idx)
+        subsets.append(np.array(elems, dtype=np.int32))
+    return group, subsets
+
+
+def corollary_1_9_bound(n: int, m: int, p: int, d: int, group_order: int) -> float:
+    """Direct Corollary 1.9 bound: (nmp)^(omega/3) <= d^(omega-2) |G|."""
+    return (math.log(group_order) - 2 * math.log(d)) / (
+        math.log(n * m * p) / 3 - math.log(d)
+    )
 
 
 def local_strong_usp_from_strong_usp(U) -> list[tuple[int, ...]]:

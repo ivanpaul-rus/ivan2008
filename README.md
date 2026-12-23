@@ -24,7 +24,7 @@ float32/float64 (other dtypes upcast to float64 in `native.py`).
 ```bash
 pip install numpy
 make                                    # optional: builds libfastmatmul.so
-python3 -m unittest discover -v         # 56 tests (native tests skip without `make`)
+python3 -m unittest discover -v         # 59 tests (native tests skip without `make`)
 python3 strassen.py                     # benchmark of every option at 1024x1024
 python3 exponent_model.py               # operation counts and crossover estimates
 ```
@@ -63,4 +63,6 @@ constant-factor at practical sizes.
   product property (Cohn–Kleinberg–Szegedy–Umans), barriers, and working
   brute-force-verified implementations: `tpp.py` multiplies matrices
   through the group algebra of a 128-element group, and `usp.py`
-  verifies strong USPs and reproduces the omega < 2.48 construction.
+  verifies strong USPs, reproduces the omega < 2.48 construction, and
+  directly verifies the Section 3.2 group construction (Proposition 3.5)
+  with group-algebra matrix multiplication.

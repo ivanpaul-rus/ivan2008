@@ -36,6 +36,73 @@ import math
 import numpy as np
 
 
+def right_quotient(table: np.ndarray, inv: np.ndarray, S: np.ndarray) -> np.ndarray:
+    """Q(S) = { s1 * s2^-1 : s1, s2 in S } from multiplication/inverse tables."""
+    S = np.asarray(S)
+    return np.unique(table[S][:, inv[S]])
+
+
+def check_tpp(
+    table: np.ndarray, inv: np.ndarray, S1: np.ndarray, S2: np.ndarray, S3: np.ndarray
+):
+    """Brute-force TPP check (Definition 1.3); identity has index 0.
+
+    Returns (ok, counterexample); ok is True iff for all q_i in Q(S_i),
+    q_1 q_2 q_3 = 1 implies q_1 = q_2 = q_3 = 1.
+    """
+    Q1 = right_quotient(table, inv, S1)
+    Q2 = right_quotient(table, inv, S2)
+    Q3 = right_quotient(table, inv, S3)
+    P = table[Q1][:, Q2]  # P[i, j] = Q1[i] * Q2[j]
+    invQ3 = inv[Q3]
+    for k, q3 in enumerate(Q3):
+        for i, j in np.argwhere(P == invQ3[k]):
+            q1, q2 = int(Q1[i]), int(Q2[j])
+            if not (q1 == 0 and q2 == 0 and q3 == 0):
+                return False, (q1, q2, int(q3))
+    return True, None
+
+
+def tpp_matmul(
+    table: np.ndarray,
+    inv: np.ndarray,
+    N: int,
+    S1: np.ndarray,
+    S2: np.ndarray,
+    S3: np.ndarray,
+    A: np.ndarray,
+    B: np.ndarray,
+) -> np.ndarray:
+    """Multiply A (rows S1, cols S2) by B (rows S2, cols S3) via R[G].
+
+    Follows Theorem 1.6 / the proof of Theorem 5.3: the coefficient of
+    s^-1 u in alpha*beta equals (A B)_{s,u}, with alpha and beta built
+    from s^-1 t and t^-1 u terms. Valid when the TPP holds; the identity
+    element of G must have index 0.
+    """
+    S1, S2, S3 = map(np.asarray, (S1, S2, S3))
+    dtype = np.result_type(A, B, np.float64)
+    alpha = np.zeros(N, dtype=dtype)
+    beta = np.zeros(N, dtype=dtype)
+    for ii, s in enumerate(S1):
+        for jj, t in enumerate(S2):
+            alpha[table[inv[s], t]] += A[ii, jj]
+    for jj, t in enumerate(S2):
+        for kk, u in enumerate(S3):
+            beta[table[inv[t], u]] += B[jj, kk]
+    xs = np.nonzero(alpha)[0]
+    ys = np.nonzero(beta)[0]
+    prod_idx = table[xs][:, ys].ravel()
+    coeff = np.outer(alpha[xs], beta[ys]).ravel()
+    gamma = np.zeros(N, dtype=dtype)
+    np.add.at(gamma, prod_idx, coeff)
+    C = np.zeros((len(S1), len(S3)), dtype=dtype)
+    for ii, s in enumerate(S1):
+        for kk, u in enumerate(S3):
+            C[ii, kk] = gamma[table[inv[s], u]]
+    return C
+
+
 class CksuGroup:
     """G = (Cyc_n^3)^2 x Cyc_2 with Cyc_2 switching the two factors."""
 
@@ -96,57 +163,17 @@ class CksuGroup:
 
     def right_quotient(self, S: np.ndarray) -> np.ndarray:
         """Q(S) = { s1 * s2^-1 : s1, s2 in S }."""
-        S = np.asarray(S)
-        return np.unique(self.table[S][:, self.inv[S]])
+        return right_quotient(self.table, self.inv, S)
 
     def check_tpp(self, S1: np.ndarray, S2: np.ndarray, S3: np.ndarray):
-        """Brute-force TPP check (Definition 1.3).
-
-        Returns (ok, counterexample); ok is True iff for all q_i in Q(S_i),
-        q_1 q_2 q_3 = 1 implies q_1 = q_2 = q_3 = 1 (identity has index 0).
-        """
-        Q1 = self.right_quotient(S1)
-        Q2 = self.right_quotient(S2)
-        Q3 = self.right_quotient(S3)
-        P = self.table[Q1][:, Q2]  # P[i, j] = Q1[i] * Q2[j]
-        invQ3 = self.inv[Q3]
-        for k, q3 in enumerate(Q3):
-            for i, j in np.argwhere(P == invQ3[k]):
-                q1, q2 = int(Q1[i]), int(Q2[j])
-                if not (q1 == 0 and q2 == 0 and q3 == 0):
-                    return False, (q1, q2, int(q3))
-        return True, None
+        """Brute-force TPP check (Definition 1.3)."""
+        return check_tpp(self.table, self.inv, S1, S2, S3)
 
     def tpp_matmul(
         self, S1: np.ndarray, S2: np.ndarray, S3: np.ndarray, A: np.ndarray, B: np.ndarray
     ) -> np.ndarray:
-        """Multiply A (rows S1, cols S2) by B (rows S2, cols S3) via R[G].
-
-        Follows Theorem 1.6 / the proof of Theorem 5.3: the coefficient of
-        s^-1 u in alpha*beta equals (A B)_{s,u}, with alpha and beta built
-        from s^-1 t and t^-1 u terms. Valid when the TPP holds.
-        """
-        S1, S2, S3 = map(np.asarray, (S1, S2, S3))
-        dtype = np.result_type(A, B, np.float64)
-        alpha = np.zeros(self.N, dtype=dtype)
-        beta = np.zeros(self.N, dtype=dtype)
-        for ii, s in enumerate(S1):
-            for jj, t in enumerate(S2):
-                alpha[self.table[self.inv[s], t]] += A[ii, jj]
-        for jj, t in enumerate(S2):
-            for kk, u in enumerate(S3):
-                beta[self.table[self.inv[t], u]] += B[jj, kk]
-        xs = np.nonzero(alpha)[0]
-        ys = np.nonzero(beta)[0]
-        prod_idx = self.table[xs][:, ys].ravel()
-        coeff = np.outer(alpha[xs], beta[ys]).ravel()
-        gamma = np.zeros(self.N, dtype=dtype)
-        np.add.at(gamma, prod_idx, coeff)
-        C = np.zeros((len(S1), len(S3)), dtype=dtype)
-        for ii, s in enumerate(S1):
-            for kk, u in enumerate(S3):
-                C[ii, kk] = gamma[self.table[self.inv[s], u]]
-        return C
+        """Multiply A (rows S1, cols S2) by B (rows S2, cols S3) via R[G]."""
+        return tpp_matmul(self.table, self.inv, self.N, S1, S2, S3, A, B)
 
 
 def cksu_subsets(n: int) -> tuple[CksuGroup, list[np.ndarray]]:
