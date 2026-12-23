@@ -23,8 +23,9 @@ Requires NumPy. Native kernels require a C compiler with OpenMP and float64.
 ```bash
 pip install numpy
 make                                    # optional: builds libfastmatmul.so
-python3 -m unittest discover -v         # 25 tests (native tests skip without `make`)
+python3 -m unittest discover -v         # 32 tests (native tests skip without `make`)
 python3 strassen.py                     # benchmark of every option at 1024x1024
+python3 exponent_model.py               # operation counts and crossover estimates
 ```
 
 ```python
@@ -47,3 +48,10 @@ consistently beat it, so the auto-tuner keeps measuring per environment
 rather than assuming a winner. Strassen's benefit is asymptotic — 282M
 scalar multiplications vs naive 1.07B at n=1024 with a 1x1 base case — not
 constant-factor at practical sizes.
+
+## Research
+
+- [Lower-exponent matrix multiplication: a survey](LOW_EXPONENT.md) — the
+  landscape below Strassen's O(n^2.807) (Coppersmith–Winograd / laser
+  method, current bound ω < 2.371177), why these galactic algorithms are
+  impractical, and an operation-count model (`exponent_model.py`).
