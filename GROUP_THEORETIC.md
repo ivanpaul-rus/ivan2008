@@ -1,7 +1,9 @@
 # Group-theoretic matrix multiplication: TPP and current status
 
 Status: December 2026. Companion code: `tpp.py` (a working, brute-force
-verified implementation of the CKSU construction) and `test_tpp.py`.
+verified implementation of the CKSU Section 2 construction) and `usp.py`
+(strong USPs and the omega < 2.48 construction), with tests in
+`test_tpp.py` and `test_usp.py`.
 
 ## The triple product property
 
@@ -79,6 +81,53 @@ n = 17.
 At these small sizes the group algebra multiplication is more expensive
 than naive matrix multiplication (128^2 vs 4^3 scalar operations for
 n = 2); the speedup is only asymptotic, exactly as with Strassen.
+
+## Strong USPs and the omega < 2.48 construction (usp.py)
+
+Section 3 of CKSU introduces **USPs** (uniquely solvable puzzles) and
+**strong USPs**: U ⊆ {1,2,3}^k such that for all permutations
+pi1, pi2, pi3 of U, either they are all equal or there exist u and a
+coordinate i where **exactly two** of (pi1(u))_i = 1, (pi2(u))_i = 2,
+(pi3(u))_i = 3 hold. The paper's explicit example is a strong USP of
+size 8 and width 6 (reproduced in `usp.py` as `GRID_EXAMPLE`).
+
+**Proposition 3.1** gives strong USPs of size 2^k and width 2k;
+**Proposition 3.8** (the triangle construction) gives size
+2^(k-1)(2^k+1) and width 3k, implying strong USP capacity >= 2^(2/3).
+The USP capacity is exactly 3/2^(2/3) (Coppersmith–Winograd); Conjecture
+3.4 asserts the same for strong USPs and would imply omega = 2.
+
+**Corollary 3.6** converts a strong USP of size |U| and width k into
+
+    omega <= 3 log m / log(m-1) - 3 log(|U|!) / (|U| k log(m-1)),
+
+and asymptotically omega <= 3 (log m - log C) / log(m-1) for capacity C.
+`usp.py` reproduces all three landmark numbers:
+
+- Proposition 3.1 with m = 9 gives **omega < 2.67** (limit as k grows)
+- capacity C = 2^(2/3) gives **omega < 2.48**, minimized at m = 6
+  (bound 2.4786)
+- Conjecture 3.4 with C = 3/2^(2/3) and m = 3 gives exactly **omega = 2**
+
+**Verification** (`usp.py`, `test_usp.py`):
+
+- Strong USP / USP checkers by brute force over permutation triples for
+  small U (Proposition 3.1 with k = 1, 2; Proposition 3.8 with k = 1)
+- **Lemma 3.7 route** for larger examples: for USPs with two symbols per
+  coordinate, the USP property is equivalent to the TPP for three
+  subgroups H1, H2, H3 of Sym(U). `usp.py` computes these subgroups and
+  checks their TPP with a set-based algorithm, verifying the grid
+  example and Proposition 3.1 for k = 1, 2, 3 and Proposition 3.8 for
+  k = 1, 2 without enumerating |U|!^3 permutation triples
+- **Theorem 6.2**: a local strong USP yields simultaneous-TPP subsets in
+  Cyc_l^k. `usp.py` builds these subsets (via the Proposition 6.3
+  conversion of Proposition 3.1 with k = 1) and **brute-force verifies
+  the simultaneous TPP** by Minkowski sums, plus the Theorem 5.5
+  exponent inequality. A strong USP that is not a local strong USP is
+  used as a negative control.
+
+As with the other constructions, the 2.48 bound is asymptotic: the
+groups involved are enormous, and this is not a practical algorithm.
 
 ## Sources
 
