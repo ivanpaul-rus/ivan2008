@@ -7,7 +7,7 @@
 - **Asymptotic**: Strassen's algorithm, O(n^log2(7)) ~= O(n^2.807) instead of
   naive O(n^3), toward the theoretical lower bound of Omega(n^2).
 - **Optimized base case**: recursion bottoms out in BLAS, with the base-case
-  size auto-tuned per matrix size (candidates 32/64/128/256).
+  size auto-tuned per matrix size (candidates 32/64/128/256/512).
 - **Constant factors**: one preallocated workspace reused at every recursion
   level, in-place `out=` quadrant operations, and C-contiguous inputs.
 

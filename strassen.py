@@ -29,7 +29,7 @@ import time
 import numpy as np
 
 DEFAULT_BASE_CASE = 64
-_BASE_CASE_CANDIDATES = (32, 64, 128, 256)
+_BASE_CASE_CANDIDATES = (32, 64, 128, 256, 512)
 
 # (n, dtype) -> best base-case size / winning strategy, filled by auto-tuning.
 _BASE_CASE_CACHE: dict[tuple[int, str], int] = {}
