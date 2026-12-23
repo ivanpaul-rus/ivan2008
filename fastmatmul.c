@@ -13,9 +13,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef IB
 #define IB 32
+#endif
+#ifndef JB
 #define JB 128
+#endif
+#ifndef KB
 #define KB 128
+#endif
 #define PARALLEL_ADD_THRESHOLD 65536
 
 /* C = A * B, all matrices n x n with the given leading dimensions.
