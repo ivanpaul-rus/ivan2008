@@ -13,16 +13,141 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(__GNUC__) && (defined(__x86_64__) || defined(__i386__))
+#define HAVE_X86_INTRINSICS 1
+#include <immintrin.h>
+#endif
+
 #ifndef IB
-#define IB 32
+#define IB 64
 #endif
 #ifndef JB
 #define JB 128
 #endif
 #ifndef KB
-#define KB 128
+#define KB 256
 #endif
 #define PARALLEL_ADD_THRESHOLD 65536
+
+#ifdef HAVE_X86_INTRINSICS
+/* Register-blocked 4x32 microkernel: C += A * B for a 4-row by 32-column
+ * block over kcount k-steps. All 32 C elements stay in ZMM accumulators
+ * across the k loop, eliminating the per-k C load/store traffic that makes
+ * the generic kernel bandwidth bound. Compiled with a target attribute so
+ * the library keeps a baseline path for non-AVX-512 machines; dispatch is
+ * at runtime in gemm_blocked. Requires n % 4 == 0 and n % 32 == 0, which
+ * holds for every Strassen base case (powers of two >= 32). */
+__attribute__((target("avx512f,fma")))
+static void microkernel_4x32(int kcount, const double *A, int lda,
+                             const double *B, int ldb, double *C, int ldc)
+{
+    /* Named accumulators (not an array): GCC must keep these in registers,
+     * otherwise every FMA spills to the stack. */
+    double *c0 = C;
+    double *c1 = C + ldc;
+    double *c2 = C + 2 * (size_t)ldc;
+    double *c3 = C + 3 * (size_t)ldc;
+    __m512d c00 = _mm512_loadu_pd(c0 + 0);
+    __m512d c01 = _mm512_loadu_pd(c0 + 8);
+    __m512d c02 = _mm512_loadu_pd(c0 + 16);
+    __m512d c03 = _mm512_loadu_pd(c0 + 24);
+    __m512d c10 = _mm512_loadu_pd(c1 + 0);
+    __m512d c11 = _mm512_loadu_pd(c1 + 8);
+    __m512d c12 = _mm512_loadu_pd(c1 + 16);
+    __m512d c13 = _mm512_loadu_pd(c1 + 24);
+    __m512d c20 = _mm512_loadu_pd(c2 + 0);
+    __m512d c21 = _mm512_loadu_pd(c2 + 8);
+    __m512d c22 = _mm512_loadu_pd(c2 + 16);
+    __m512d c23 = _mm512_loadu_pd(c2 + 24);
+    __m512d c30 = _mm512_loadu_pd(c3 + 0);
+    __m512d c31 = _mm512_loadu_pd(c3 + 8);
+    __m512d c32 = _mm512_loadu_pd(c3 + 16);
+    __m512d c33 = _mm512_loadu_pd(c3 + 24);
+    const double *bp = B;
+    const double *a0p = A;
+    const double *a1p = A + lda;
+    const double *a2p = A + 2 * (size_t)lda;
+    const double *a3p = A + 3 * (size_t)lda;
+    for (int k = 0; k < kcount; k++) {
+        const __m512d b0 = _mm512_loadu_pd(bp + 0);
+        const __m512d b1 = _mm512_loadu_pd(bp + 8);
+        const __m512d b2 = _mm512_loadu_pd(bp + 16);
+        const __m512d b3 = _mm512_loadu_pd(bp + 24);
+        const __m512d a0 = _mm512_set1_pd(a0p[0]);
+        c00 = _mm512_fmadd_pd(a0, b0, c00);
+        c01 = _mm512_fmadd_pd(a0, b1, c01);
+        c02 = _mm512_fmadd_pd(a0, b2, c02);
+        c03 = _mm512_fmadd_pd(a0, b3, c03);
+        const __m512d a1 = _mm512_set1_pd(a1p[0]);
+        c10 = _mm512_fmadd_pd(a1, b0, c10);
+        c11 = _mm512_fmadd_pd(a1, b1, c11);
+        c12 = _mm512_fmadd_pd(a1, b2, c12);
+        c13 = _mm512_fmadd_pd(a1, b3, c13);
+        const __m512d a2 = _mm512_set1_pd(a2p[0]);
+        c20 = _mm512_fmadd_pd(a2, b0, c20);
+        c21 = _mm512_fmadd_pd(a2, b1, c21);
+        c22 = _mm512_fmadd_pd(a2, b2, c22);
+        c23 = _mm512_fmadd_pd(a2, b3, c23);
+        const __m512d a3 = _mm512_set1_pd(a3p[0]);
+        c30 = _mm512_fmadd_pd(a3, b0, c30);
+        c31 = _mm512_fmadd_pd(a3, b1, c31);
+        c32 = _mm512_fmadd_pd(a3, b2, c32);
+        c33 = _mm512_fmadd_pd(a3, b3, c33);
+        bp += ldb;
+        a0p++;
+        a1p++;
+        a2p++;
+        a3p++;
+    }
+    _mm512_storeu_pd(c0 + 0, c00);
+    _mm512_storeu_pd(c0 + 8, c01);
+    _mm512_storeu_pd(c0 + 16, c02);
+    _mm512_storeu_pd(c0 + 24, c03);
+    _mm512_storeu_pd(c1 + 0, c10);
+    _mm512_storeu_pd(c1 + 8, c11);
+    _mm512_storeu_pd(c1 + 16, c12);
+    _mm512_storeu_pd(c1 + 24, c13);
+    _mm512_storeu_pd(c2 + 0, c20);
+    _mm512_storeu_pd(c2 + 8, c21);
+    _mm512_storeu_pd(c2 + 16, c22);
+    _mm512_storeu_pd(c2 + 24, c23);
+    _mm512_storeu_pd(c3 + 0, c30);
+    _mm512_storeu_pd(c3 + 8, c31);
+    _mm512_storeu_pd(c3 + 16, c32);
+    _mm512_storeu_pd(c3 + 24, c33);
+}
+
+/* Blocked driver for the microkernel: row blocks parallelize with OpenMP,
+ * C blocks are zeroed once per (row block, column block) and accumulated
+ * across k-steps through the microkernel's load/store of C. */
+__attribute__((target("avx512f,fma")))
+static void gemm_micro(int n, const double *A, int lda, const double *B, int ldb,
+                       double *C, int ldc)
+{
+    #pragma omp parallel for schedule(dynamic, 1) if (n >= 256)
+    for (int ii = 0; ii < n; ii += IB) {
+        const int iend = ii + IB < n ? ii + IB : n;
+        for (int jj = 0; jj < n; jj += JB) {
+            const int jend = jj + JB < n ? jj + JB : n;
+            for (int i = ii; i < iend; i++) {
+                double *Ci = C + (size_t)i * ldc;
+                for (int j = jj; j < jend; j++)
+                    Ci[j] = 0.0;
+            }
+            for (int kk = 0; kk < n; kk += KB) {
+                const int kcount = (kk + KB < n ? kk + KB : n) - kk;
+                for (int i = ii; i < iend; i += 4) {
+                    for (int j = jj; j < jend; j += 32) {
+                        microkernel_4x32(kcount, A + (size_t)i * lda + kk, lda,
+                                         B + (size_t)kk * ldb + j, ldb,
+                                         C + (size_t)i * ldc + j, ldc);
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 /* C = A * B, all matrices n x n with the given leading dimensions.
  * C is fully overwritten. Three-level blocking keeps the C block in cache
@@ -34,6 +159,13 @@ static void gemm_blocked(int n, const double *__restrict__ A, int lda,
                          const double *__restrict__ B, int ldb,
                          double *__restrict__ C, int ldc)
 {
+#ifdef HAVE_X86_INTRINSICS
+    if (n % 32 == 0 && IB % 4 == 0 && JB % 32 == 0 &&
+        __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("fma")) {
+        gemm_micro(n, A, lda, B, ldb, C, ldc);
+        return;
+    }
+#endif
     #pragma omp parallel for schedule(dynamic, 1) if (n >= 256)
     for (int ii = 0; ii < n; ii += IB) {
         const int iend = ii + IB < n ? ii + IB : n;
