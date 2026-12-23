@@ -1,25 +1,28 @@
-"""Matrix multiplication optimized along three axes at once.
+"""Matrix multiplication optimized along several axes at once.
 
-1. Asymptotic: Strassen's algorithm reduces the cost from naive O(n^3) to
-   O(n^log2(7)) ~= O(n^2.807), toward the theoretical lower bound of
-   Omega(n^2) (every algorithm must read 2*n^2 inputs and write n^2 outputs).
-2. Optimized base case: recursion bottoms out in NumPy's BLAS-backed matmul,
-   which is cache-blocked and SIMD-vectorized, and the base-case size is
-   auto-tuned per matrix size.
-3. Constant factors: one preallocated workspace is carved into per-level
-   temporaries (no repeated allocation), and all quadrant sums/differences
-   and final combinations use in-place ``out=`` operations.
+Options, all benchmarked and combined by the hybrid ``matmul`` entry point:
 
-A hybrid ``matmul`` entry point benchmarks BLAS against Strassen once per
-matrix size and caches the faster option, so small/medium sizes get plain
-BLAS while large sizes get the asymptotically better Strassen path.
+1. Asymptotic: Strassen's algorithm, O(n^log2(7)) ~= O(n^2.807), toward the
+   theoretical lower bound of Omega(n^2) (read 2*n^2 inputs, write n^2 outputs).
+2. Optimized base case: recursion bottoms out in a cache-blocked, OpenMP
+   parallel GEMM (native C) or NumPy's BLAS, with the base-case size
+   auto-tuned per matrix size from candidates 32/64/128/256/512.
+3. Constant factors: one preallocated workspace reused at every recursion
+   level, in-place quadrant operations, C-contiguous inputs.
+4. Native kernels: ``fastmatmul.c`` provides a cache-blocked conventional
+   GEMM and a full C Strassen, both OpenMP-parallel (build with `make`).
+5. Precision: float32 inputs halve memory traffic and roughly double BLAS
+   throughput versus float64.
+
+``matmul(strategy="auto")`` benchmarks every available option once per
+(size, dtype) and caches the fastest, so the choice is measured rather
+than guessed. Native options require `make` and float64 inputs.
 
 Theoretical note: the Coppersmith-Winograd family reaches O(n^2.371...) but
 is of only theoretical interest. Strassen is the largest practical exponent
-reduction. For any single fixed size (e.g. 1024 x 1024) a tuned BLAS kernel
-is usually fastest in wall-clock time; Strassen's win is asymptotic and
-shows in multiplication counts and scaling, which is why ``matmul`` measures
-instead of guessing.
+reduction. At any single fixed size a tuned BLAS/native kernel is usually
+fastest in wall-clock time; Strassen's win is asymptotic and shows in
+multiplication counts and scaling.
 """
 
 from __future__ import annotations
@@ -28,12 +31,16 @@ import time
 
 import numpy as np
 
+import native
+
 DEFAULT_BASE_CASE = 64
 _BASE_CASE_CANDIDATES = (32, 64, 128, 256, 512)
 
 # (n, dtype) -> best base-case size / winning strategy, filled by auto-tuning.
-_BASE_CASE_CACHE: dict[tuple[int, str], int] = {}
+_BASE_CASE_CACHE: dict[tuple[int, str, bool], int] = {}
 _STRATEGY_CACHE: dict[tuple[int, str], str] = {}
+
+_STRATEGIES = ("auto", "blas", "strassen", "native", "native_strassen")
 
 
 def _next_power_of_two(n: int) -> int:
@@ -119,11 +126,12 @@ def _strassen_into(
 def strassen_multiply(
     a: np.ndarray, b: np.ndarray, base_case: int = DEFAULT_BASE_CASE
 ) -> np.ndarray:
-    """Multiply two square matrices with Strassen's algorithm.
+    """Multiply two square matrices with Strassen's algorithm (NumPy).
 
     Non-power-of-two sizes are zero-padded internally and the result is
     trimmed back to (n, n). Matrices at or below ``base_case`` size use
-    BLAS directly.
+    BLAS directly. The compute dtype follows the input dtype (float32
+    inputs give a float32 result).
     """
     a = np.asarray(a)
     b = np.asarray(b)
@@ -170,9 +178,13 @@ def _random_pair(n: int, dtype: np.dtype) -> tuple[np.ndarray, np.ndarray]:
     return a, b
 
 
-def _tune_base_case(n: int, dtype: np.dtype, repeats: int) -> int:
+def _native_allowed(dtype: np.dtype) -> bool:
+    return native.AVAILABLE and np.dtype(dtype) == np.float64
+
+
+def _tune_base_case(n: int, dtype: np.dtype, repeats: int, use_native: bool = False) -> int:
     """Return the fastest Strassen base-case size for n, benchmarking once."""
-    key = (n, np.dtype(dtype).str)
+    key = (n, np.dtype(dtype).str, use_native)
     if key in _BASE_CASE_CACHE:
         return _BASE_CASE_CACHE[key]
 
@@ -182,10 +194,11 @@ def _tune_base_case(n: int, dtype: np.dtype, repeats: int) -> int:
         return DEFAULT_BASE_CASE
 
     a, b = _random_pair(n, dtype)
+    multiply = native.native_strassen if use_native else strassen_multiply
     best_base, best_time = candidates[0], float("inf")
     for candidate in candidates:
         candidate_time = _time_call(
-            lambda c=candidate: strassen_multiply(a, b, base_case=c), repeats
+            lambda c=candidate: multiply(a, b, base_case=c), repeats
         )
         if candidate_time < best_time:
             best_base, best_time = candidate, candidate_time
@@ -194,20 +207,31 @@ def _tune_base_case(n: int, dtype: np.dtype, repeats: int) -> int:
 
 
 def _tune_strategy(n: int, dtype: np.dtype, repeats: int) -> str:
-    """Return "blas" or "strassen", whichever is faster at size n (cached)."""
+    """Benchmark every available option at size n; return the fastest name."""
     key = (n, np.dtype(dtype).str)
     if key in _STRATEGY_CACHE:
         return _STRATEGY_CACHE[key]
 
     a, b = _random_pair(n, dtype)
-    blas_time = _time_call(lambda: a @ b, repeats)
-    base_case = _tune_base_case(n, dtype, repeats)
-    strassen_time = _time_call(
-        lambda: strassen_multiply(a, b, base_case=base_case), repeats
-    )
-    strategy = "strassen" if strassen_time < blas_time else "blas"
-    _STRATEGY_CACHE[key] = strategy
-    return strategy
+    options: dict[str, object] = {
+        "blas": lambda: a @ b,
+        "strassen": lambda: strassen_multiply(
+            a, b, base_case=_tune_base_case(n, dtype, repeats)
+        ),
+    }
+    if _native_allowed(dtype):
+        options["native"] = lambda: native.native_gemm(a, b)
+        options["native_strassen"] = lambda: native.native_strassen(
+            a, b, base_case=_tune_base_case(n, dtype, repeats, use_native=True)
+        )
+
+    best_name, best_time = None, float("inf")
+    for name, fn in options.items():
+        option_time = _time_call(fn, repeats)
+        if option_time < best_time:
+            best_name, best_time = name, option_time
+    _STRATEGY_CACHE[key] = best_name
+    return best_name
 
 
 def matmul(
@@ -216,62 +240,101 @@ def matmul(
     strategy: str = "auto",
     base_case: int | None = None,
     repeats: int = 3,
+    dtype: np.dtype | None = None,
 ) -> np.ndarray:
     """Multiply two square matrices, choosing the fastest option per size.
 
     strategy:
-      "auto"      benchmark BLAS vs Strassen once per (size, dtype) and cache
-                  the faster option, including the best base-case size
-      "blas"      always use NumPy's BLAS-backed matmul
-      "strassen"  always use Strassen with ``base_case`` (auto-tuned if None)
+      "auto"            benchmark every available option once per (size,
+                        dtype) and cache the fastest
+      "blas"            NumPy's BLAS-backed matmul
+      "strassen"        NumPy Strassen with ``base_case`` (auto-tuned if None)
+      "native"          native C blocked GEMM (float64, requires `make`)
+      "native_strassen" native C Strassen (float64, requires `make`)
 
-    ``base_case`` is only used by the "strassen" strategy.
+    ``base_case`` is only used by the Strassen strategies. ``dtype``
+    optionally casts the inputs to a compute precision (e.g. np.float32,
+    which roughly doubles BLAS throughput at the cost of precision); the
+    result has that dtype. Native kernels compute in float64 regardless of
+    input dtype and are unavailable for other compute dtypes.
     """
     a = np.asarray(a)
     b = np.asarray(b)
+    if dtype is not None:
+        a = a.astype(dtype, copy=False)
+        b = b.astype(dtype, copy=False)
     _validate(a, b)
-    if strategy not in ("auto", "blas", "strassen"):
+    if strategy not in _STRATEGIES:
         raise ValueError(f"unknown strategy: {strategy!r}")
 
     n = a.shape[0]
-    if n == 0 or strategy == "blas":
+    if n == 0:
         return a @ b
 
     dtype = np.result_type(a, b)
     if strategy == "auto":
         strategy = _tune_strategy(n, dtype, repeats)
-        if strategy == "blas":
-            return a @ b
 
+    if strategy == "blas":
+        return a @ b
+    if strategy == "strassen":
+        if base_case is None:
+            base_case = _tune_base_case(n, dtype, repeats)
+        return strassen_multiply(a, b, base_case=base_case)
+    if not _native_allowed(dtype):
+        raise RuntimeError(f"strategy {strategy!r} requires the native library "
+                           "(run `make`) and float64 inputs")
+    if strategy == "native":
+        return native.native_gemm(a, b)
     if base_case is None:
-        base_case = _tune_base_case(n, dtype, repeats)
-    return strassen_multiply(a, b, base_case=base_case)
+        base_case = _tune_base_case(n, dtype, repeats, use_native=True)
+    return native.native_strassen(a, b, base_case=base_case)
 
 
-def benchmark(n: int = 1024, base_case: int = DEFAULT_BASE_CASE) -> None:
-    """Time BLAS vs Strassen vs the auto-tuned hybrid at size n x n."""
+def benchmark(n: int = 1024) -> None:
+    """Time every available option at size n x n and verify correctness."""
     rng = np.random.default_rng(42)
     a = rng.standard_normal((n, n))
     b = rng.standard_normal((n, n))
 
     reference = a @ b
-    blas_time = _time_call(lambda: a @ b, 3)
-    strassen_time = _time_call(lambda: strassen_multiply(a, b, base_case=base_case), 3)
-    hybrid_time = _time_call(lambda: matmul(a, b, strategy="auto"), 3)
+    a32 = a.astype(np.float32)
+    b32 = b.astype(np.float32)
+    reference32 = a32 @ b32
+    options: dict[str, tuple[object, np.ndarray]] = {
+        "blas (float64)": (lambda: a @ b, reference),
+        "blas (float32)": (lambda: a32 @ b32, reference32),
+        "strassen (numpy)": (
+            lambda: strassen_multiply(
+                a, b, base_case=_tune_base_case(n, np.dtype(np.float64), 3)
+            ),
+            reference,
+        ),
+        "hybrid auto (float64)": (lambda: matmul(a, b, strategy="auto"), reference),
+        "hybrid auto (float32)": (
+            lambda: matmul(a, b, strategy="auto", dtype=np.float32),
+            reference32,
+        ),
+    }
+    if native.AVAILABLE:
+        options["gemm (native)"] = (lambda: native.native_gemm(a, b), reference)
+        options["strassen (native)"] = (
+            lambda: native.native_strassen(
+                a, b, base_case=_tune_base_case(n, np.dtype(np.float64), 3, use_native=True)
+            ),
+            reference,
+        )
 
-    for label, result in (
-        ("strassen", strassen_multiply(a, b, base_case=base_case)),
-        ("hybrid", matmul(a, b, strategy="auto")),
-    ):
-        if not np.allclose(result, reference):
-            raise AssertionError(f"{label} result does not match BLAS at n={n}")
-
-    strategy = _STRATEGY_CACHE[(n, a.dtype.str)]
-    tuned_base = _BASE_CASE_CACHE[(n, a.dtype.str)]
     print(f"n = {n} x {n}")
-    print(f"  BLAS:                                  {blas_time:.4f}s")
-    print(f"  Strassen (base case {base_case}):      {strassen_time:.4f}s")
-    print(f"  Hybrid auto ({strategy}, base {tuned_base}):     {hybrid_time:.4f}s")
+    results = []
+    for name, (fn, ref) in options.items():
+        elapsed = _time_call(fn, 3)
+        result = fn()
+        if not np.allclose(result, ref, rtol=1e-5, atol=1e-5):
+            raise AssertionError(f"{name} result does not match BLAS at n={n}")
+        results.append((elapsed, name))
+    for elapsed, name in sorted(results):
+        print(f"  {name:<22} {elapsed:.4f}s")
     print("  All results match BLAS within floating-point tolerance.")
 
     if n & (n - 1) == 0:

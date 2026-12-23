@@ -4,6 +4,7 @@ import unittest
 
 import numpy as np
 
+import native
 import strassen
 from strassen import matmul, strassen_multiply
 
@@ -115,10 +116,13 @@ class HybridMatmulTest(unittest.TestCase):
         return self.rng.standard_normal((n, n))
 
     def test_all_strategies_match_blas(self):
+        strategies = ["blas", "strassen", "auto"]
+        if native.AVAILABLE:
+            strategies += ["native", "native_strassen"]
         for n in (1, 7, 32, 100, 128):
             a = self._random_matrix(n)
             b = self._random_matrix(n)
-            for strategy in ("blas", "strassen", "auto"):
+            for strategy in strategies:
                 with self.subTest(n=n, strategy=strategy):
                     np.testing.assert_allclose(
                         matmul(a, b, strategy=strategy),
@@ -132,9 +136,9 @@ class HybridMatmulTest(unittest.TestCase):
         b = self._random_matrix(64)
         matmul(a, b, strategy="auto")
         self.assertIn((64, np.dtype(np.float64).str), strassen._STRATEGY_CACHE)
-        self.assertIn((64, np.dtype(np.float64).str), strassen._BASE_CASE_CACHE)
+        self.assertTrue(any(key[0] == 64 for key in strassen._BASE_CASE_CACHE))
         strategy = strassen._STRATEGY_CACHE[(64, np.dtype(np.float64).str)]
-        self.assertIn(strategy, ("blas", "strassen"))
+        self.assertIn(strategy, ("blas", "strassen", "native", "native_strassen"))
 
     def test_strassen_with_explicit_base_case(self):
         a = self._random_matrix(128)
@@ -145,6 +149,21 @@ class HybridMatmulTest(unittest.TestCase):
             rtol=1e-10,
             atol=1e-10,
         )
+
+    def test_dtype_casts_compute_precision(self):
+        a = self._random_matrix(64)
+        b = self._random_matrix(64)
+        result32 = matmul(a, b, strategy="blas", dtype=np.float32)
+        self.assertEqual(result32.dtype, np.float32)
+        np.testing.assert_allclose(
+            result32,
+            a.astype(np.float32) @ b.astype(np.float32),
+            rtol=1e-5,
+            atol=1e-5,
+        )
+        result64 = matmul(a, b, strategy="auto", dtype=np.float64)
+        self.assertEqual(result64.dtype, np.float64)
+        np.testing.assert_allclose(result64, a @ b, rtol=1e-10, atol=1e-10)
 
     def test_unknown_strategy_raises(self):
         a = self._random_matrix(8)

@@ -2,34 +2,45 @@
 
 ## Optimized matrix multiplication
 
-`strassen.py` multiplies square matrices along three axes at once:
+`strassen.py` combines several optimization axes, and `matmul()` benchmarks
+all of them once per (size, dtype), caches the fastest, and dispatches to it:
 
 - **Asymptotic**: Strassen's algorithm, O(n^log2(7)) ~= O(n^2.807) instead of
   naive O(n^3), toward the theoretical lower bound of Omega(n^2).
-- **Optimized base case**: recursion bottoms out in BLAS, with the base-case
-  size auto-tuned per matrix size (candidates 32/64/128/256/512).
+- **Optimized base case**: recursion bottoms out in a cache-blocked GEMM with
+  the base-case size auto-tuned per matrix size (candidates 32-512).
 - **Constant factors**: one preallocated workspace reused at every recursion
-  level, in-place `out=` quadrant operations, and C-contiguous inputs.
+  level, in-place quadrant operations, C-contiguous inputs.
+- **Native kernels** (`fastmatmul.c`, built with `make`): a cache-blocked
+  OpenMP GEMM and a full C Strassen, called through `native.py`.
+- **Precision**: `dtype=np.float32` roughly doubles BLAS throughput versus
+  float64 at the cost of precision.
 
-Requires NumPy.
+Requires NumPy. Native kernels require a C compiler with OpenMP and float64.
+
+```bash
+pip install numpy
+make                                    # optional: builds libfastmatmul.so
+python3 -m unittest discover -v         # 25 tests (native tests skip without `make`)
+python3 strassen.py                     # benchmark of every option at 1024x1024
+```
 
 ```python
 from strassen import matmul, strassen_multiply
 
-C = matmul(A, B)                            # auto: benchmarks & caches the fastest option per size
-C = matmul(A, B, strategy="blas")           # always BLAS
-C = matmul(A, B, strategy="strassen")       # always Strassen, auto-tuned base case
-C = strassen_multiply(A, B, base_case=64)   # explicit Strassen
+C = matmul(A, B)                            # auto: measures & caches the fastest option per size
+C = matmul(A, B, strategy="blas")           # NumPy BLAS
+C = matmul(A, B, strategy="strassen")       # NumPy Strassen, auto-tuned base case
+C = matmul(A, B, strategy="native")         # native C blocked GEMM (float64)
+C = matmul(A, B, strategy="native_strassen")# native C Strassen (float64)
+C = matmul(A, B, dtype=np.float32)          # float32 compute (~2x BLAS throughput)
+C = strassen_multiply(A, B, base_case=64)   # explicit NumPy Strassen
 ```
 
-```bash
-pip install numpy
-python3 -m unittest test_strassen -v   # 17 correctness tests, incl. 1024x1024
-python3 strassen.py                    # benchmark + operation counts at 1024x1024
-```
-
-Measured at 1024x1024: BLAS ~0.006s, Strassen (base 64) ~0.09s. Strassen's
-benefit is asymptotic — 282M scalar multiplications vs naive 1.07B at n=1024
-with a 1x1 base case — not constant-factor; with BLAS base cases the hybrid
-auto-dispatch normally picks BLAS at practical sizes and Strassen at very
-large ones.
+Measured at 1024x1024 on an AVX2 machine: BLAS float32 ~0.003s, BLAS
+float64 ~0.006s, NumPy Strassen (best base case) ~0.013s. The hand-written
+native GEMM (~0.05s) does not match OpenBLAS, which uses register-blocked
+micro-kernels; the native options remain in the auto-tuner because the
+winner is measured per environment rather than assumed. Strassen's benefit
+is asymptotic — 282M scalar multiplications vs naive 1.07B at n=1024 with a
+1x1 base case — not constant-factor at practical sizes.
