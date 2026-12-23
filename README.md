@@ -11,19 +11,20 @@ all of them once per (size, dtype), caches the fastest, and dispatches to it:
   the base-case size auto-tuned per matrix size (candidates 32-512).
 - **Constant factors**: one preallocated workspace reused at every recursion
   level, in-place quadrant operations, C-contiguous inputs.
-- **Native kernels** (`fastmatmul.c`, built with `make`): a cache-blocked
-  OpenMP GEMM with a register-blocked AVX-512 microkernel (runtime-dispatched,
-  generic fallback for other CPUs) and a full C Strassen, called through
-  `native.py`.
+- **Native kernels** (`fastmatmul.c` + `kernels.inc`, built with `make`): a
+  cache-blocked OpenMP GEMM with a register-blocked AVX-512 microkernel
+  (runtime-dispatched, generic fallback for other CPUs) and a full C
+  Strassen, called through `native.py`, in **both float32 and float64**.
 - **Precision**: `dtype=np.float32` roughly doubles BLAS throughput versus
   float64 at the cost of precision.
 
-Requires NumPy. Native kernels require a C compiler with OpenMP and float64.
+Requires NumPy. Native kernels require a C compiler with OpenMP and support
+float32/float64 (other dtypes upcast to float64 in `native.py`).
 
 ```bash
 pip install numpy
 make                                    # optional: builds libfastmatmul.so
-python3 -m unittest discover -v         # 32 tests (native tests skip without `make`)
+python3 -m unittest discover -v         # 37 tests (native tests skip without `make`)
 python3 strassen.py                     # benchmark of every option at 1024x1024
 python3 exponent_model.py               # operation counts and crossover estimates
 ```
@@ -40,10 +41,13 @@ C = matmul(A, B, dtype=np.float32)          # float32 compute (~2x BLAS throughp
 C = strassen_multiply(A, B, base_case=64)   # explicit NumPy Strassen
 ```
 
-Measured at 1024x1024: BLAS float32 ~0.003s, BLAS float64 ~0.006s, NumPy
-Strassen (best base case) ~0.012s, native GEMM ~0.02s, native Strassen
-~0.017s. The native kernels use a register-blocked AVX-512 microkernel with
-runtime dispatch; they come close to OpenBLAS at some sizes but do not
+Measured at 1024x1024 on a noisy shared host: BLAS float32 and the native
+float32 GEMM/Strassen all land in the ~0.003-0.007s range (native float32
+is about 2.5x faster than its float64 counterpart and competitive with
+BLAS at the same precision); float64 options span ~0.006-0.017s (BLAS
+float64 fastest, then NumPy Strassen, then native float64). The native
+kernels use a register-blocked AVX-512 microkernel with runtime dispatch
+in both precisions; they come close to OpenBLAS at some sizes but do not
 consistently beat it, so the auto-tuner keeps measuring per environment
 rather than assuming a winner. Strassen's benefit is asymptotic — 282M
 scalar multiplications vs naive 1.07B at n=1024 with a 1x1 base case — not

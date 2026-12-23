@@ -8,8 +8,8 @@ CFLAGS ?= -O3 -march=native -fPIC -fopenmp -Wall -Wextra
 # a target attribute and dispatched at runtime via __builtin_cpu_supports,
 # so one library serves both AVX2 and AVX-512 hosts.
 
-libfastmatmul.so: fastmatmul.c
-	$(CC) $(CFLAGS) -shared -o $@ $< -lm
+libfastmatmul.so: fastmatmul.c kernels.inc
+	$(CC) $(CFLAGS) -shared -o $@ fastmatmul.c -lm
 
 clean:
 	rm -f libfastmatmul.so

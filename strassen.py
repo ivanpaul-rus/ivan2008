@@ -16,7 +16,7 @@ Options, all benchmarked and combined by the hybrid ``matmul`` entry point:
 
 ``matmul(strategy="auto")`` benchmarks every available option once per
 (size, dtype) and caches the fastest, so the choice is measured rather
-than guessed. Native options require `make` and float64 inputs.
+than guessed. Native options require `make` and support float32/float64.
 
 Theoretical note: the Coppersmith-Winograd family reaches O(n^2.371...) but
 is of only theoretical interest. Strassen is the largest practical exponent
@@ -178,8 +178,11 @@ def _random_pair(n: int, dtype: np.dtype) -> tuple[np.ndarray, np.ndarray]:
     return a, b
 
 
+_NATIVE_DTYPES = (np.dtype(np.float32), np.dtype(np.float64))
+
+
 def _native_allowed(dtype: np.dtype) -> bool:
-    return native.AVAILABLE and np.dtype(dtype) == np.float64
+    return native.AVAILABLE and np.dtype(dtype) in _NATIVE_DTYPES
 
 
 def _tune_base_case(n: int, dtype: np.dtype, repeats: int, use_native: bool = False) -> int:
@@ -255,8 +258,9 @@ def matmul(
     ``base_case`` is only used by the Strassen strategies. ``dtype``
     optionally casts the inputs to a compute precision (e.g. np.float32,
     which roughly doubles BLAS throughput at the cost of precision); the
-    result has that dtype. Native kernels compute in float64 regardless of
-    input dtype and are unavailable for other compute dtypes.
+    result has that dtype. Native kernels support float32 and float64
+    inputs in their matching precision and are unavailable for other
+    compute dtypes.
     """
     a = np.asarray(a)
     b = np.asarray(b)
@@ -301,36 +305,55 @@ def benchmark(n: int = 1024) -> None:
     a32 = a.astype(np.float32)
     b32 = b.astype(np.float32)
     reference32 = a32 @ b32
-    options: dict[str, tuple[object, np.ndarray]] = {
-        "blas (float64)": (lambda: a @ b, reference),
-        "blas (float32)": (lambda: a32 @ b32, reference32),
+    # (fn, reference, rtol, atol); float32 options get looser tolerances
+    # because dot-product rounding at n=1024 exceeds float64-level epsilons.
+    options: dict[str, tuple[object, np.ndarray, float, float]] = {
+        "blas (float64)": (lambda: a @ b, reference, 1e-5, 1e-5),
+        "blas (float32)": (lambda: a32 @ b32, reference32, 1e-3, 1e-3),
         "strassen (numpy)": (
             lambda: strassen_multiply(
                 a, b, base_case=_tune_base_case(n, np.dtype(np.float64), 3)
             ),
             reference,
+            1e-5,
+            1e-5,
         ),
-        "hybrid auto (float64)": (lambda: matmul(a, b, strategy="auto"), reference),
+        "hybrid auto (float64)": (lambda: matmul(a, b, strategy="auto"), reference, 1e-5, 1e-5),
         "hybrid auto (float32)": (
             lambda: matmul(a, b, strategy="auto", dtype=np.float32),
             reference32,
+            1e-3,
+            1e-3,
         ),
     }
     if native.AVAILABLE:
-        options["gemm (native)"] = (lambda: native.native_gemm(a, b), reference)
-        options["strassen (native)"] = (
+        options["gemm (native, f64)"] = (lambda: native.native_gemm(a, b), reference, 1e-5, 1e-5)
+        options["strassen (native, f64)"] = (
             lambda: native.native_strassen(
                 a, b, base_case=_tune_base_case(n, np.dtype(np.float64), 3, use_native=True)
             ),
             reference,
+            1e-5,
+            1e-5,
+        )
+        options["gemm (native, f32)"] = (
+            lambda: native.native_gemm(a32, b32), reference32, 1e-3, 1e-3
+        )
+        options["strassen (native, f32)"] = (
+            lambda: native.native_strassen(
+                a32, b32, base_case=_tune_base_case(n, np.dtype(np.float32), 3, use_native=True)
+            ),
+            reference32,
+            1e-3,
+            1e-3,
         )
 
     print(f"n = {n} x {n}")
     results = []
-    for name, (fn, ref) in options.items():
+    for name, (fn, ref, rtol, atol) in options.items():
         elapsed = _time_call(fn, 3)
         result = fn()
-        if not np.allclose(result, ref, rtol=1e-5, atol=1e-5):
+        if not np.allclose(result, ref, rtol=rtol, atol=atol):
             raise AssertionError(f"{name} result does not match BLAS at n={n}")
         results.append((elapsed, name))
     for elapsed, name in sorted(results):
