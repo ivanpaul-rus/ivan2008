@@ -142,14 +142,132 @@ static void PASTE(microkernel, NAME)(int kcount, const TYPE *A, int lda,
     STOREU(c3 + 3 * E, c33);
 }
 
-/* Blocked driver for the microkernel: row blocks parallelize with OpenMP,
- * C blocks are zeroed once per (row block, column block) and accumulated
- * across k-steps through the microkernel's load/store of C. Works for any
- * n: each (row block, column block) is split into a main region with row
- * count a multiple of 4 and column count a multiple of 4*E (handled by the
- * microkernel) plus a right edge and a bottom edge (scalar cleanup). Since
- * IB is a multiple of 4 and JB a multiple of 4*E, the main
- * region boundaries stay aligned to the microkernel widths. */
+/* Tall variant: 6 rows x 4*ZMM columns. 24 accumulators + 4 B vectors +
+ * 1 broadcast fit in the 32 ZMM registers of AVX-512, and the FMA-to-load
+ * ratio improves from 2.0 (4-row kernel) to 2.4. Called only on row
+ * ranges of exactly 6 rows and column ranges of exactly 4*E columns. */
+__attribute__((target("avx512f,fma")))
+static void PASTE(microkernel6, NAME)(int kcount, const TYPE *A, int lda,
+                                      const TYPE *B, int ldb, TYPE *C, int ldc)
+{
+    TYPE *c0 = C;
+    TYPE *c1 = C + ldc;
+    TYPE *c2 = C + 2 * (size_t)ldc;
+    TYPE *c3 = C + 3 * (size_t)ldc;
+    TYPE *c4 = C + 4 * (size_t)ldc;
+    TYPE *c5 = C + 5 * (size_t)ldc;
+    VEC c00 = LOADU(c0 + 0);
+    VEC c01 = LOADU(c0 + E);
+    VEC c02 = LOADU(c0 + 2 * E);
+    VEC c03 = LOADU(c0 + 3 * E);
+    VEC c10 = LOADU(c1 + 0);
+    VEC c11 = LOADU(c1 + E);
+    VEC c12 = LOADU(c1 + 2 * E);
+    VEC c13 = LOADU(c1 + 3 * E);
+    VEC c20 = LOADU(c2 + 0);
+    VEC c21 = LOADU(c2 + E);
+    VEC c22 = LOADU(c2 + 2 * E);
+    VEC c23 = LOADU(c2 + 3 * E);
+    VEC c30 = LOADU(c3 + 0);
+    VEC c31 = LOADU(c3 + E);
+    VEC c32 = LOADU(c3 + 2 * E);
+    VEC c33 = LOADU(c3 + 3 * E);
+    VEC c40 = LOADU(c4 + 0);
+    VEC c41 = LOADU(c4 + E);
+    VEC c42 = LOADU(c4 + 2 * E);
+    VEC c43 = LOADU(c4 + 3 * E);
+    VEC c50 = LOADU(c5 + 0);
+    VEC c51 = LOADU(c5 + E);
+    VEC c52 = LOADU(c5 + 2 * E);
+    VEC c53 = LOADU(c5 + 3 * E);
+    const TYPE *bp = B;
+    const TYPE *a0p = A;
+    const TYPE *a1p = A + lda;
+    const TYPE *a2p = A + 2 * (size_t)lda;
+    const TYPE *a3p = A + 3 * (size_t)lda;
+    const TYPE *a4p = A + 4 * (size_t)lda;
+    const TYPE *a5p = A + 5 * (size_t)lda;
+    for (int k = 0; k < kcount; k++) {
+        const VEC b0 = LOADU(bp + 0);
+        const VEC b1 = LOADU(bp + E);
+        const VEC b2 = LOADU(bp + 2 * E);
+        const VEC b3 = LOADU(bp + 3 * E);
+        const VEC a0 = SET1(a0p[0]);
+        c00 = FMADD(a0, b0, c00);
+        c01 = FMADD(a0, b1, c01);
+        c02 = FMADD(a0, b2, c02);
+        c03 = FMADD(a0, b3, c03);
+        const VEC a1 = SET1(a1p[0]);
+        c10 = FMADD(a1, b0, c10);
+        c11 = FMADD(a1, b1, c11);
+        c12 = FMADD(a1, b2, c12);
+        c13 = FMADD(a1, b3, c13);
+        const VEC a2 = SET1(a2p[0]);
+        c20 = FMADD(a2, b0, c20);
+        c21 = FMADD(a2, b1, c21);
+        c22 = FMADD(a2, b2, c22);
+        c23 = FMADD(a2, b3, c23);
+        const VEC a3 = SET1(a3p[0]);
+        c30 = FMADD(a3, b0, c30);
+        c31 = FMADD(a3, b1, c31);
+        c32 = FMADD(a3, b2, c32);
+        c33 = FMADD(a3, b3, c33);
+        const VEC a4 = SET1(a4p[0]);
+        c40 = FMADD(a4, b0, c40);
+        c41 = FMADD(a4, b1, c41);
+        c42 = FMADD(a4, b2, c42);
+        c43 = FMADD(a4, b3, c43);
+        const VEC a5 = SET1(a5p[0]);
+        c50 = FMADD(a5, b0, c50);
+        c51 = FMADD(a5, b1, c51);
+        c52 = FMADD(a5, b2, c52);
+        c53 = FMADD(a5, b3, c53);
+        bp += ldb;
+        a0p++;
+        a1p++;
+        a2p++;
+        a3p++;
+        a4p++;
+        a5p++;
+    }
+    STOREU(c0 + 0, c00);
+    STOREU(c0 + E, c01);
+    STOREU(c0 + 2 * E, c02);
+    STOREU(c0 + 3 * E, c03);
+    STOREU(c1 + 0, c10);
+    STOREU(c1 + E, c11);
+    STOREU(c1 + 2 * E, c12);
+    STOREU(c1 + 3 * E, c13);
+    STOREU(c2 + 0, c20);
+    STOREU(c2 + E, c21);
+    STOREU(c2 + 2 * E, c22);
+    STOREU(c2 + 3 * E, c23);
+    STOREU(c3 + 0, c30);
+    STOREU(c3 + E, c31);
+    STOREU(c3 + 2 * E, c32);
+    STOREU(c3 + 3 * E, c33);
+    STOREU(c4 + 0, c40);
+    STOREU(c4 + E, c41);
+    STOREU(c4 + 2 * E, c42);
+    STOREU(c4 + 3 * E, c43);
+    STOREU(c5 + 0, c50);
+    STOREU(c5 + E, c51);
+    STOREU(c5 + 2 * E, c52);
+    STOREU(c5 + 3 * E, c53);
+}
+
+/* Blocked driver for the microkernels: row blocks parallelize with
+ * OpenMP, C blocks are zeroed once per (row block, column block) and
+ * accumulated across k-steps through the microkernels' load/store of C.
+ * Works for any n: each (row block, column block) is split into a main
+ * region with column count a multiple of 4*E (handled by the
+ * microkernels) plus a right edge and a bottom edge (scalar cleanup).
+ * The row plan uses 6-row microkernel steps first, then 4-row steps,
+ * then scalar rows. Powers-of-two block heights leave a remainder of 2
+ * or 4 mod 6; a remainder of 2 is converted to 8 (= 2 x 4 rows) by
+ * giving up one 6-row step so base cases need no scalar rows. Since JB
+ * is a multiple of 4*E, the main region stays aligned to the column
+ * width. */
 __attribute__((target("avx512f,fma")))
 static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
                                     const TYPE *B, int ldb, TYPE *C, int ldc)
@@ -157,7 +275,12 @@ static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
     #pragma omp parallel for schedule(dynamic, 1) if (n >= 256)
     for (int ii = 0; ii < n; ii += IB) {
         const int iend = ii + IB < n ? ii + IB : n;
-        const int i_main = ii + (iend - ii) / 4 * 4;
+        const int rows = iend - ii;
+        int full6 = rows / 6;
+        if (rows % 6 == 2 && full6 >= 1)
+            full6 -= 1;
+        const int i6_end = ii + full6 * 6;
+        const int i4_end = i6_end + (rows - full6 * 6) / 4 * 4;
         for (int jj = 0; jj < n; jj += JB) {
             const int jend = jj + JB < n ? jj + JB : n;
             const int j_main = jj + (jend - jj) / (4 * E) * (4 * E);
@@ -168,7 +291,15 @@ static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
             }
             for (int kk = 0; kk < n; kk += KB) {
                 const int kcount = (kk + KB < n ? kk + KB : n) - kk;
-                for (int i = ii; i < i_main; i += 4) {
+                for (int i = ii; i < i6_end; i += 6) {
+                    for (int j = jj; j < j_main; j += 4 * E) {
+                        PASTE(microkernel6, NAME)(kcount,
+                            A + (size_t)i * lda + kk, lda,
+                            B + (size_t)kk * ldb + j, ldb,
+                            C + (size_t)i * ldc + j, ldc);
+                    }
+                }
+                for (int i = i6_end; i < i4_end; i += 4) {
                     for (int j = jj; j < j_main; j += 4 * E) {
                         PASTE(microkernel, NAME)(kcount,
                             A + (size_t)i * lda + kk, lda,
@@ -176,8 +307,8 @@ static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
                             C + (size_t)i * ldc + j, ldc);
                     }
                 }
-                /* Right edge: main rows, leftover columns (< 4*E). */
-                for (int i = ii; i < i_main; i++) {
+                /* Right edge: vector rows, leftover columns (< 4*E). */
+                for (int i = ii; i < i4_end; i++) {
                     const TYPE *Ai = A + (size_t)i * lda + kk;
                     TYPE *Ci = C + (size_t)i * ldc;
                     for (int k = 0; k < kcount; k++) {
@@ -187,8 +318,8 @@ static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
                             Ci[j] += a * Bk[j];
                     }
                 }
-                /* Bottom edge: leftover rows (< 4), all columns. */
-                for (int i = i_main; i < iend; i++) {
+                /* Bottom edge: leftover rows, all columns. */
+                for (int i = i4_end; i < iend; i++) {
                     const TYPE *Ai = A + (size_t)i * lda + kk;
                     TYPE *Ci = C + (size_t)i * ldc;
                     for (int k = 0; k < kcount; k++) {
@@ -217,7 +348,7 @@ static void PASTE(gemm_blocked, NAME)(int n, const TYPE *__restrict__ A, int lda
                                       TYPE *__restrict__ C, int ldc)
 {
 #ifdef HAVE_X86_INTRINSICS
-    if (n >= 4 * E && IB % 4 == 0 && JB % (4 * E) == 0 &&
+    if (n >= 4 * E && JB % (4 * E) == 0 &&
         __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("fma")) {
         PASTE(gemm_micro, NAME)(n, A, lda, B, ldb, C, ldc);
         return;

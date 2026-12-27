@@ -22,7 +22,7 @@ class NativeKernelTest(unittest.TestCase):
     def test_gemm_matches_blas(self):
         # Includes sizes not divisible by the microkernel width (32 for
         # float64), which exercise the scalar edge cleanup paths.
-        for n in (1, 2, 3, 33, 64, 100, 128, 130, 256):
+        for n in (1, 2, 3, 33, 37, 38, 64, 100, 128, 130, 256):
             with self.subTest(n=n):
                 a = self._random_matrix(n)
                 b = self._random_matrix(n)

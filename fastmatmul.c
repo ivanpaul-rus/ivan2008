@@ -31,11 +31,13 @@
 #define PASTE2(a, b) a##b
 #define PASTE(a, b) PASTE2(a, b)
 
-/* Cache block sizes: IB=64 JB=256 KB=128 measured best for both
- * precisions at n=1024/2048/4096 (interleaved sweeps). Overridable with
- * -DIB=.. -DJB=.. -DKB=.. . */
+/* Cache block sizes: IB=96 JB=256 KB=128 measured best for both
+ * precisions at n=1024/2048/4096 (interleaved sweeps). IB is a multiple
+ * of 12 = lcm(6, 4) so full row blocks need no 4-row remainder step in
+ * the 6-row microkernel driver. Overridable with -DIB=.. -DJB=.. -DKB=.. .
+ */
 #ifndef IB
-#define IB 64
+#define IB 96
 #endif
 #ifndef JB
 #define JB 256
