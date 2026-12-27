@@ -307,6 +307,105 @@ int PASTE(strassen_mul, NAME)(int n, const TYPE *A, const TYPE *B, TYPE *C,
     return 0;
 }
 
+/* Winograd's variant of Strassen's algorithm: 7 multiplications and 15
+ * additions per recursion level (vs 18 for strassen_rec). Follows
+ * Equations 2-4 of De Silva, Gustafson & Wong (HiPC 2018):
+ *   s1 = a21+a22, s2 = s1-a11, s3 = a11-a21, s4 = a12-s2
+ *   s5 = b12-b11, s6 = b22-s5, s7 = b22-b12, s8 = b21-s6
+ *   m1 = a11*b11, m2 = a12*b21, m3 = s1*s5, m4 = s2*s6
+ *   m5 = s3*s7, m6 = s4*b22, m7 = a22*s8
+ *   t1 = m1+m4, t2 = t1+m5, t3 = t1+m3
+ *   c11 = m1+m2, c12 = t3+m6, c21 = t2+m7, c22 = t2+m3
+ * The workspace holds 8 input-sum blocks + 7 product blocks + 3
+ * temporaries per level. Every mat_combine call has distinct A, B and C
+ * so the restrict-qualified parameters are never aliased. */
+static void PASTE(strassen_winograd_rec, NAME)(int n, const TYPE *A, int lda,
+                                               const TYPE *B, int ldb, TYPE *C, int ldc,
+                                               int base_case, TYPE *ws, size_t off)
+{
+    if (n <= base_case) {
+        PASTE(gemm_blocked, NAME)(n, A, lda, B, ldb, C, ldc);
+        return;
+    }
+
+    const int k = n / 2;
+    TYPE *s1 = ws + off;
+    TYPE *s2 = s1 + (size_t)k * k;
+    TYPE *s3 = s2 + (size_t)k * k;
+    TYPE *s4 = s3 + (size_t)k * k;
+    TYPE *s5 = s4 + (size_t)k * k;
+    TYPE *s6 = s5 + (size_t)k * k;
+    TYPE *s7 = s6 + (size_t)k * k;
+    TYPE *s8 = s7 + (size_t)k * k;
+    TYPE *m1 = s8 + (size_t)k * k;
+    TYPE *m2 = m1 + (size_t)k * k;
+    TYPE *m3 = m2 + (size_t)k * k;
+    TYPE *m4 = m3 + (size_t)k * k;
+    TYPE *m5 = m4 + (size_t)k * k;
+    TYPE *m6 = m5 + (size_t)k * k;
+    TYPE *m7 = m6 + (size_t)k * k;
+    TYPE *t1 = m7 + (size_t)k * k;
+    TYPE *t2 = t1 + (size_t)k * k;
+    TYPE *t3 = t2 + (size_t)k * k;
+    const size_t child_off = off + 18 * (size_t)k * k;
+
+    const TYPE *a11 = A;
+    const TYPE *a12 = A + k;
+    const TYPE *a21 = A + (size_t)k * lda;
+    const TYPE *a22 = a21 + k;
+    const TYPE *b11 = B;
+    const TYPE *b12 = B + k;
+    const TYPE *b21 = B + (size_t)k * ldb;
+    const TYPE *b22 = b21 + k;
+    TYPE *c11 = C;
+    TYPE *c12 = C + k;
+    TYPE *c21 = C + (size_t)k * ldc;
+    TYPE *c22 = c21 + k;
+
+    /* Equation 2: input sums */
+    PASTE(mat_combine, NAME)(k, a21, lda, a22, lda, s1, k, +1);
+    PASTE(mat_combine, NAME)(k, s1, k, a11, lda, s2, k, -1);
+    PASTE(mat_combine, NAME)(k, a11, lda, a21, lda, s3, k, -1);
+    PASTE(mat_combine, NAME)(k, a12, lda, s2, k, s4, k, -1);
+    PASTE(mat_combine, NAME)(k, b12, ldb, b11, ldb, s5, k, -1);
+    PASTE(mat_combine, NAME)(k, b22, ldb, s5, k, s6, k, -1);
+    PASTE(mat_combine, NAME)(k, b22, ldb, b12, ldb, s7, k, -1);
+    PASTE(mat_combine, NAME)(k, b21, ldb, s6, k, s8, k, -1);
+
+    /* Equation 3: products */
+    PASTE(strassen_winograd_rec, NAME)(k, a11, lda, b11, ldb, m1, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, a12, lda, b21, ldb, m2, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, s1, k, s5, k, m3, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, s2, k, s6, k, m4, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, s3, k, s7, k, m5, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, s4, k, b22, ldb, m6, k, base_case, ws, child_off);
+    PASTE(strassen_winograd_rec, NAME)(k, a22, lda, s8, k, m7, k, base_case, ws, child_off);
+
+    /* Equation 4: outputs */
+    PASTE(mat_combine, NAME)(k, m1, k, m4, k, t1, k, +1);
+    PASTE(mat_combine, NAME)(k, t1, k, m5, k, t2, k, +1);
+    PASTE(mat_combine, NAME)(k, t1, k, m3, k, t3, k, +1);
+    PASTE(mat_combine, NAME)(k, m1, k, m2, k, c11, ldc, +1);
+    PASTE(mat_combine, NAME)(k, t3, k, m6, k, c12, ldc, +1);
+    PASTE(mat_combine, NAME)(k, t2, k, m7, k, c21, ldc, +1);
+    PASTE(mat_combine, NAME)(k, t2, k, m3, k, c22, ldc, +1);
+}
+
+/* Winograd-variant Strassen: C = A * B for power-of-two n x n matrices. */
+int PASTE(strassen_mul_winograd, NAME)(int n, const TYPE *A, const TYPE *B, TYPE *C,
+                                       int base_case)
+{
+    if (n <= 0 || (n & (n - 1)) || base_case < 1)
+        return 1;
+    const size_t need = strassen_winograd_workspace_size(n, base_case);
+    TYPE *ws = malloc((need ? need : 1) * sizeof(TYPE));
+    if (!ws)
+        return 2;
+    PASTE(strassen_winograd_rec, NAME)(n, A, n, B, n, C, n, base_case, ws, 0);
+    free(ws);
+    return 0;
+}
+
 /* C = A * B for any n x n matrices using the blocked conventional kernel. */
 void PASTE(gemm_mul, NAME)(int n, const TYPE *A, const TYPE *B, TYPE *C)
 {

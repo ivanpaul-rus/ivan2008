@@ -55,6 +55,19 @@ size_t strassen_workspace_size(int n, int base_case)
     return total;
 }
 
+/* Winograd variant: 8 input-sum blocks + 7 product blocks + 3
+ * temporaries per recursion level (18 blocks, no aliasing). */
+size_t strassen_winograd_workspace_size(int n, int base_case)
+{
+    size_t total = 0;
+    while (n > base_case) {
+        const int k = n / 2;
+        total += 18 * (size_t)k * k;
+        n = k;
+    }
+    return total;
+}
+
 /* float64 instantiation: ZMM holds 8 doubles, microkernel is 4x32. */
 #define TYPE double
 #define VEC __m512d

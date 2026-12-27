@@ -8,7 +8,9 @@ Options, all benchmarked and combined by the hybrid ``matmul`` entry point:
    parallel GEMM (native C) or NumPy's BLAS, with the base-case size
    auto-tuned per matrix size from candidates 32/64/128/256/512.
 3. Constant factors: one preallocated workspace reused at every recursion
-   level, in-place quadrant operations, C-contiguous inputs.
+   level, in-place quadrant operations, C-contiguous inputs, and Winograd's
+   variant of Strassen's algorithm (15 additions per level instead of 18,
+   as ``strassen_winograd`` and ``native_strassen_winograd``).
 4. Native kernels: ``fastmatmul.c`` provides a cache-blocked conventional
    GEMM and a full C Strassen, both OpenMP-parallel (build with `make`).
 5. Precision: float32 inputs halve memory traffic and roughly double BLAS
@@ -40,7 +42,10 @@ _BASE_CASE_CANDIDATES = (32, 64, 128, 256, 512)
 _BASE_CASE_CACHE: dict[tuple[int, str, bool], int] = {}
 _STRATEGY_CACHE: dict[tuple[int, str], str] = {}
 
-_STRATEGIES = ("auto", "blas", "strassen", "native", "native_strassen")
+_STRATEGIES = (
+    "auto", "blas", "strassen", "strassen_winograd", "native", "native_strassen",
+    "native_strassen_winograd",
+)
 
 
 def _next_power_of_two(n: int) -> int:
@@ -133,6 +138,96 @@ def strassen_multiply(
     BLAS directly. The compute dtype follows the input dtype (float32
     inputs give a float32 result).
     """
+    return _multiply_with(a, b, base_case, _strassen_into, _workspace_size)
+
+
+def _winograd_workspace_size(n: int, base_case: int) -> int:
+    """Elements needed for 7 product blocks + 3 temporaries per level."""
+    total = 0
+    size = n
+    while size > base_case:
+        k = size // 2
+        total += 10 * k * k
+        size = k
+    return total
+
+
+def _strassen_winograd_into(
+    a: np.ndarray,
+    b: np.ndarray,
+    out: np.ndarray,
+    base_case: int,
+    workspace: np.ndarray,
+    offset: int,
+) -> None:
+    """Winograd's variant of Strassen's algorithm: 7 multiplications and
+    15 additions per level (vs 18 for the original formulation).
+
+    Input sums (Equation 2 of De Silva, Gustafson & Wong, HiPC 2018):
+      s1 = a21+a22, s2 = s1-a11, s3 = a11-a21, s4 = a12-s2
+      s5 = b12-b11, s6 = b22-s5, s7 = b22-b12, s8 = b21-s6
+    Products (Equation 3): m1 = a11*b11, m2 = a12*b21, m3 = s1*s5,
+      m4 = s2*s6, m5 = s3*s7, m6 = s4*b22, m7 = a22*s8
+    Outputs (Equation 4): t1 = m1+m4, t2 = t1+m5, t3 = t1+m3,
+      c11 = m1+m2, c12 = t3+m6, c21 = t2+m7, c22 = t2+m3
+    The evaluation order below reuses temporaries so only 3 are needed.
+    """
+    n = a.shape[0]
+    if n <= base_case:
+        out[...] = a @ b
+        return
+
+    k = n // 2
+    m1, m2, m3, m4, m5, m6, m7, t1, t2, t3 = workspace[
+        offset : offset + 10 * k * k
+    ].reshape(10, k, k)
+    offset += 10 * k * k
+
+    a11, a12 = a[:k, :k], a[:k, k:]
+    a21, a22 = a[k:, :k], a[k:, k:]
+    b11, b12 = b[:k, :k], b[:k, k:]
+    b21, b22 = b[k:, :k], b[k:, k:]
+
+    # s1 = a21+a22, s5 = b12-b11; m3 = s1*s5
+    np.add(a21, a22, out=t1)
+    np.subtract(b12, b11, out=t2)
+    _strassen_winograd_into(t1, t2, m3, base_case, workspace, offset)
+    # s2 = s1-a11, s6 = b22-s5; m4 = s2*s6
+    np.subtract(t1, a11, out=t1)
+    np.subtract(b22, t2, out=t2)
+    _strassen_winograd_into(t1, t2, m4, base_case, workspace, offset)
+    # s4 = a12-s2; m6 = s4*b22
+    np.subtract(a12, t1, out=t1)
+    _strassen_winograd_into(t1, b22, m6, base_case, workspace, offset)
+    # s3 = a11-a21, s7 = b22-b12, s8 = b21-s6
+    np.subtract(a11, a21, out=t1)
+    np.subtract(b22, b12, out=t3)
+    np.subtract(b21, t2, out=t2)
+    _strassen_winograd_into(t1, t3, m5, base_case, workspace, offset)  # m5
+    _strassen_winograd_into(a22, t2, m7, base_case, workspace, offset)  # m7
+    _strassen_winograd_into(a11, b11, m1, base_case, workspace, offset)  # m1
+    _strassen_winograd_into(a12, b21, m2, base_case, workspace, offset)  # m2
+
+    # t1 = m1+m4, t2 = t1+m5, t3 = t1+m3
+    np.add(m1, m4, out=t1)
+    np.add(t1, m5, out=t2)
+    np.add(t1, m3, out=t3)
+    c11, c12 = out[:k, :k], out[:k, k:]
+    c21, c22 = out[k:, :k], out[k:, k:]
+    np.add(m1, m2, out=c11)
+    np.add(t3, m6, out=c12)
+    np.add(t2, m7, out=c21)
+    np.add(t2, m3, out=c22)
+
+
+def _multiply_with(
+    a: np.ndarray,
+    b: np.ndarray,
+    base_case: int,
+    into,
+    workspace_size,
+) -> np.ndarray:
+    """Shared driver for the Strassen variants: validate, pad, allocate."""
     a = np.asarray(a)
     b = np.asarray(b)
     _validate(a, b)
@@ -157,9 +252,22 @@ def strassen_multiply(
         n = size
 
     out = np.empty((n, n), dtype=dtype)
-    workspace = np.empty(_workspace_size(n, base_case), dtype=dtype)
-    _strassen_into(a, b, out, base_case, workspace, 0)
+    workspace = np.empty(workspace_size(n, base_case), dtype=dtype)
+    into(a, b, out, base_case, workspace, 0)
     return out[:original_n, :original_n]
+
+
+def winograd_multiply(
+    a: np.ndarray, b: np.ndarray, base_case: int = DEFAULT_BASE_CASE
+) -> np.ndarray:
+    """Multiply two square matrices with Winograd's variant of Strassen's
+    algorithm (NumPy): 7 multiplications and 15 additions per level.
+
+    Non-power-of-two sizes are zero-padded internally and the result is
+    trimmed back to (n, n). Matrices at or below ``base_case`` size use
+    BLAS directly. The compute dtype follows the input dtype.
+    """
+    return _multiply_with(a, b, base_case, _strassen_winograd_into, _winograd_workspace_size)
 
 
 def _time_call(fn, repeats: int) -> float:
@@ -185,9 +293,11 @@ def _native_allowed(dtype: np.dtype) -> bool:
     return native.AVAILABLE and np.dtype(dtype) in _NATIVE_DTYPES
 
 
-def _tune_base_case(n: int, dtype: np.dtype, repeats: int, use_native: bool = False) -> int:
+def _tune_base_case(
+    n: int, dtype: np.dtype, repeats: int, use_native: bool = False, winograd: bool = False
+) -> int:
     """Return the fastest Strassen base-case size for n, benchmarking once."""
-    key = (n, np.dtype(dtype).str, use_native)
+    key = (n, np.dtype(dtype).str, use_native, winograd)
     if key in _BASE_CASE_CACHE:
         return _BASE_CASE_CACHE[key]
 
@@ -197,7 +307,14 @@ def _tune_base_case(n: int, dtype: np.dtype, repeats: int, use_native: bool = Fa
         return DEFAULT_BASE_CASE
 
     a, b = _random_pair(n, dtype)
-    multiply = native.native_strassen if use_native else strassen_multiply
+    if use_native:
+        multiply = (
+            native.native_strassen_winograd if winograd else native.native_strassen
+        )
+    elif winograd:
+        multiply = winograd_multiply
+    else:
+        multiply = strassen_multiply
     best_base, best_time = candidates[0], float("inf")
     for candidate in candidates:
         candidate_time = _time_call(
@@ -221,11 +338,19 @@ def _tune_strategy(n: int, dtype: np.dtype, repeats: int) -> str:
         "strassen": lambda: strassen_multiply(
             a, b, base_case=_tune_base_case(n, dtype, repeats)
         ),
+        "strassen_winograd": lambda: winograd_multiply(
+            a, b, base_case=_tune_base_case(n, dtype, repeats, winograd=True)
+        ),
     }
     if _native_allowed(dtype):
         options["native"] = lambda: native.native_gemm(a, b)
         options["native_strassen"] = lambda: native.native_strassen(
             a, b, base_case=_tune_base_case(n, dtype, repeats, use_native=True)
+        )
+        options["native_strassen_winograd"] = lambda: native.native_strassen_winograd(
+            a,
+            b,
+            base_case=_tune_base_case(n, dtype, repeats, use_native=True, winograd=True),
         )
 
     best_name, best_time = None, float("inf")
@@ -252,8 +377,10 @@ def matmul(
                         dtype) and cache the fastest
       "blas"            NumPy's BLAS-backed matmul
       "strassen"        NumPy Strassen with ``base_case`` (auto-tuned if None)
+      "strassen_winograd"  NumPy Strassen, Winograd's 15-addition variant
       "native"          native C blocked GEMM (float64, requires `make`)
       "native_strassen" native C Strassen (float64, requires `make`)
+      "native_strassen_winograd"  native C Strassen, Winograd variant
 
     ``base_case`` is only used by the Strassen strategies. ``dtype``
     optionally casts the inputs to a compute precision (e.g. np.float32,
@@ -285,11 +412,19 @@ def matmul(
         if base_case is None:
             base_case = _tune_base_case(n, dtype, repeats)
         return strassen_multiply(a, b, base_case=base_case)
+    if strategy == "strassen_winograd":
+        if base_case is None:
+            base_case = _tune_base_case(n, dtype, repeats, winograd=True)
+        return winograd_multiply(a, b, base_case=base_case)
     if not _native_allowed(dtype):
         raise RuntimeError(f"strategy {strategy!r} requires the native library "
                            "(run `make`) and float64 inputs")
     if strategy == "native":
         return native.native_gemm(a, b)
+    if strategy == "native_strassen_winograd":
+        if base_case is None:
+            base_case = _tune_base_case(n, dtype, repeats, use_native=True, winograd=True)
+        return native.native_strassen_winograd(a, b, base_case=base_case)
     if base_case is None:
         base_case = _tune_base_case(n, dtype, repeats, use_native=True)
     return native.native_strassen(a, b, base_case=base_case)
@@ -318,6 +453,14 @@ def benchmark(n: int = 1024) -> None:
             1e-5,
             1e-5,
         ),
+        "strassen (winograd)": (
+            lambda: winograd_multiply(
+                a, b, base_case=_tune_base_case(n, np.dtype(np.float64), 3, winograd=True)
+            ),
+            reference,
+            1e-5,
+            1e-5,
+        ),
         "hybrid auto (float64)": (lambda: matmul(a, b, strategy="auto"), reference, 1e-5, 1e-5),
         "hybrid auto (float32)": (
             lambda: matmul(a, b, strategy="auto", dtype=np.float32),
@@ -336,12 +479,36 @@ def benchmark(n: int = 1024) -> None:
             1e-5,
             1e-5,
         )
+        options["strassen (native winograd, f64)"] = (
+            lambda: native.native_strassen_winograd(
+                a,
+                b,
+                base_case=_tune_base_case(
+                    n, np.dtype(np.float64), 3, use_native=True, winograd=True
+                ),
+            ),
+            reference,
+            1e-5,
+            1e-5,
+        )
         options["gemm (native, f32)"] = (
             lambda: native.native_gemm(a32, b32), reference32, 1e-3, 1e-3
         )
         options["strassen (native, f32)"] = (
             lambda: native.native_strassen(
                 a32, b32, base_case=_tune_base_case(n, np.dtype(np.float32), 3, use_native=True)
+            ),
+            reference32,
+            1e-3,
+            1e-3,
+        )
+        options["strassen (native winograd, f32)"] = (
+            lambda: native.native_strassen_winograd(
+                a32,
+                b32,
+                base_case=_tune_base_case(
+                    n, np.dtype(np.float32), 3, use_native=True, winograd=True
+                ),
             ),
             reference32,
             1e-3,

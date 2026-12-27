@@ -31,6 +31,10 @@ def _load() -> ctypes.CDLL | None:
     lib.gemm_mul_f32.restype = None
     lib.strassen_mul_f32.argtypes = [ctypes.c_int, f32, f32, f32, ctypes.c_int]
     lib.strassen_mul_f32.restype = ctypes.c_int
+    lib.strassen_mul_winograd_f64.argtypes = [ctypes.c_int, f64, f64, f64, ctypes.c_int]
+    lib.strassen_mul_winograd_f64.restype = ctypes.c_int
+    lib.strassen_mul_winograd_f32.argtypes = [ctypes.c_int, f32, f32, f32, ctypes.c_int]
+    lib.strassen_mul_winograd_f32.restype = ctypes.c_int
     return lib
 
 
@@ -79,11 +83,9 @@ def native_gemm(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return out
 
 
-def native_strassen(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.ndarray:
-    """Strassen O(n^2.807) multiplication, native C with OpenMP base cases.
-
-    float32 inputs produce a float32 result; other dtypes upcast to float64.
-    """
+def _native_strassen_impl(
+    a: np.ndarray, b: np.ndarray, base_case: int, winograd: bool
+) -> np.ndarray:
     lib = _require_lib()
     a, b, dtype = _prepare(a, b)
     if base_case < 1:
@@ -101,10 +103,35 @@ def native_strassen(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.nda
         a, b = a_padded, b_padded
         n = size
     out = np.empty((n, n), dtype=dtype)
-    if dtype == np.dtype(np.float32):
-        rc = lib.strassen_mul_f32(n, a, b, out, base_case)
+    if winograd:
+        fn = (
+            lib.strassen_mul_winograd_f32
+            if dtype == np.dtype(np.float32)
+            else lib.strassen_mul_winograd_f64
+        )
     else:
-        rc = lib.strassen_mul_f64(n, a, b, out, base_case)
+        fn = (
+            lib.strassen_mul_f32
+            if dtype == np.dtype(np.float32)
+            else lib.strassen_mul_f64
+        )
+    rc = fn(n, a, b, out, base_case)
     if rc != 0:
         raise RuntimeError(f"strassen_mul failed with code {rc}")
     return out[:original_n, :original_n]
+
+
+def native_strassen(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.ndarray:
+    """Strassen O(n^2.807) multiplication, native C with OpenMP base cases.
+
+    float32 inputs produce a float32 result; other dtypes upcast to float64.
+    """
+    return _native_strassen_impl(a, b, base_case, winograd=False)
+
+
+def native_strassen_winograd(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.ndarray:
+    """Winograd's 15-addition variant of native Strassen multiplication.
+
+    float32 inputs produce a float32 result; other dtypes upcast to float64.
+    """
+    return _native_strassen_impl(a, b, base_case, winograd=True)
