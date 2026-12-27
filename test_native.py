@@ -20,7 +20,9 @@ class NativeKernelTest(unittest.TestCase):
         return self.rng.standard_normal((n, n))
 
     def test_gemm_matches_blas(self):
-        for n in (1, 2, 3, 64, 100, 128, 256):
+        # Includes sizes not divisible by the microkernel width (32 for
+        # float64), which exercise the scalar edge cleanup paths.
+        for n in (1, 2, 3, 33, 64, 100, 128, 130, 256):
             with self.subTest(n=n):
                 a = self._random_matrix(n)
                 b = self._random_matrix(n)
@@ -73,7 +75,9 @@ class NativeKernelTest(unittest.TestCase):
             matmul(a, a, strategy="native")
 
     def test_gemm_float32_matches_blas(self):
-        for n in (32, 64, 100, 128, 256):
+        # Includes sizes not divisible by the microkernel width (64 for
+        # float32), which exercise the scalar edge cleanup paths.
+        for n in (32, 64, 65, 96, 100, 128, 256):
             with self.subTest(n=n):
                 a = self._random_matrix(n).astype(np.float32)
                 b = self._random_matrix(n).astype(np.float32)

@@ -10,9 +10,8 @@
  *   E      - elements per ZMM register (8 for double, 16 for float)
  *   NAME   - function name suffix (_f64 or _f32)
  *   PASTE  - token pasting macro from fastmatmul.c
- *   BLOCK_IB / BLOCK_JB / BLOCK_KB - cache block sizes for this precision
- *     (defined per inclusion in fastmatmul.c; they differ between
- *     float64 and float32)
+ *   IB / JB / KB - cache block sizes (from fastmatmul.c, shared by both
+ *     precisions; overridable with -D flags)
  *
  * The register-blocked microkernel uses 4 rows x 4*ZMM columns: 4 rows x
  * 32 columns for float64 (NR=32) and 4 rows x 64 columns for float32
@@ -62,9 +61,9 @@ static void PASTE(mat_accumulate, NAME)(int n, const TYPE *__restrict__ A, int l
 /* Register-blocked 4 x (4*E) microkernel: C += A * B over kcount k-steps.
  * All C elements stay in ZMM accumulators across the k loop. Named
  * accumulators keep GCC from spilling them to the stack. Compiled with a
- * target attribute; dispatch is at runtime in gemm_blocked. Requires
- * n % 4 == 0 and n % (4*E) == 0, which holds for Strassen base cases that
- * are powers of two >= 4*E. */
+ * target attribute; dispatch is at runtime in gemm_blocked. Called only on
+ * row/column ranges whose sizes are multiples of 4 and 4*E respectively,
+ * which gemm_micro guarantees by construction. */
 __attribute__((target("avx512f,fma")))
 static void PASTE(microkernel, NAME)(int kcount, const TYPE *A, int lda,
                                      const TYPE *B, int ldb, TYPE *C, int ldc)
@@ -145,29 +144,58 @@ static void PASTE(microkernel, NAME)(int kcount, const TYPE *A, int lda,
 
 /* Blocked driver for the microkernel: row blocks parallelize with OpenMP,
  * C blocks are zeroed once per (row block, column block) and accumulated
- * across k-steps through the microkernel's load/store of C. */
+ * across k-steps through the microkernel's load/store of C. Works for any
+ * n: each (row block, column block) is split into a main region with row
+ * count a multiple of 4 and column count a multiple of 4*E (handled by the
+ * microkernel) plus a right edge and a bottom edge (scalar cleanup). Since
+ * IB is a multiple of 4 and JB a multiple of 4*E, the main
+ * region boundaries stay aligned to the microkernel widths. */
 __attribute__((target("avx512f,fma")))
 static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
                                     const TYPE *B, int ldb, TYPE *C, int ldc)
 {
     #pragma omp parallel for schedule(dynamic, 1) if (n >= 256)
-    for (int ii = 0; ii < n; ii += BLOCK_IB) {
-        const int iend = ii + BLOCK_IB < n ? ii + BLOCK_IB : n;
-        for (int jj = 0; jj < n; jj += BLOCK_JB) {
-            const int jend = jj + BLOCK_JB < n ? jj + BLOCK_JB : n;
+    for (int ii = 0; ii < n; ii += IB) {
+        const int iend = ii + IB < n ? ii + IB : n;
+        const int i_main = ii + (iend - ii) / 4 * 4;
+        for (int jj = 0; jj < n; jj += JB) {
+            const int jend = jj + JB < n ? jj + JB : n;
+            const int j_main = jj + (jend - jj) / (4 * E) * (4 * E);
             for (int i = ii; i < iend; i++) {
                 TYPE *Ci = C + (size_t)i * ldc;
                 for (int j = jj; j < jend; j++)
                     Ci[j] = 0.0;
             }
-            for (int kk = 0; kk < n; kk += BLOCK_KB) {
-                const int kcount = (kk + BLOCK_KB < n ? kk + BLOCK_KB : n) - kk;
-                for (int i = ii; i < iend; i += 4) {
-                    for (int j = jj; j < jend; j += 4 * E) {
+            for (int kk = 0; kk < n; kk += KB) {
+                const int kcount = (kk + KB < n ? kk + KB : n) - kk;
+                for (int i = ii; i < i_main; i += 4) {
+                    for (int j = jj; j < j_main; j += 4 * E) {
                         PASTE(microkernel, NAME)(kcount,
                             A + (size_t)i * lda + kk, lda,
                             B + (size_t)kk * ldb + j, ldb,
                             C + (size_t)i * ldc + j, ldc);
+                    }
+                }
+                /* Right edge: main rows, leftover columns (< 4*E). */
+                for (int i = ii; i < i_main; i++) {
+                    const TYPE *Ai = A + (size_t)i * lda + kk;
+                    TYPE *Ci = C + (size_t)i * ldc;
+                    for (int k = 0; k < kcount; k++) {
+                        const TYPE a = Ai[k];
+                        const TYPE *Bk = B + (size_t)(kk + k) * ldb;
+                        for (int j = j_main; j < jend; j++)
+                            Ci[j] += a * Bk[j];
+                    }
+                }
+                /* Bottom edge: leftover rows (< 4), all columns. */
+                for (int i = i_main; i < iend; i++) {
+                    const TYPE *Ai = A + (size_t)i * lda + kk;
+                    TYPE *Ci = C + (size_t)i * ldc;
+                    for (int k = 0; k < kcount; k++) {
+                        const TYPE a = Ai[k];
+                        const TYPE *Bk = B + (size_t)(kk + k) * ldb;
+                        for (int j = jj; j < jend; j++)
+                            Ci[j] += a * Bk[j];
                     }
                 }
             }
@@ -181,31 +209,32 @@ static void PASTE(gemm_micro, NAME)(int n, const TYPE *A, int lda,
  * across k-steps and reuses each B panel across all rows of a row block.
  * Row blocks are independent and parallelize cleanly; the innermost j loop
  * is contiguous and vectorizes thanks to the restrict qualifiers. On
- * AVX-512 hosts with n divisible by the microkernel width, the
- * register-blocked path is used instead. */
+ * AVX-512 hosts with n >= 4*E, the register-blocked path is used instead,
+ * with scalar edge cleanup for sizes not divisible by the microkernel
+ * width. */
 static void PASTE(gemm_blocked, NAME)(int n, const TYPE *__restrict__ A, int lda,
                                       const TYPE *__restrict__ B, int ldb,
                                       TYPE *__restrict__ C, int ldc)
 {
 #ifdef HAVE_X86_INTRINSICS
-    if (n % (4 * E) == 0 && BLOCK_IB % 4 == 0 && BLOCK_JB % (4 * E) == 0 &&
+    if (n >= 4 * E && IB % 4 == 0 && JB % (4 * E) == 0 &&
         __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("fma")) {
         PASTE(gemm_micro, NAME)(n, A, lda, B, ldb, C, ldc);
         return;
     }
 #endif
     #pragma omp parallel for schedule(dynamic, 1) if (n >= 256)
-    for (int ii = 0; ii < n; ii += BLOCK_IB) {
-        const int iend = ii + BLOCK_IB < n ? ii + BLOCK_IB : n;
-        for (int jj = 0; jj < n; jj += BLOCK_JB) {
-            const int jend = jj + BLOCK_JB < n ? jj + BLOCK_JB : n;
+    for (int ii = 0; ii < n; ii += IB) {
+        const int iend = ii + IB < n ? ii + IB : n;
+        for (int jj = 0; jj < n; jj += JB) {
+            const int jend = jj + JB < n ? jj + JB : n;
             for (int i = ii; i < iend; i++) {
                 TYPE *Ci = C + (size_t)i * ldc;
                 for (int j = jj; j < jend; j++)
                     Ci[j] = 0.0;
             }
-            for (int kk = 0; kk < n; kk += BLOCK_KB) {
-                const int kend = kk + BLOCK_KB < n ? kk + BLOCK_KB : n;
+            for (int kk = 0; kk < n; kk += KB) {
+                const int kend = kk + KB < n ? kk + KB : n;
                 for (int i = ii; i < iend; i++) {
                     const TYPE *Ai = A + (size_t)i * lda;
                     TYPE *Ci = C + (size_t)i * ldc;
