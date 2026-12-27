@@ -84,13 +84,18 @@ def native_gemm(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def _native_strassen_impl(
-    a: np.ndarray, b: np.ndarray, base_case: int, winograd: bool
+    a: np.ndarray, b: np.ndarray, base_case: int | None, winograd: bool
 ) -> np.ndarray:
     lib = _require_lib()
     a, b, dtype = _prepare(a, b)
+    n = a.shape[0]
+    if base_case is None:
+        # Adaptive default: the largest base case (up to 512) benchmarks
+        # fastest at every size; for n <= 512 this degenerates to the
+        # blocked GEMM, which is also fastest at those sizes.
+        base_case = min(512, 1 << (n - 1).bit_length()) if n else 1
     if base_case < 1:
         raise ValueError("base_case must be >= 1")
-    n = a.shape[0]
     if n == 0:
         return np.zeros((0, 0), dtype=dtype)
     original_n = n
@@ -121,17 +126,23 @@ def _native_strassen_impl(
     return out[:original_n, :original_n]
 
 
-def native_strassen(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.ndarray:
+def native_strassen(a: np.ndarray, b: np.ndarray, base_case: int | None = None) -> np.ndarray:
     """Strassen O(n^2.807) multiplication, native C with OpenMP base cases.
 
     float32 inputs produce a float32 result; other dtypes upcast to float64.
+    If ``base_case`` is None (default), it is set to min(512, next power of
+    two >= n), the fastest choice in benchmarks; for n <= 512 this
+    degenerates to the blocked GEMM.
     """
     return _native_strassen_impl(a, b, base_case, winograd=False)
 
 
-def native_strassen_winograd(a: np.ndarray, b: np.ndarray, base_case: int = 64) -> np.ndarray:
+def native_strassen_winograd(a: np.ndarray, b: np.ndarray, base_case: int | None = None) -> np.ndarray:
     """Winograd's 15-addition variant of native Strassen multiplication.
 
     float32 inputs produce a float32 result; other dtypes upcast to float64.
+    If ``base_case`` is None (default), it is set to min(512, next power of
+    two >= n), the fastest choice in benchmarks; for n <= 512 this
+    degenerates to the blocked GEMM.
     """
     return _native_strassen_impl(a, b, base_case, winograd=True)

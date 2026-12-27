@@ -6,7 +6,7 @@ Options, all benchmarked and combined by the hybrid ``matmul`` entry point:
    theoretical lower bound of Omega(n^2) (read 2*n^2 inputs, write n^2 outputs).
 2. Optimized base case: recursion bottoms out in a cache-blocked, OpenMP
    parallel GEMM (native C) or NumPy's BLAS, with the base-case size
-   auto-tuned per matrix size from candidates 32/64/128/256/512.
+   auto-tuned per matrix size from candidates 32/64/128/256/512/1024.
 3. Constant factors: one preallocated workspace reused at every recursion
    level, in-place quadrant operations, C-contiguous inputs, and Winograd's
    variant of Strassen's algorithm (15 additions per level instead of 18,
@@ -36,7 +36,7 @@ import numpy as np
 import native
 
 DEFAULT_BASE_CASE = 64
-_BASE_CASE_CANDIDATES = (32, 64, 128, 256, 512)
+_BASE_CASE_CANDIDATES = (32, 64, 128, 256, 512, 1024)
 
 # (n, dtype) -> best base-case size / winning strategy, filled by auto-tuning.
 _BASE_CASE_CACHE: dict[tuple[int, str, bool], int] = {}
@@ -129,14 +129,17 @@ def _strassen_into(
 
 
 def strassen_multiply(
-    a: np.ndarray, b: np.ndarray, base_case: int = DEFAULT_BASE_CASE
+    a: np.ndarray, b: np.ndarray, base_case: int | None = None
 ) -> np.ndarray:
     """Multiply two square matrices with Strassen's algorithm (NumPy).
 
     Non-power-of-two sizes are zero-padded internally and the result is
     trimmed back to (n, n). Matrices at or below ``base_case`` size use
-    BLAS directly. The compute dtype follows the input dtype (float32
-    inputs give a float32 result).
+    BLAS directly. If ``base_case`` is None (default), it is set to
+    min(512, next power of two >= n), the fastest choice in benchmarks;
+    for n <= 512 this degenerates to a direct BLAS multiplication.
+    The compute dtype follows the input dtype (float32 inputs give a
+    float32 result).
     """
     return _multiply_with(a, b, base_case, _strassen_into, _workspace_size)
 
@@ -223,7 +226,7 @@ def _strassen_winograd_into(
 def _multiply_with(
     a: np.ndarray,
     b: np.ndarray,
-    base_case: int,
+    base_case: int | None,
     into,
     workspace_size,
 ) -> np.ndarray:
@@ -231,10 +234,15 @@ def _multiply_with(
     a = np.asarray(a)
     b = np.asarray(b)
     _validate(a, b)
+    n = a.shape[0]
+    if base_case is None:
+        # Adaptive default: the largest base case (up to 512) benchmarks
+        # fastest at every size; for n <= 512 this degenerates to a direct
+        # BLAS multiplication, which is also fastest at those sizes.
+        base_case = min(512, _next_power_of_two(n)) if n else 1
     if base_case < 1:
         raise ValueError("base_case must be >= 1")
 
-    n = a.shape[0]
     if n == 0:
         return np.zeros((0, 0), dtype=np.result_type(a, b))
     original_n = n
@@ -258,14 +266,17 @@ def _multiply_with(
 
 
 def winograd_multiply(
-    a: np.ndarray, b: np.ndarray, base_case: int = DEFAULT_BASE_CASE
+    a: np.ndarray, b: np.ndarray, base_case: int | None = None
 ) -> np.ndarray:
     """Multiply two square matrices with Winograd's variant of Strassen's
     algorithm (NumPy): 7 multiplications and 15 additions per level.
 
     Non-power-of-two sizes are zero-padded internally and the result is
     trimmed back to (n, n). Matrices at or below ``base_case`` size use
-    BLAS directly. The compute dtype follows the input dtype.
+    BLAS directly. If ``base_case`` is None (default), it is set to
+    min(512, next power of two >= n), the fastest choice in benchmarks;
+    for n <= 512 this degenerates to a direct BLAS multiplication.
+    The compute dtype follows the input dtype.
     """
     return _multiply_with(a, b, base_case, _strassen_winograd_into, _winograd_workspace_size)
 
