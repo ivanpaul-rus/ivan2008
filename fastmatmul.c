@@ -60,14 +60,14 @@ size_t strassen_workspace_size(int n, int base_case)
     return total;
 }
 
-/* Winograd variant: 8 input-sum blocks + 7 product blocks + 3
- * temporaries per recursion level (18 blocks, no aliasing). */
+/* Winograd variant: 8 input-sum blocks + 7 product blocks per recursion
+ * level (15 blocks, no aliasing; outputs are fused into one pass). */
 size_t strassen_winograd_workspace_size(int n, int base_case)
 {
     size_t total = 0;
     while (n > base_case) {
         const int k = n / 2;
-        total += 18 * (size_t)k * k;
+        total += 15 * (size_t)k * k;
         n = k;
     }
     return total;

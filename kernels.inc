@@ -18,17 +18,6 @@
  * (NR=64), keeping 16 accumulators in registers in both cases.
  */
 
-static void PASTE(mat_copy, NAME)(int n, const TYPE *__restrict__ A, int lda,
-                                  TYPE *__restrict__ C, int ldc)
-{
-    if (lda == n && ldc == n) {
-        memcpy(C, A, (size_t)n * n * sizeof(TYPE));
-        return;
-    }
-    for (int i = 0; i < n; i++)
-        memcpy(C + (size_t)i * ldc, A + (size_t)i * lda, (size_t)n * sizeof(TYPE));
-}
-
 /* C = A + sign * B */
 static void PASTE(mat_combine, NAME)(int n, const TYPE *__restrict__ A, int lda,
                                      const TYPE *__restrict__ B, int ldb,
@@ -44,16 +33,75 @@ static void PASTE(mat_combine, NAME)(int n, const TYPE *__restrict__ A, int lda,
     }
 }
 
-/* C += sign * A */
-static void PASTE(mat_accumulate, NAME)(int n, const TYPE *__restrict__ A, int lda,
-                                        TYPE *__restrict__ C, int ldc, int sign)
+/* Fused output reconstruction for the original Strassen formulas: one
+ * pass reads m1..m7 and writes all four C quadrants, preserving the
+ * exact addition order of the unfused copy/accumulate sequence. */
+static void PASTE(strassen_output, NAME)(int k, const TYPE *m1, const TYPE *m2,
+                                         const TYPE *m3, const TYPE *m4, const TYPE *m5,
+                                         const TYPE *m6, const TYPE *m7, TYPE *C, int ldc)
 {
-    #pragma omp parallel for schedule(static) if ((size_t)n * n >= PARALLEL_ADD_THRESHOLD)
-    for (int i = 0; i < n; i++) {
-        const TYPE *Ai = A + (size_t)i * lda;
-        TYPE *Ci = C + (size_t)i * ldc;
-        for (int j = 0; j < n; j++)
-            Ci[j] += sign * Ai[j];
+    #pragma omp parallel for schedule(static) if ((size_t)k * k >= PARALLEL_ADD_THRESHOLD)
+    for (int i = 0; i < k; i++) {
+        const TYPE *m1i = m1 + (size_t)i * k;
+        const TYPE *m2i = m2 + (size_t)i * k;
+        const TYPE *m3i = m3 + (size_t)i * k;
+        const TYPE *m4i = m4 + (size_t)i * k;
+        const TYPE *m5i = m5 + (size_t)i * k;
+        const TYPE *m6i = m6 + (size_t)i * k;
+        const TYPE *m7i = m7 + (size_t)i * k;
+        TYPE *c11 = C + (size_t)i * ldc;
+        TYPE *c12 = c11 + k;
+        TYPE *c21 = C + (size_t)(k + i) * ldc;
+        TYPE *c22 = c21 + k;
+        for (int j = 0; j < k; j++) {
+            const TYPE v1 = m1i[j];
+            const TYPE v2 = m2i[j];
+            const TYPE v3 = m3i[j];
+            const TYPE v4 = m4i[j];
+            const TYPE v5 = m5i[j];
+            const TYPE v6 = m6i[j];
+            const TYPE v7 = m7i[j];
+            c11[j] = v1 + v4 - v5 + v7;
+            c12[j] = v3 + v5;
+            c21[j] = v2 + v4;
+            c22[j] = v1 - v2 + v3 + v6;
+        }
+    }
+}
+
+/* Fused output reconstruction for Winograd's formulas (Equation 4 with
+ * t1 = m1+m4, t2 = t1+m5, t3 = t1+m3 inlined), again preserving the
+ * exact addition order. */
+static void PASTE(winograd_output, NAME)(int k, const TYPE *m1, const TYPE *m2,
+                                         const TYPE *m3, const TYPE *m4, const TYPE *m5,
+                                         const TYPE *m6, const TYPE *m7, TYPE *C, int ldc)
+{
+    #pragma omp parallel for schedule(static) if ((size_t)k * k >= PARALLEL_ADD_THRESHOLD)
+    for (int i = 0; i < k; i++) {
+        const TYPE *m1i = m1 + (size_t)i * k;
+        const TYPE *m2i = m2 + (size_t)i * k;
+        const TYPE *m3i = m3 + (size_t)i * k;
+        const TYPE *m4i = m4 + (size_t)i * k;
+        const TYPE *m5i = m5 + (size_t)i * k;
+        const TYPE *m6i = m6 + (size_t)i * k;
+        const TYPE *m7i = m7 + (size_t)i * k;
+        TYPE *c11 = C + (size_t)i * ldc;
+        TYPE *c12 = c11 + k;
+        TYPE *c21 = C + (size_t)(k + i) * ldc;
+        TYPE *c22 = c21 + k;
+        for (int j = 0; j < k; j++) {
+            const TYPE v1 = m1i[j];
+            const TYPE v2 = m2i[j];
+            const TYPE v3 = m3i[j];
+            const TYPE v4 = m4i[j];
+            const TYPE v5 = m5i[j];
+            const TYPE v6 = m6i[j];
+            const TYPE v7 = m7i[j];
+            c11[j] = v1 + v2;
+            c12[j] = v1 + v4 + v3 + v6;
+            c21[j] = v1 + v4 + v5 + v7;
+            c22[j] = v1 + v4 + v5 + v3;
+        }
     }
 }
 
@@ -411,10 +459,6 @@ static void PASTE(strassen_rec, NAME)(int n, const TYPE *A, int lda,
     const TYPE *b12 = B + k;
     const TYPE *b21 = B + (size_t)k * ldb;
     const TYPE *b22 = b21 + k;
-    TYPE *c11 = C;
-    TYPE *c12 = C + k;
-    TYPE *c21 = C + (size_t)k * ldc;
-    TYPE *c22 = c21 + k;
 
     PASTE(mat_combine, NAME)(k, a11, lda, a22, lda, t1, k, +1);
     PASTE(mat_combine, NAME)(k, b11, ldb, b22, ldb, t2, k, +1);
@@ -440,18 +484,7 @@ static void PASTE(strassen_rec, NAME)(int n, const TYPE *A, int lda,
     PASTE(mat_combine, NAME)(k, b21, ldb, b22, ldb, t2, k, +1);
     PASTE(strassen_rec, NAME)(k, t1, k, t2, k, m7, k, base_case, ws, child_off);
 
-    PASTE(mat_copy, NAME)(k, m1, k, c11, ldc);
-    PASTE(mat_accumulate, NAME)(k, m4, k, c11, ldc, +1);
-    PASTE(mat_accumulate, NAME)(k, m5, k, c11, ldc, -1);
-    PASTE(mat_accumulate, NAME)(k, m7, k, c11, ldc, +1);
-
-    PASTE(mat_combine, NAME)(k, m3, k, m5, k, c12, ldc, +1);
-    PASTE(mat_combine, NAME)(k, m2, k, m4, k, c21, ldc, +1);
-
-    PASTE(mat_copy, NAME)(k, m1, k, c22, ldc);
-    PASTE(mat_accumulate, NAME)(k, m2, k, c22, ldc, -1);
-    PASTE(mat_accumulate, NAME)(k, m3, k, c22, ldc, +1);
-    PASTE(mat_accumulate, NAME)(k, m6, k, c22, ldc, +1);
+    PASTE(strassen_output, NAME)(k, m1, m2, m3, m4, m5, m6, m7, C, ldc);
 }
 
 /* C = A * B for power-of-two n x n matrices using Strassen's algorithm.
@@ -479,9 +512,10 @@ int PASTE(strassen_mul, NAME)(int n, const TYPE *A, const TYPE *B, TYPE *C,
  *   m5 = s3*s7, m6 = s4*b22, m7 = a22*s8
  *   t1 = m1+m4, t2 = t1+m5, t3 = t1+m3
  *   c11 = m1+m2, c12 = t3+m6, c21 = t2+m7, c22 = t2+m3
- * The workspace holds 8 input-sum blocks + 7 product blocks + 3
- * temporaries per level. Every mat_combine call has distinct A, B and C
- * so the restrict-qualified parameters are never aliased. */
+ * The workspace holds 8 input-sum blocks + 7 product blocks per level;
+ * outputs are fused into a single pass by winograd_output. Every
+ * mat_combine call has distinct A, B and C so the restrict-qualified
+ * parameters are never aliased. */
 static void PASTE(strassen_winograd_rec, NAME)(int n, const TYPE *A, int lda,
                                                const TYPE *B, int ldb, TYPE *C, int ldc,
                                                int base_case, TYPE *ws, size_t off)
@@ -507,10 +541,7 @@ static void PASTE(strassen_winograd_rec, NAME)(int n, const TYPE *A, int lda,
     TYPE *m5 = m4 + (size_t)k * k;
     TYPE *m6 = m5 + (size_t)k * k;
     TYPE *m7 = m6 + (size_t)k * k;
-    TYPE *t1 = m7 + (size_t)k * k;
-    TYPE *t2 = t1 + (size_t)k * k;
-    TYPE *t3 = t2 + (size_t)k * k;
-    const size_t child_off = off + 18 * (size_t)k * k;
+    const size_t child_off = off + 15 * (size_t)k * k;
 
     const TYPE *a11 = A;
     const TYPE *a12 = A + k;
@@ -520,10 +551,6 @@ static void PASTE(strassen_winograd_rec, NAME)(int n, const TYPE *A, int lda,
     const TYPE *b12 = B + k;
     const TYPE *b21 = B + (size_t)k * ldb;
     const TYPE *b22 = b21 + k;
-    TYPE *c11 = C;
-    TYPE *c12 = C + k;
-    TYPE *c21 = C + (size_t)k * ldc;
-    TYPE *c22 = c21 + k;
 
     /* Equation 2: input sums */
     PASTE(mat_combine, NAME)(k, a21, lda, a22, lda, s1, k, +1);
@@ -544,14 +571,8 @@ static void PASTE(strassen_winograd_rec, NAME)(int n, const TYPE *A, int lda,
     PASTE(strassen_winograd_rec, NAME)(k, s4, k, b22, ldb, m6, k, base_case, ws, child_off);
     PASTE(strassen_winograd_rec, NAME)(k, a22, lda, s8, k, m7, k, base_case, ws, child_off);
 
-    /* Equation 4: outputs */
-    PASTE(mat_combine, NAME)(k, m1, k, m4, k, t1, k, +1);
-    PASTE(mat_combine, NAME)(k, t1, k, m5, k, t2, k, +1);
-    PASTE(mat_combine, NAME)(k, t1, k, m3, k, t3, k, +1);
-    PASTE(mat_combine, NAME)(k, m1, k, m2, k, c11, ldc, +1);
-    PASTE(mat_combine, NAME)(k, t3, k, m6, k, c12, ldc, +1);
-    PASTE(mat_combine, NAME)(k, t2, k, m7, k, c21, ldc, +1);
-    PASTE(mat_combine, NAME)(k, t2, k, m3, k, c22, ldc, +1);
+    /* Equation 4: outputs, fused into one pass */
+    PASTE(winograd_output, NAME)(k, m1, m2, m3, m4, m5, m6, m7, C, ldc);
 }
 
 /* Winograd-variant Strassen: C = A * B for power-of-two n x n matrices. */
