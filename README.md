@@ -27,7 +27,7 @@ float32/float64 (other dtypes upcast to float64 in `native.py`).
 ```bash
 pip install numpy
 make                                    # optional: builds libfastmatmul.so
-python3 -m unittest discover -v         # 71 tests (native tests skip without `make`)
+python3 -m unittest discover -v         # 87 tests (native tests skip without `make`)
 python3 strassen.py                     # benchmark of every option at 1024x1024
 python3 exponent_model.py               # operation counts and crossover estimates
 ```
@@ -73,3 +73,8 @@ asymptotic — 282M scalar multiplications vs naive 1.07B at n=1024 with a
   verifies strong USPs, reproduces the omega < 2.48 construction, and
   directly verifies the Section 3.2 group construction (Proposition 3.5)
   with group-algebra matrix multiplication.
+- [Arithmetic tensor geometry](ATG.md) — status of the unverified ATG
+  preprints (including the omega = 2.25 claim) and verified spectral
+  computations: `geometric_cost.py` (convex-hull shared-index costs) and
+  `spectral.py` (Strassen support functionals for antichain supports,
+  checked against the W-tensor literature values).
