@@ -31,6 +31,11 @@
 #define PASTE2(a, b) a##b
 #define PASTE(a, b) PASTE2(a, b)
 
+/* Cache block sizes are precision-specific: the float32 kernel prefers a
+ * wider column block and shorter k-step (64/256/128) than float64
+ * (64/128/256), measured at n=1024/2048. Both can be overridden with
+ * -DIB=.. -DJB=.. -DKB=.. (float64) or -DIB_F32=.. -DJB_F32=.. -DKB_F32=..
+ * (float32). */
 #ifndef IB
 #define IB 64
 #endif
@@ -39,6 +44,15 @@
 #endif
 #ifndef KB
 #define KB 256
+#endif
+#ifndef IB_F32
+#define IB_F32 64
+#endif
+#ifndef JB_F32
+#define JB_F32 256
+#endif
+#ifndef KB_F32
+#define KB_F32 128
 #endif
 #define PARALLEL_ADD_THRESHOLD 65536
 
@@ -77,6 +91,9 @@ size_t strassen_winograd_workspace_size(int n, int base_case)
 #define FMADD _mm512_fmadd_pd
 #define E 8
 #define NAME _f64
+#define BLOCK_IB IB
+#define BLOCK_JB JB
+#define BLOCK_KB KB
 #include "kernels.inc"
 #undef TYPE
 #undef VEC
@@ -86,6 +103,9 @@ size_t strassen_winograd_workspace_size(int n, int base_case)
 #undef FMADD
 #undef E
 #undef NAME
+#undef BLOCK_IB
+#undef BLOCK_JB
+#undef BLOCK_KB
 
 /* float32 instantiation: ZMM holds 16 floats, microkernel is 4x64. */
 #define TYPE float
@@ -96,6 +116,9 @@ size_t strassen_winograd_workspace_size(int n, int base_case)
 #define FMADD _mm512_fmadd_ps
 #define E 16
 #define NAME _f32
+#define BLOCK_IB IB_F32
+#define BLOCK_JB JB_F32
+#define BLOCK_KB KB_F32
 #include "kernels.inc"
 #undef TYPE
 #undef VEC
@@ -105,3 +128,6 @@ size_t strassen_winograd_workspace_size(int n, int base_case)
 #undef FMADD
 #undef E
 #undef NAME
+#undef BLOCK_IB
+#undef BLOCK_JB
+#undef BLOCK_KB
